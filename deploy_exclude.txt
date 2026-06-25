@@ -1,0 +1,11 @@
+.env
+venv\
+__pycache__\
+.git\
+albaranes_prueba\
+resultados\
+*.pyc
+*.log
+setup_service.bat
+update.bat
+deploy_exclude.txt
