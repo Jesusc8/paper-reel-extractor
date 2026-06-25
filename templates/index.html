@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Extractor de Albaranes · Bobinas</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+
+
+
+<main>
+
+  <!-- Upload -->
+  <section id="upload-section">
+    <div id="drop-zone">
+
+      <!-- Estado vacío -->
+      <div id="dz-empty">
+        <div class="icon-wrap">
+          <svg width="52" height="52" fill="none" viewBox="0 0 24 24"
+               stroke="currentColor" stroke-width="1.4">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125
+                 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m6.75
+                 12l-3-3m0 0l-3 3m3-3v6m-1.5-15H5.625c-.621 0-1.125.504-1.125
+                 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0
+                 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/>
+          </svg>
+        </div>
+        <p class="lbl">Adjunta el albarán del proveedor</p>
+        <p class="hint">PDF, foto o imagen del documento</p>
+        <div class="pick-wrap">
+          <button class="btn btn-primary" id="pick-btn">
+            <svg width="15" height="15" fill="none" viewBox="0 0 24 24"
+                 stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+            </svg>
+            Seleccionar archivo
+          </button>
+          <input type="file" id="file-input" accept=".pdf,.jpg,.jpeg,.png,image/*" title=" ">
+        </div>
+      </div>
+
+      <!-- Estado con archivo listo -->
+      <div id="dz-ready" style="display:none">
+        <div class="dz-file-icon">
+          <svg width="56" height="56" fill="none" viewBox="0 0 24 24"
+               stroke="currentColor" stroke-width="1.3">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125
+                 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0
+                 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125
+                 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0
+                 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/>
+          </svg>
+          <span class="dz-check-badge">
+            <svg width="10" height="10" fill="none" viewBox="0 0 24 24"
+                 stroke="currentColor" stroke-width="4">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
+            </svg>
+          </span>
+        </div>
+        <div class="dz-filename" id="dz-filename"></div>
+        <div class="dz-meta" id="dz-meta"></div>
+        <div class="dz-actions">
+          <button class="btn btn-fm" id="analyze-btn">Analizar →</button>
+          <button class="btn btn-outline" id="cancel-btn">Cambiar archivo</button>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="scan-warning">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24"
+           stroke="currentColor" stroke-width="2" flex-shrink="0">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948
+             3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949
+             3.378c-.866-1.5-3.032-1.5-3.898 0L2.697
+             16.126zM12 15.75h.007v.008H12v-.008z"/>
+      </svg>
+      <span>Acepta PDF, JPG o PNG. En <strong>FileMaker Go</strong> el selector accede solo
+        a la Fototeca: fotografía el albarán con la cámara del selector, o escanéalo
+        previamente con <em>Notas</em> o <em>Archivos</em> y comparte la imagen a la
+        Fototeca antes de subirlo aquí.</span>
+    </div>
+  </section>
+
+  <!-- Loading -->
+  <div id="loading">
+    <div class="spinner"></div>
+    <p>Analizando albarán…</p>
+    <small>Puede tardar 30–60 segundos en PDFs de varias páginas</small>
+  </div>
+
+  <!-- Error -->
+  <div id="error-box"></div>
+
+  <!-- Results -->
+  <div id="results"></div>
+
+</main>
+
+<!-- ── Scan Modal ────────────────────────────────────────── -->
+<div id="scan-modal" class="modal-backdrop" hidden style="align-items:center;justify-content:center;">
+  <div class="modal-box" style="position:relative;">
+    <div class="scan-modal-head">
+      <h3>Escaneo de llegada &nbsp;·&nbsp; <span id="sm-prov"></span> &nbsp;·&nbsp; <span id="sm-alb"></span></h3>
+      <span class="sm-chip" id="sm-chip">0 / 0</span>
+      <button class="sm-close-x" id="sm-close-x">✕</button>
+    </div>
+    <div class="scan-modal-body">
+      <!-- Left: scan zone -->
+      <div class="sm-left">
+        <div class="sm-zone" id="sm-zone">
+          <div class="sm-zone-icon">🔍</div>
+          <div class="sm-zone-lbl">Apunta el escáner a la cartela y escanea</div>
+          <input id="sm-input" type="text" autocomplete="off" spellcheck="false"
+                 inputmode="none" placeholder="Esperando escaneo…">
+        </div>
+        <div class="sm-hint-box" id="sm-format-hint" style="display:none"></div>
+        <div class="sm-error" id="sm-error"></div>
+        <button class="sm-btn-incident" id="sm-incident-btn"
+                title="Registrar incidencia: kilos de más/menos, bobina no recibida, CB ilegible…">
+          ⚠ Incidencia
+        </button>
+        <div class="sm-match" id="sm-match">
+          <div class="sm-match-title">
+            <span id="sm-m-title">Coincidencia</span>
+            <span class="badge" id="sm-m-badge"></span>
+          </div>
+          <div class="sm-match-nb"  id="sm-m-nb"></div>
+          <div class="sm-match-info" id="sm-m-info"></div>
+          <div class="sm-match-cb"  id="sm-m-cb"></div>
+          <div class="sm-match-btns">
+            <button class="sm-btn-ok"  id="sm-confirm">✓ Confirmar</button>
+            <button class="sm-btn-alt" id="sm-other">Otra bobina</button>
+            <button class="sm-btn-incident-card" id="sm-incident-match-btn">⚠ Incidencia</button>
+          </div>
+        </div>
+      </div>
+      <!-- Right: table -->
+      <div class="sm-right">
+        <table>
+          <thead><tr id="sm-thead"></tr></thead>
+          <tbody id="sm-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="scan-modal-foot">
+      <span class="sm-fm-status" id="sm-fm-status"></span>
+      <button class="btn btn-ghost" id="sm-close2">Cancelar</button>
+      <button class="btn btn-test-all" id="sm-test-all-btn" title="Solo para pruebas — confirma todas las bobinas con el CB esperado">⚡ Confirmar todo</button>
+      <button class="btn btn-fm" id="sm-accept-btn" disabled>
+        ✓ Aceptar
+      </button>
+    </div>
+    <!-- Selection sub-modal -->
+    <div id="sm-sel-modal" hidden>
+      <div class="sm-sel-box">
+        <div class="sm-sel-head">Seleccionar bobina manualmente</div>
+        <div class="sm-sel-body" id="sm-sel-list"></div>
+        <div class="sm-sel-foot">
+          <button class="btn btn-outline" id="sm-sel-cancel" style="font-size:.8rem;padding:.35rem .8rem;">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Selector de líneas ─────────────────────────────────── -->
+<div id="linea-modal" class="modal-backdrop" hidden>
+  <div class="modal-box-light" role="dialog">
+    <div class="fm-header">
+      <div class="fm-title">Seleccionar línea a escanear</div>
+      <button class="fm-close" id="linea-close">✕</button>
+    </div>
+    <div id="linea-list" style="overflow-y:auto;max-height:55vh;"></div>
+    <div class="fm-footer" style="justify-content:flex-end;">
+      <button class="btn btn-outline" id="linea-cancel">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Edit Row Modal ────────────────────────────────────── -->
+<div id="edit-row-modal" class="modal-backdrop" hidden>
+  <div class="modal-box-light" style="max-width:460px;" role="dialog">
+    <div class="fm-header">
+      <div class="fm-title">✏ Editar bobina</div>
+      <button class="fm-close" id="er-close">✕</button>
+    </div>
+    <div style="padding:1.1rem 1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:.75rem;">
+      <div style="grid-column:1/-1;">
+        <label class="er-lbl">Nº Bobina <span style="color:#dc2626">*</span></label>
+        <input id="er-num" type="text" class="er-inp" style="font-family:monospace;">
+      </div>
+      <div>
+        <label class="er-lbl">Peso bruto (kg) <span style="color:#dc2626">*</span></label>
+        <input id="er-peso" type="number" min="1" class="er-inp">
+      </div>
+      <div>
+        <label class="er-lbl">Ancho (mm)</label>
+        <input id="er-ancho" type="number" min="1" class="er-inp" placeholder="—">
+      </div>
+      <div>
+        <label class="er-lbl">Longitud (m)</label>
+        <input id="er-long" type="number" min="0" step="0.1" class="er-inp" placeholder="—">
+      </div>
+      <div>
+        <label class="er-lbl">Diámetro (mm)</label>
+        <input id="er-diam" type="number" min="1" class="er-inp" placeholder="—">
+      </div>
+      <div style="grid-column:1/-1;display:flex;align-items:center;gap:.5rem;">
+        <input type="checkbox" id="er-dudoso" style="width:15px;height:15px;">
+        <label for="er-dudoso" style="font-size:.78rem;color:#64748b;cursor:pointer;">
+          Marcar como lectura dudosa (aviso IA)
+        </label>
+      </div>
+      <div id="er-err" style="grid-column:1/-1;font-size:.75rem;color:#dc2626;display:none;"></div>
+    </div>
+    <div class="fm-footer">
+      <button class="btn btn-outline" id="er-cancel">Cancelar</button>
+      <button class="btn btn-fm"     id="er-ok">Guardar cambios</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Add Bobina Modal ───────────────────────────────────── -->
+<div id="add-bobina-modal" class="modal-backdrop" hidden>
+  <div class="modal-box-light" style="max-width:420px;" role="dialog">
+    <div class="fm-header">
+      <div class="fm-title">+ Añadir bobina faltante</div>
+      <button class="fm-close" id="ab-close">✕</button>
+    </div>
+    <div style="padding:1.25rem 1.5rem;display:flex;flex-direction:column;gap:.85rem;">
+      <div id="ab-oc-wrap" style="display:none;">
+        <label style="font-size:.78rem;font-weight:600;color:#64748b;display:block;margin-bottom:.3rem;">Orden de Compra</label>
+        <select id="ab-oc" style="width:100%;border:1.5px solid #e2e8f0;border-radius:7px;padding:.4rem .6rem;font-size:.85rem;"></select>
+      </div>
+      <div>
+        <label style="font-size:.78rem;font-weight:600;color:#64748b;display:block;margin-bottom:.3rem;">Nº Bobina <span style="color:#dc2626">*</span></label>
+        <input id="ab-num" type="text" style="width:100%;border:1.5px solid #e2e8f0;border-radius:7px;padding:.4rem .6rem;font-size:.85rem;font-family:monospace;outline:none;"
+               placeholder="Número de bobina tal como aparece en el albarán">
+      </div>
+      <div>
+        <label style="font-size:.78rem;font-weight:600;color:#64748b;display:block;margin-bottom:.3rem;">Peso bruto (kg) <span style="color:#dc2626">*</span></label>
+        <input id="ab-peso" type="number" min="1" style="width:100%;border:1.5px solid #e2e8f0;border-radius:7px;padding:.4rem .6rem;font-size:.85rem;outline:none;">
+      </div>
+      <div>
+        <label style="font-size:.78rem;font-weight:600;color:#64748b;display:block;margin-bottom:.3rem;">
+          Posición en la tabla
+        </label>
+        <input id="ab-pos" type="number" min="1" class="er-inp"
+               placeholder="Vacío = al final">
+        <span style="font-size:.7rem;color:#94a3b8;display:block;margin-top:.2rem;">
+          Número de fila donde insertar (1 = primera posición)
+        </span>
+      </div>
+      <p style="font-size:.73rem;color:#94a3b8;margin-top:-.3rem;">
+        Consulta el PDF del albarán para obtener los datos exactos de la bobina que falta.
+      </p>
+      <div id="ab-err" style="font-size:.75rem;color:#dc2626;display:none;"></div>
+    </div>
+    <div class="fm-footer">
+      <button class="btn btn-outline" id="ab-cancel">Cancelar</button>
+      <button class="btn btn-fm" id="ab-ok">Añadir bobina</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Incidencia Modal ───────────────────────────────────── -->
+<div id="incidencia-modal" class="modal-backdrop" hidden>
+  <div class="modal-box-light" style="max-width:430px;" role="dialog">
+    <div class="fm-header">
+      <div class="fm-title">⚠ Registrar incidencia</div>
+      <button class="fm-close" id="inc-close">✕</button>
+    </div>
+    <div class="inc-body">
+      <div id="inc-bobina-card" class="inc-bobina-card"></div>
+      <div class="inc-field">
+        <label class="inc-lbl">Tipo de incidencia <span class="req">*</span></label>
+        <select id="inc-tipo" class="inc-sel">
+          <option value="">— Selecciona el tipo —</option>
+          <option value="kilos_mas">Kilos de más — peso recibido mayor al declarado</option>
+          <option value="kilos_menos">Kilos de menos — peso recibido menor al declarado</option>
+          <option value="no_recibida">Bobina no recibida</option>
+          <option value="otro">Otro</option>
+        </select>
+      </div>
+      <div class="inc-field" id="inc-peso-real-wrap" style="display:none">
+        <label class="inc-lbl">Peso real recibido (kg) <span class="req">*</span></label>
+        <input id="inc-peso-real" type="number" min="1" class="inc-inp"
+               placeholder="Pesa la bobina e introduce el valor">
+        <div class="inc-diff-msg" id="inc-diff-msg" style="display:none"></div>
+      </div>
+      <div class="inc-field">
+        <label class="inc-lbl">Notas (opcional)</label>
+        <textarea id="inc-notas" class="inc-textarea" rows="2"
+                  placeholder="Observaciones adicionales…"></textarea>
+      </div>
+      <div class="inc-err" id="inc-err" style="display:none"></div>
+    </div>
+    <div class="fm-footer">
+      <button class="btn btn-outline" id="inc-cancel">Cancelar</button>
+      <button class="btn btn-incident-ok" id="inc-ok">Registrar ⚠</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── JSON Modal ─────────────────────────────────────────── -->
+<div id="json-modal" class="modal-backdrop" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true"
+       aria-labelledby="modal-heading">
+    <div class="modal-header">
+      <div class="modal-title">
+        <svg width="15" height="15" fill="none" viewBox="0 0 24 24"
+             stroke="#a78bfa" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"/>
+        </svg>
+        <span id="modal-heading">JSON del albarán</span>
+        <span class="badge" id="modal-badge"></span>
+      </div>
+      <button class="modal-close" id="modal-close" title="Cerrar (Esc)">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <pre id="json-pre"></pre>
+    </div>
+
+    <div class="modal-footer">
+      <span class="copy-status" id="copy-status">¡Copiado!</span>
+      <button class="btn-modal-action accent" id="copy-btn">
+        <svg width="13" height="13" fill="none" viewBox="0 0 24 24"
+             stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166
+               1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75
+               0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11
+               1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25
+               2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057
+               1.907-2.185a48.208 48.208 0 011.927-.184"/>
+        </svg>
+        Copiar JSON
+      </button>
+      <button class="btn-modal-action" id="download-btn">
+        <svg width="13" height="13" fill="none" viewBox="0 0 24 24"
+             stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021
+               18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/>
+        </svg>
+        Descargar
+      </button>
+      <button class="btn-modal-action" id="modal-close-btn">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── FM Config Modal ───────────────────────────────────── -->
+<div id="fm-modal" class="modal-backdrop" hidden>
+  <div class="modal-box-light" role="dialog" aria-modal="true"
+       aria-labelledby="fm-heading">
+    <div class="fm-header">
+      <div class="fm-title">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24"
+             stroke="#16a34a" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021
+               18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/>
+        </svg>
+        <span id="fm-heading">Guardar Recepción</span>
+        <span class="fm-badge" id="fm-modal-badge"></span>
+      </div>
+      <button class="fm-close" id="fm-modal-close" title="Cerrar (Esc)">✕</button>
+    </div>
+
+    <div class="fm-body">
+      <div class="fm-spin-wrap" id="fm-loading">
+        <div class="spinner"></div>
+        <span>Conectando con FileMaker…</span>
+      </div>
+      <div id="fm-unverified-warn" class="fm-unverified-warn" style="display:none"></div>
+      <div id="fm-mapping" style="display:none">
+        <p class="fm-instruction">Mapea cada dato del albarán al campo de FileMaker correspondiente:</p>
+        <table class="fm-map-table">
+          <thead><tr><th>Dato del albarán</th><th>Campo en FileMaker</th></tr></thead>
+          <tbody id="fm-map-body"></tbody>
+        </table>
+        <label class="fm-remember">
+          <input type="checkbox" id="fm-remember-cb" checked>
+          Recordar esta configuración para próximas sesiones
+        </label>
+      </div>
+      <div id="fm-result" style="display:none"></div>
+    </div>
+
+    <div class="fm-footer">
+      <button class="btn btn-outline" id="fm-cancel-btn">Cancelar</button>
+      <button class="btn btn-fm" id="fm-insert-btn" style="display:none">
+        Guardar Recepción →
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+
+</body>
+</html>
