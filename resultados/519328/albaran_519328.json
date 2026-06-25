@@ -1,0 +1,216 @@
+{
+  "proveedor": "Sappi Paper Holding GmbH",
+  "num_albaran": "519328",
+  "fecha": "2026-04-23",
+  "num_bobinas": 22,
+  "longitud_total_m": 340619.0,
+  "peso_bruto_total_kg": 23846,
+  "ordenes": [
+    {
+      "orden_compra": "15251",
+      "num_bobinas": 22,
+      "longitud_total_m": 340619.0,
+      "peso_total_kg": 23846,
+      "bobinas": [
+        {
+          "num_bobina": "63090861040242",
+          "peso_bruto_kg": 1080,
+          "ancho_mm": null,
+          "longitud_m": 15591.0,
+          "diametro_mm": null,
+          "cb_proveedor": "309086141080",
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "63090862040242",
+          "peso_bruto_kg": 1090,
+          "ancho_mm": null,
+          "longitud_m": 15640.0,
+          "diametro_mm": null,
+          "cb_proveedor": "309086241090",
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "63090863040242",
+          "peso_bruto_kg": 1092,
+          "ancho_mm": null,
+          "longitud_m": 15654.0,
+          "diametro_mm": null,
+          "cb_proveedor": "309086341092",
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "63090864040242",
+          "peso_bruto_kg": 1090,
+          "ancho_mm": null,
+          "longitud_m": 15651.0,
+          "diametro_mm": null,
+          "cb_proveedor": "309086441090",
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "63090881040242",
+          "peso_bruto_kg": 1096,
+          "ancho_mm": null,
+          "longitud_m": 15651.0,
+          "diametro_mm": null,
+          "cb_proveedor": "309088141096",
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "63090882040242",
+          "peso_bruto_kg": 1096,
+          "ancho_mm": null,
+          "longitud_m": 15636.0,
+          "diametro_mm": null,
+          "cb_proveedor": "309088241096",
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "63090883040242",
+          "peso_bruto_kg": 1102,
+          "ancho_mm": null,
+          "longitud_m": 15678.0,
+          "diametro_mm": null,
+          "cb_proveedor": "309088341102",
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "63090884040242",
+          "peso_bruto_kg": 1092,
+          "ancho_mm": null,
+          "longitud_m": 15651.0,
+          "diametro_mm": null,
+          "cb_proveedor": "309088441092",
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "63090904070242",
+          "peso_bruto_kg": 1082,
+          "ancho_mm": null,
+          "longitud_m": 15497.0,
+          "diametro_mm": null,
+          "cb_proveedor": "309090471082",
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "63090906070242",
+          "peso_bruto_kg": 1110,
+          "ancho_mm": null,
+          "longitud_m": 15831.0,
+          "diametro_mm": null,
+          "cb_proveedor": "309090671110",
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "63090921070242",
+          "peso_bruto_kg": 1066,
+          "ancho_mm": null,
+          "longitud_m": 15196.0,
+          "diametro_mm": null,
+          "cb_proveedor": "309092171066",
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "63090922020242",
+          "peso_bruto_kg": 1068,
+          "ancho_mm": null,
+          "longitud_m": 15197.0,
+          "diametro_mm": null,
+          "cb_proveedor": "309092221068",
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "63090922080242",
+          "peso_bruto_kg": 1064,
+          "ancho_mm": null,
+          "longitud_m": 15197.0,
+          "diametro_mm": null,
+          "cb_proveedor": "309092281064",
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "63090923030242",
+          "peso_bruto_kg": 1074,
+          "ancho_mm": null,
+          "longitud_m": 15296.0,
+          "diametro_mm": null,
+          "cb_proveedor": "309092331074",
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "63090923060242",
+          "peso_bruto_kg": 1080,
+          "ancho_mm": null,
+          "longitud_m": 15296.0,
+          "diametro_mm": null,
+          "cb_proveedor": "309092361080",
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "63090923080242",
+          "peso_bruto_kg": 1076,
+          "ancho_mm": null,
+          "longitud_m": 15296.0,
+          "diametro_mm": null,
+          "cb_proveedor": "309092381076",
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "63090923090242",
+          "peso_bruto_kg": 1068,
+          "ancho_mm": null,
+          "longitud_m": 15296.0,
+          "diametro_mm": null,
+          "cb_proveedor": "309092391068",
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "63090865040242",
+          "peso_bruto_kg": 1092,
+          "ancho_mm": null,
+          "longitud_m": 15651.0,
+          "diametro_mm": null,
+          "cb_proveedor": "309086541092",
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "63090866040242",
+          "peso_bruto_kg": 1074,
+          "ancho_mm": null,
+          "longitud_m": 15425.0,
+          "diametro_mm": null,
+          "cb_proveedor": "309086641074",
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "63090905070242",
+          "peso_bruto_kg": 1086,
+          "ancho_mm": null,
+          "longitud_m": 15497.0,
+          "diametro_mm": null,
+          "cb_proveedor": "309090571086",
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "63090924030242",
+          "peso_bruto_kg": 1082,
+          "ancho_mm": null,
+          "longitud_m": 15396.0,
+          "diametro_mm": null,
+          "cb_proveedor": "309092431082",
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "63090924060242",
+          "peso_bruto_kg": 1086,
+          "ancho_mm": null,
+          "longitud_m": 15396.0,
+          "diametro_mm": null,
+          "cb_proveedor": "309092461086",
+          "codigo_cb": null
+        }
+      ]
+    }
+  ]
+}

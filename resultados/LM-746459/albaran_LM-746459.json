@@ -1,0 +1,138 @@
+{
+  "proveedor": "STORA ENSO",
+  "num_albaran": "LM-746459",
+  "fecha": "2026-04-30",
+  "num_bobinas": 15,
+  "longitud_total_m": 0,
+  "peso_bruto_total_kg": 15896,
+  "ordenes": [
+    {
+      "orden_compra": "MES600035 1",
+      "num_bobinas": 15,
+      "longitud_total_m": 0,
+      "peso_total_kg": 15896,
+      "bobinas": [
+        {
+          "num_bobina": "31401625",
+          "peso_bruto_kg": 1064,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null
+        },
+        {
+          "num_bobina": "31401635",
+          "peso_bruto_kg": 1058,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null
+        },
+        {
+          "num_bobina": "31401135",
+          "peso_bruto_kg": 1054,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null
+        },
+        {
+          "num_bobina": "31401725",
+          "peso_bruto_kg": 1056,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null
+        },
+        {
+          "num_bobina": "31401735",
+          "peso_bruto_kg": 1060,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null
+        },
+        {
+          "num_bobina": "31401815",
+          "peso_bruto_kg": 1054,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null
+        },
+        {
+          "num_bobina": "31401915",
+          "peso_bruto_kg": 1060,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null
+        },
+        {
+          "num_bobina": "31401925",
+          "peso_bruto_kg": 1066,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null
+        },
+        {
+          "num_bobina": "31402015",
+          "peso_bruto_kg": 1056,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null
+        },
+        {
+          "num_bobina": "31402025",
+          "peso_bruto_kg": 1060,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null
+        },
+        {
+          "num_bobina": "31402035",
+          "peso_bruto_kg": 1056,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null
+        },
+        {
+          "num_bobina": "31402116",
+          "peso_bruto_kg": 1056,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null
+        },
+        {
+          "num_bobina": "31402126",
+          "peso_bruto_kg": 1064,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null
+        },
+        {
+          "num_bobina": "31611911",
+          "peso_bruto_kg": 1066,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null
+        },
+        {
+          "num_bobina": "31611915",
+          "peso_bruto_kg": 1066,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null
+        }
+      ]
+    }
+  ]
+}

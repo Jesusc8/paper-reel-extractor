@@ -1,0 +1,216 @@
+{
+  "proveedor": "HOLMEN",
+  "num_albaran": "1291378",
+  "fecha": "2024-05-06",
+  "num_bobinas": 22,
+  "longitud_total_m": 175571.0,
+  "peso_bruto_total_kg": 12262,
+  "ordenes": [
+    {
+      "orden_compra": "3683",
+      "num_bobinas": 22,
+      "longitud_total_m": 175571.0,
+      "peso_total_kg": 12262,
+      "bobinas": [
+        {
+          "num_bobina": "71606461",
+          "peso_bruto_kg": 552,
+          "ancho_mm": 860,
+          "longitud_m": 7897.0,
+          "diametro_mm": 1250,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "71606462",
+          "peso_bruto_kg": 552,
+          "ancho_mm": 860,
+          "longitud_m": 7906.0,
+          "diametro_mm": 1250,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "71606463",
+          "peso_bruto_kg": 552,
+          "ancho_mm": 860,
+          "longitud_m": 7917.0,
+          "diametro_mm": 1250,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "71606464",
+          "peso_bruto_kg": 560,
+          "ancho_mm": 860,
+          "longitud_m": 8007.0,
+          "diametro_mm": 1250,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "71606465",
+          "peso_bruto_kg": 558,
+          "ancho_mm": 860,
+          "longitud_m": 8013.0,
+          "diametro_mm": 1250,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "71815561",
+          "peso_bruto_kg": 558,
+          "ancho_mm": 860,
+          "longitud_m": 7986.0,
+          "diametro_mm": 1250,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "71815562",
+          "peso_bruto_kg": 558,
+          "ancho_mm": 860,
+          "longitud_m": 7986.0,
+          "diametro_mm": 1250,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "71815563",
+          "peso_bruto_kg": 558,
+          "ancho_mm": 860,
+          "longitud_m": 7989.0,
+          "diametro_mm": 1250,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "71815564",
+          "peso_bruto_kg": 556,
+          "ancho_mm": 860,
+          "longitud_m": 7989.0,
+          "diametro_mm": 1250,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "71815565",
+          "peso_bruto_kg": 556,
+          "ancho_mm": 860,
+          "longitud_m": 7953.0,
+          "diametro_mm": 1250,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "71815566",
+          "peso_bruto_kg": 556,
+          "ancho_mm": 860,
+          "longitud_m": 7953.0,
+          "diametro_mm": 1250,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "71815567",
+          "peso_bruto_kg": 558,
+          "ancho_mm": 860,
+          "longitud_m": 7991.0,
+          "diametro_mm": 1250,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "71815568",
+          "peso_bruto_kg": 558,
+          "ancho_mm": 860,
+          "longitud_m": 7991.0,
+          "diametro_mm": 1250,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "71815569",
+          "peso_bruto_kg": 562,
+          "ancho_mm": 860,
+          "longitud_m": 8046.0,
+          "diametro_mm": 1250,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "71815570",
+          "peso_bruto_kg": 562,
+          "ancho_mm": 860,
+          "longitud_m": 8046.0,
+          "diametro_mm": 1250,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "71815571",
+          "peso_bruto_kg": 558,
+          "ancho_mm": 860,
+          "longitud_m": 7983.0,
+          "diametro_mm": 1250,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "71815572",
+          "peso_bruto_kg": 558,
+          "ancho_mm": 860,
+          "longitud_m": 7983.0,
+          "diametro_mm": 1250,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "71815573",
+          "peso_bruto_kg": 558,
+          "ancho_mm": 860,
+          "longitud_m": 7989.0,
+          "diametro_mm": 1250,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "71815574",
+          "peso_bruto_kg": 558,
+          "ancho_mm": 860,
+          "longitud_m": 7989.0,
+          "diametro_mm": 1250,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "71815575",
+          "peso_bruto_kg": 558,
+          "ancho_mm": 860,
+          "longitud_m": 7984.0,
+          "diametro_mm": 1250,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "71815576",
+          "peso_bruto_kg": 558,
+          "ancho_mm": 860,
+          "longitud_m": 7984.0,
+          "diametro_mm": 1250,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "71815577",
+          "peso_bruto_kg": 558,
+          "ancho_mm": 860,
+          "longitud_m": 7989.0,
+          "diametro_mm": 1250,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        }
+      ]
+    }
+  ]
+}

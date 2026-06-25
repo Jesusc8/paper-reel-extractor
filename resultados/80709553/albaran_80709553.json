@@ -1,0 +1,99 @@
+{
+  "proveedor": "Perlen Papier AG",
+  "num_albaran": "80709553",
+  "fecha": "2025-06-25",
+  "num_bobinas": 9,
+  "longitud_total_m": 152608.0,
+  "peso_bruto_total_kg": 10647,
+  "ordenes": [
+    {
+      "orden_compra": "10935",
+      "num_bobinas": 9,
+      "longitud_total_m": 152608.0,
+      "peso_total_kg": 10647,
+      "bobinas": [
+        {
+          "num_bobina": "1445039235",
+          "peso_bruto_kg": 1184,
+          "ancho_mm": 860,
+          "longitud_m": 16960.0,
+          "diametro_mm": 1250,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "1445039237",
+          "peso_bruto_kg": 1180,
+          "ancho_mm": 860,
+          "longitud_m": 16960.0,
+          "diametro_mm": 1250,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "1445039239",
+          "peso_bruto_kg": 1183,
+          "ancho_mm": 860,
+          "longitud_m": 16960.0,
+          "diametro_mm": 1250,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "1445039240",
+          "peso_bruto_kg": 1188,
+          "ancho_mm": 860,
+          "longitud_m": 16958.0,
+          "diametro_mm": 1250,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "1445039242",
+          "peso_bruto_kg": 1185,
+          "ancho_mm": 860,
+          "longitud_m": 16958.0,
+          "diametro_mm": 1250,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "1445039243",
+          "peso_bruto_kg": 1181,
+          "ancho_mm": 860,
+          "longitud_m": 16958.0,
+          "diametro_mm": 1250,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "1445039244",
+          "peso_bruto_kg": 1183,
+          "ancho_mm": 860,
+          "longitud_m": 16958.0,
+          "diametro_mm": 1250,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "1445039245",
+          "peso_bruto_kg": 1182,
+          "ancho_mm": 860,
+          "longitud_m": 16958.0,
+          "diametro_mm": 1250,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "1445039251",
+          "peso_bruto_kg": 1181,
+          "ancho_mm": 860,
+          "longitud_m": 16938.0,
+          "diametro_mm": 1250,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        }
+      ]
+    }
+  ]
+}

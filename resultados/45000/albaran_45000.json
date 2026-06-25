@@ -1,0 +1,198 @@
+{
+  "proveedor": "PAPELERA DEL ORIA",
+  "num_albaran": "45000",
+  "fecha": "2026-04-16",
+  "num_bobinas": 20,
+  "longitud_total_m": 0,
+  "peso_bruto_total_kg": 18656,
+  "ordenes": [
+    {
+      "orden_compra": "35278 1",
+      "num_bobinas": 20,
+      "longitud_total_m": 0,
+      "peso_total_kg": 18656,
+      "bobinas": [
+        {
+          "num_bobina": "35278-1-0001",
+          "peso_bruto_kg": 935,
+          "ancho_mm": 900,
+          "longitud_m": null,
+          "diametro_mm": 125,
+          "cb_proveedor": "26/2302-0002",
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "35278-1-0002",
+          "peso_bruto_kg": 935,
+          "ancho_mm": 900,
+          "longitud_m": null,
+          "diametro_mm": 125,
+          "cb_proveedor": "26/2302-0002",
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "35278-1-0003",
+          "peso_bruto_kg": 920,
+          "ancho_mm": 900,
+          "longitud_m": null,
+          "diametro_mm": 125,
+          "cb_proveedor": "26/2302-0002",
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "35278-1-0004",
+          "peso_bruto_kg": 918,
+          "ancho_mm": 900,
+          "longitud_m": null,
+          "diametro_mm": 125,
+          "cb_proveedor": "26/2302-0002",
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "35278-1-0005",
+          "peso_bruto_kg": 942,
+          "ancho_mm": 900,
+          "longitud_m": null,
+          "diametro_mm": 125,
+          "cb_proveedor": "26/2302-0002",
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "35278-1-0006",
+          "peso_bruto_kg": 940,
+          "ancho_mm": 900,
+          "longitud_m": null,
+          "diametro_mm": 125,
+          "cb_proveedor": "26/2302-0002",
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "35278-1-0007",
+          "peso_bruto_kg": 903,
+          "ancho_mm": 900,
+          "longitud_m": null,
+          "diametro_mm": 125,
+          "cb_proveedor": "26/2302-0002",
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "35278-1-0008",
+          "peso_bruto_kg": 901,
+          "ancho_mm": 900,
+          "longitud_m": null,
+          "diametro_mm": 125,
+          "cb_proveedor": "26/2302-0002",
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "35278-1-0009",
+          "peso_bruto_kg": 930,
+          "ancho_mm": 900,
+          "longitud_m": null,
+          "diametro_mm": 125,
+          "cb_proveedor": "26/2302-0002",
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "35278-1-0010",
+          "peso_bruto_kg": 929,
+          "ancho_mm": 900,
+          "longitud_m": null,
+          "diametro_mm": 125,
+          "cb_proveedor": "26/2302-0002",
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "35278-1-0011",
+          "peso_bruto_kg": 926,
+          "ancho_mm": 900,
+          "longitud_m": null,
+          "diametro_mm": 125,
+          "cb_proveedor": "26/2302-0002",
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "35278-1-0012",
+          "peso_bruto_kg": 926,
+          "ancho_mm": 900,
+          "longitud_m": null,
+          "diametro_mm": 125,
+          "cb_proveedor": "26/2302-0002",
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "35278-1-0013",
+          "peso_bruto_kg": 955,
+          "ancho_mm": 900,
+          "longitud_m": null,
+          "diametro_mm": 125,
+          "cb_proveedor": "26/2302-0002",
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "35278-1-0014",
+          "peso_bruto_kg": 953,
+          "ancho_mm": 900,
+          "longitud_m": null,
+          "diametro_mm": 125,
+          "cb_proveedor": "26/2302-0002",
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "35278-1-0015",
+          "peso_bruto_kg": 951,
+          "ancho_mm": 900,
+          "longitud_m": null,
+          "diametro_mm": 125,
+          "cb_proveedor": "26/2302-0002",
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "35278-1-0016",
+          "peso_bruto_kg": 953,
+          "ancho_mm": 900,
+          "longitud_m": null,
+          "diametro_mm": 125,
+          "cb_proveedor": "26/2302-0002",
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "35278-1-0017",
+          "peso_bruto_kg": 937,
+          "ancho_mm": 900,
+          "longitud_m": null,
+          "diametro_mm": 125,
+          "cb_proveedor": "26/2302-0002",
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "35278-1-0018",
+          "peso_bruto_kg": 935,
+          "ancho_mm": 900,
+          "longitud_m": null,
+          "diametro_mm": 125,
+          "cb_proveedor": "26/2302-0002",
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "35278-1-0019",
+          "peso_bruto_kg": 933,
+          "ancho_mm": 900,
+          "longitud_m": null,
+          "diametro_mm": 125,
+          "cb_proveedor": "26/2302-0002",
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "35278-1-0020",
+          "peso_bruto_kg": 934,
+          "ancho_mm": 900,
+          "longitud_m": null,
+          "diametro_mm": 125,
+          "cb_proveedor": "26/2302-0002",
+          "codigo_cb": null
+        }
+      ]
+    }
+  ]
+}

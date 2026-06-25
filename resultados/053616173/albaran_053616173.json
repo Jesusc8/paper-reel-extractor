@@ -1,0 +1,154 @@
+{
+  "proveedor": "BURGO SAREGO",
+  "num_albaran": "053616173",
+  "fecha": "2026-04-28",
+  "num_bobinas": 17,
+  "longitud_total_m": 0,
+  "peso_bruto_total_kg": 21815,
+  "ordenes": [
+    {
+      "orden_compra": "5525524",
+      "num_bobinas": 17,
+      "longitud_total_m": 0,
+      "peso_total_kg": 21815,
+      "bobinas": [
+        {
+          "num_bobina": "11609911",
+          "peso_bruto_kg": 1264,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null
+        },
+        {
+          "num_bobina": "11609912",
+          "peso_bruto_kg": 1275,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null
+        },
+        {
+          "num_bobina": "11609913",
+          "peso_bruto_kg": 1276,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null
+        },
+        {
+          "num_bobina": "11610011",
+          "peso_bruto_kg": 1281,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null
+        },
+        {
+          "num_bobina": "11610102",
+          "peso_bruto_kg": 1296,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null
+        },
+        {
+          "num_bobina": "11610013",
+          "peso_bruto_kg": 1294,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null
+        },
+        {
+          "num_bobina": "11610111",
+          "peso_bruto_kg": 1278,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null
+        },
+        {
+          "num_bobina": "11610112",
+          "peso_bruto_kg": 1288,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null
+        },
+        {
+          "num_bobina": "11610113",
+          "peso_bruto_kg": 1288,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null
+        },
+        {
+          "num_bobina": "11610211",
+          "peso_bruto_kg": 1275,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null
+        },
+        {
+          "num_bobina": "11610212",
+          "peso_bruto_kg": 1287,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null
+        },
+        {
+          "num_bobina": "51619711",
+          "peso_bruto_kg": 1280,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null
+        },
+        {
+          "num_bobina": "51619712",
+          "peso_bruto_kg": 1292,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null
+        },
+        {
+          "num_bobina": "51619713",
+          "peso_bruto_kg": 1293,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null
+        },
+        {
+          "num_bobina": "51619911",
+          "peso_bruto_kg": 1276,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null
+        },
+        {
+          "num_bobina": "51619912",
+          "peso_bruto_kg": 1287,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null
+        },
+        {
+          "num_bobina": "51619913",
+          "peso_bruto_kg": 1285,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null
+        }
+      ]
+    }
+  ]
+}

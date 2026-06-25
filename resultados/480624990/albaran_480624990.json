@@ -1,0 +1,72 @@
+{
+  "proveedor": "Lecta (Cartiere del Garda S.p.A.)",
+  "num_albaran": "480624990",
+  "fecha": "2026-04-14",
+  "num_bobinas": 6,
+  "longitud_total_m": 69995.0,
+  "peso_bruto_total_kg": 7488,
+  "ordenes": [
+    {
+      "orden_compra": "15402077-20",
+      "num_bobinas": 6,
+      "longitud_total_m": 69995.0,
+      "peso_total_kg": 7488,
+      "bobinas": [
+        {
+          "num_bobina": "50510500265333",
+          "peso_bruto_kg": 1242,
+          "ancho_mm": null,
+          "longitud_m": 11700.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "50510500265334",
+          "peso_bruto_kg": 1240,
+          "ancho_mm": null,
+          "longitud_m": 11700.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "50510500265335",
+          "peso_bruto_kg": 1240,
+          "ancho_mm": null,
+          "longitud_m": 11700.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "50510500265336",
+          "peso_bruto_kg": 1240,
+          "ancho_mm": null,
+          "longitud_m": 11700.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "50510700492414",
+          "peso_bruto_kg": 1282,
+          "ancho_mm": null,
+          "longitud_m": 11812.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "50510700495105",
+          "peso_bruto_kg": 1244,
+          "ancho_mm": null,
+          "longitud_m": 11383.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        }
+      ]
+    }
+  ]
+}

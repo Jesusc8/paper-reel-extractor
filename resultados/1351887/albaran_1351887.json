@@ -1,0 +1,126 @@
+{
+  "proveedor": "STEINBEIS PAPIER",
+  "num_albaran": "1351887",
+  "fecha": "2026-04-27",
+  "num_bobinas": 12,
+  "longitud_total_m": 260100.0,
+  "peso_bruto_total_kg": 13956,
+  "ordenes": [
+    {
+      "orden_compra": "15283",
+      "num_bobinas": 12,
+      "longitud_total_m": 260100.0,
+      "peso_total_kg": 13956,
+      "bobinas": [
+        {
+          "num_bobina": "62613254031183",
+          "peso_bruto_kg": 1183,
+          "ancho_mm": null,
+          "longitud_m": 22000.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "62613256021179",
+          "peso_bruto_kg": 1179,
+          "ancho_mm": null,
+          "longitud_m": 22000.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "62613258021175",
+          "peso_bruto_kg": 1175,
+          "ancho_mm": null,
+          "longitud_m": 22000.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "62613260021177",
+          "peso_bruto_kg": 1177,
+          "ancho_mm": null,
+          "longitud_m": 22000.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "62613262021182",
+          "peso_bruto_kg": 1182,
+          "ancho_mm": null,
+          "longitud_m": 22000.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "62613264021153",
+          "peso_bruto_kg": 1153,
+          "ancho_mm": null,
+          "longitud_m": 21300.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "62613255021121",
+          "peso_bruto_kg": 1121,
+          "ancho_mm": null,
+          "longitud_m": 21000.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "62613257021179",
+          "peso_bruto_kg": 1179,
+          "ancho_mm": null,
+          "longitud_m": 22000.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "62613259021178",
+          "peso_bruto_kg": 1178,
+          "ancho_mm": null,
+          "longitud_m": 22000.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "62613261021182",
+          "peso_bruto_kg": 1182,
+          "ancho_mm": null,
+          "longitud_m": 22000.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "62613263021181",
+          "peso_bruto_kg": 1181,
+          "ancho_mm": null,
+          "longitud_m": 22000.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        },
+        {
+          "num_bobina": "62613265021066",
+          "peso_bruto_kg": 1066,
+          "ancho_mm": null,
+          "longitud_m": 19800.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "codigo_cb": null
+        }
+      ]
+    }
+  ]
+}
