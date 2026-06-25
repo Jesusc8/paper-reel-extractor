@@ -12,9 +12,9 @@ $ErrorActionPreference = "Stop"
 
 $SERVICE_NAME  = "AlbaranesJomagar"
 $SERVICE_LABEL = "Jomagar - Extractor de Albaranes"
-$APP_DIR       = "C:\JomagarApp\paper-roll-labels\dist\AlbaranesJomagar"
+$APP_DIR       = "C:\JomagarApp\paper-reel-extractor\dist\AlbaranesJomagar"
 $EXE_PATH      = "$APP_DIR\AlbaranesJomagar.exe"
-$LOG_DIR       = "C:\JomagarApp\paper-roll-labels\logs"
+$LOG_DIR       = "C:\JomagarApp\paper-reel-extractor\logs"
 $PORT          = "5000"
 
 # Buscar nssm en la carpeta de la app o en el PATH

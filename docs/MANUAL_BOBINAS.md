@@ -445,5 +445,5 @@ Los 4 últimos dígitos del CB de 16 no figuran en ningún campo del albarán. S
 
 ---
 
-*Generado automáticamente desde los resultados de extracción del proyecto paper-roll-labels.*  
+*Generado automáticamente desde los resultados de extracción del proyecto paper-reel-extractor.*  
 *Última actualización: 2026-06-22*

@@ -13,8 +13,8 @@ Configuración en Claude Desktop (claude_desktop_config.json):
     {
       "mcpServers": {
         "bobinas": {
-          "command": "C:/python-projects/paper-roll-labels/venv/Scripts/python.exe",
-          "args": ["C:/python-projects/paper-roll-labels/mcp_server.py"],
+          "command": "C:/python-projects/paper-reel-extractor/venv/Scripts/python.exe",
+          "args": ["C:/python-projects/paper-reel-extractor/mcp_server.py"],
           "env": {
             "OPENAI_API_KEY": "sk-proj-..."
           }

@@ -2,7 +2,7 @@
 chcp 65001 >nul
 setlocal
 
-set APP_DIR=C:\JomagarApp\paper-roll-labels
+set APP_DIR=C:\JomagarApp\paper-reel-extractor
 set APP_NAME=JomagarAlbaranes
 
 echo ============================================================

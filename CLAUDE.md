@@ -1,4 +1,4 @@
-# paper-roll-labels
+# paper-reel-extractor
 
 Extractor automático de albaranes de bobinas de papel en PDF.
 Utiliza GPT-5.2 (visión) para leer documentos escaneados e importar los datos
@@ -19,7 +19,7 @@ Incluye interfaz web Flask con flujo completo: extracción → verificación →
 ## Estructura
 
 ```
-paper-roll-labels/
+paper-reel-extractor/
 ├── modelos.py           # Pydantic: Bobina, OrdenCompra, AlbaranExtraido, TotalesDocumento
 ├── extractor.py         # Lógica de extracción OCR + correcciones por proveedor
 ├── validators.py        # Validación de totales, sugerencias Norske, avisos de bobina

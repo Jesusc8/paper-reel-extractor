@@ -17,6 +17,9 @@ dist/
 build/
 *.egg-info/
 
+# Salidas generadas en tiempo de ejecución
+resultados/
+
 # IDEs
 .vscode/
 .idea/
