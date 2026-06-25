@@ -1,0 +1,294 @@
+{
+  "proveedor": "Arctic Paper Kostrzyn S.A",
+  "num_albaran": "443049-1",
+  "fecha": "2026-05-07",
+  "totales_documento": {
+    "num_bultos": 29,
+    "peso_kg": 24644.0,
+    "longitud_m": null
+  },
+  "ordenes": [
+    {
+      "orden_compra": "MAGSICDEPAP202604072-BELIN",
+      "bobinas": [
+        {
+          "num_bobina": "311220875",
+          "peso_bruto_kg": 869.0,
+          "ancho_mm": 870,
+          "longitud_m": 12339.0,
+          "diametro_mm": 1200,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "311220876",
+          "peso_bruto_kg": 868.0,
+          "ancho_mm": 870,
+          "longitud_m": 12339.0,
+          "diametro_mm": 1200,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "311220874",
+          "peso_bruto_kg": 865.0,
+          "ancho_mm": 870,
+          "longitud_m": 12339.0,
+          "diametro_mm": 1200,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "311220888",
+          "peso_bruto_kg": 861.0,
+          "ancho_mm": 870,
+          "longitud_m": 12226.0,
+          "diametro_mm": 1200,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "311220886",
+          "peso_bruto_kg": 857.0,
+          "ancho_mm": 870,
+          "longitud_m": 12226.0,
+          "diametro_mm": 1200,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "311220887",
+          "peso_bruto_kg": 862.0,
+          "ancho_mm": 870,
+          "longitud_m": 12226.0,
+          "diametro_mm": 1200,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "311220905",
+          "peso_bruto_kg": 861.0,
+          "ancho_mm": 870,
+          "longitud_m": 12223.0,
+          "diametro_mm": 1200,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "311220906",
+          "peso_bruto_kg": 861.0,
+          "ancho_mm": 870,
+          "longitud_m": 12223.0,
+          "diametro_mm": 1200,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "311220904",
+          "peso_bruto_kg": 858.0,
+          "ancho_mm": 870,
+          "longitud_m": 12223.0,
+          "diametro_mm": 1200,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "311220910",
+          "peso_bruto_kg": 863.0,
+          "ancho_mm": 870,
+          "longitud_m": 12261.0,
+          "diametro_mm": 1200,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "311220911",
+          "peso_bruto_kg": 862.0,
+          "ancho_mm": 870,
+          "longitud_m": 12261.0,
+          "diametro_mm": 1200,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "311220909",
+          "peso_bruto_kg": 859.0,
+          "ancho_mm": 870,
+          "longitud_m": 12261.0,
+          "diametro_mm": 1200,
+          "cb_proveedor": null,
+          "dudoso": false
+        }
+      ],
+      "subtotal_bobinas": 12,
+      "subtotal_peso_kg": 10346.0
+    },
+    {
+      "orden_compra": "MAGSICDEPAP202604070-BELIN",
+      "bobinas": [
+        {
+          "num_bobina": "311221531",
+          "peso_bruto_kg": 830.0,
+          "ancho_mm": 860,
+          "longitud_m": 13613.0,
+          "diametro_mm": 1200,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "311221529",
+          "peso_bruto_kg": 832.0,
+          "ancho_mm": 860,
+          "longitud_m": 13613.0,
+          "diametro_mm": 1200,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "311221527",
+          "peso_bruto_kg": 832.0,
+          "ancho_mm": 860,
+          "longitud_m": 13613.0,
+          "diametro_mm": 1200,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "311221530",
+          "peso_bruto_kg": 833.0,
+          "ancho_mm": 860,
+          "longitud_m": 13613.0,
+          "diametro_mm": 1200,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "311221528",
+          "peso_bruto_kg": 832.0,
+          "ancho_mm": 860,
+          "longitud_m": 13613.0,
+          "diametro_mm": 1200,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "311221538",
+          "peso_bruto_kg": 832.0,
+          "ancho_mm": 860,
+          "longitud_m": 13613.0,
+          "diametro_mm": 1200,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "311221534",
+          "peso_bruto_kg": 836.0,
+          "ancho_mm": 860,
+          "longitud_m": 13638.0,
+          "diametro_mm": 1200,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "311221536",
+          "peso_bruto_kg": 833.0,
+          "ancho_mm": 860,
+          "longitud_m": 13638.0,
+          "diametro_mm": 1200,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "311221537",
+          "peso_bruto_kg": 836.0,
+          "ancho_mm": 860,
+          "longitud_m": 13638.0,
+          "diametro_mm": 1200,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "311221535",
+          "peso_bruto_kg": 835.0,
+          "ancho_mm": 860,
+          "longitud_m": 13638.0,
+          "diametro_mm": 1200,
+          "cb_proveedor": null,
+          "dudoso": false
+        }
+      ],
+      "subtotal_bobinas": 10,
+      "subtotal_peso_kg": 8331.0
+    },
+    {
+      "orden_compra": "MAGSICDEPAP202604071-BELIN",
+      "bobinas": [
+        {
+          "num_bobina": "311220375",
+          "peso_bruto_kg": 862.0,
+          "ancho_mm": 870,
+          "longitud_m": 13875.0,
+          "diametro_mm": 1200,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "311221200",
+          "peso_bruto_kg": 854.0,
+          "ancho_mm": 870,
+          "longitud_m": 13784.0,
+          "diametro_mm": 1200,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "311221213",
+          "peso_bruto_kg": 859.0,
+          "ancho_mm": 870,
+          "longitud_m": 13868.0,
+          "diametro_mm": 1200,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "311221235",
+          "peso_bruto_kg": 849.0,
+          "ancho_mm": 870,
+          "longitud_m": 13685.0,
+          "diametro_mm": 1200,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "311221241",
+          "peso_bruto_kg": 850.0,
+          "ancho_mm": 870,
+          "longitud_m": 13720.0,
+          "diametro_mm": 1200,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "311221261",
+          "peso_bruto_kg": 851.0,
+          "ancho_mm": 870,
+          "longitud_m": 13762.0,
+          "diametro_mm": 1200,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "311221422",
+          "peso_bruto_kg": 842.0,
+          "ancho_mm": 870,
+          "longitud_m": 13668.0,
+          "diametro_mm": 1200,
+          "cb_proveedor": null,
+          "dudoso": false
+        }
+      ],
+      "subtotal_bobinas": 7,
+      "subtotal_peso_kg": 5967.0
+    }
+  ]
+}

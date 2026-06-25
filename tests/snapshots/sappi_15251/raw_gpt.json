@@ -1,0 +1,217 @@
+{
+  "proveedor": "Sappi Paper Holding GmbH",
+  "num_albaran": "519328",
+  "fecha": "2026-04-23",
+  "totales_documento": {
+    "num_bultos": 22,
+    "peso_kg": 23846.0,
+    "longitud_m": 340619
+  },
+  "ordenes": [
+    {
+      "orden_compra": "15251",
+      "subtotal_bobinas": null,
+      "subtotal_peso_kg": null,
+      "bobinas": [
+        {
+          "num_bobina": "63090861040242",
+          "peso_bruto_kg": 1080,
+          "ancho_mm": null,
+          "longitud_m": 15591,
+          "diametro_mm": null,
+          "cb_proveedor": "309086141080",
+          "dudoso": false
+        },
+        {
+          "num_bobina": "63090862040242",
+          "peso_bruto_kg": 1090,
+          "ancho_mm": null,
+          "longitud_m": 15640,
+          "diametro_mm": null,
+          "cb_proveedor": "309086241090",
+          "dudoso": false
+        },
+        {
+          "num_bobina": "63090863040242",
+          "peso_bruto_kg": 1092,
+          "ancho_mm": null,
+          "longitud_m": 15654,
+          "diametro_mm": null,
+          "cb_proveedor": "309086341092",
+          "dudoso": false
+        },
+        {
+          "num_bobina": "63090864040242",
+          "peso_bruto_kg": 1090,
+          "ancho_mm": null,
+          "longitud_m": 15651,
+          "diametro_mm": null,
+          "cb_proveedor": "309086441090",
+          "dudoso": false
+        },
+        {
+          "num_bobina": "63090881040242",
+          "peso_bruto_kg": 1096,
+          "ancho_mm": null,
+          "longitud_m": 15651,
+          "diametro_mm": null,
+          "cb_proveedor": "309088141096",
+          "dudoso": false
+        },
+        {
+          "num_bobina": "63090882040242",
+          "peso_bruto_kg": 1096,
+          "ancho_mm": null,
+          "longitud_m": 15636,
+          "diametro_mm": null,
+          "cb_proveedor": "309088241096",
+          "dudoso": false
+        },
+        {
+          "num_bobina": "63090883040242",
+          "peso_bruto_kg": 1102,
+          "ancho_mm": null,
+          "longitud_m": 15678,
+          "diametro_mm": null,
+          "cb_proveedor": "309088341102",
+          "dudoso": false
+        },
+        {
+          "num_bobina": "63090884040242",
+          "peso_bruto_kg": 1092,
+          "ancho_mm": null,
+          "longitud_m": 15651,
+          "diametro_mm": null,
+          "cb_proveedor": "309088441092",
+          "dudoso": false
+        },
+        {
+          "num_bobina": "63090904070242",
+          "peso_bruto_kg": 1082,
+          "ancho_mm": null,
+          "longitud_m": 15497,
+          "diametro_mm": null,
+          "cb_proveedor": "309090471082",
+          "dudoso": false
+        },
+        {
+          "num_bobina": "63090906070242",
+          "peso_bruto_kg": 1110,
+          "ancho_mm": null,
+          "longitud_m": 15831,
+          "diametro_mm": null,
+          "cb_proveedor": "309090671110",
+          "dudoso": false
+        },
+        {
+          "num_bobina": "63090921070242",
+          "peso_bruto_kg": 1066,
+          "ancho_mm": null,
+          "longitud_m": 15196,
+          "diametro_mm": null,
+          "cb_proveedor": "309092171066",
+          "dudoso": false
+        },
+        {
+          "num_bobina": "63090922020242",
+          "peso_bruto_kg": 1068,
+          "ancho_mm": null,
+          "longitud_m": 15197,
+          "diametro_mm": null,
+          "cb_proveedor": "309092221068",
+          "dudoso": false
+        },
+        {
+          "num_bobina": "63090922080242",
+          "peso_bruto_kg": 1064,
+          "ancho_mm": null,
+          "longitud_m": 15197,
+          "diametro_mm": null,
+          "cb_proveedor": "309092281064",
+          "dudoso": false
+        },
+        {
+          "num_bobina": "63090923030242",
+          "peso_bruto_kg": 1074,
+          "ancho_mm": null,
+          "longitud_m": 15296,
+          "diametro_mm": null,
+          "cb_proveedor": "309092331074",
+          "dudoso": false
+        },
+        {
+          "num_bobina": "63090923060242",
+          "peso_bruto_kg": 1080,
+          "ancho_mm": null,
+          "longitud_m": 15296,
+          "diametro_mm": null,
+          "cb_proveedor": "309092361080",
+          "dudoso": false
+        },
+        {
+          "num_bobina": "63090923080242",
+          "peso_bruto_kg": 1076,
+          "ancho_mm": null,
+          "longitud_m": 15296,
+          "diametro_mm": null,
+          "cb_proveedor": "309092381076",
+          "dudoso": false
+        },
+        {
+          "num_bobina": "63090923090242",
+          "peso_bruto_kg": 1068,
+          "ancho_mm": null,
+          "longitud_m": 15296,
+          "diametro_mm": null,
+          "cb_proveedor": "309092391068",
+          "dudoso": false
+        },
+        {
+          "num_bobina": "63090865040242",
+          "peso_bruto_kg": 1092,
+          "ancho_mm": null,
+          "longitud_m": 15651,
+          "diametro_mm": null,
+          "cb_proveedor": "309086541092",
+          "dudoso": false
+        },
+        {
+          "num_bobina": "63090866040242",
+          "peso_bruto_kg": 1074,
+          "ancho_mm": null,
+          "longitud_m": 15425,
+          "diametro_mm": null,
+          "cb_proveedor": "309086641074",
+          "dudoso": false
+        },
+        {
+          "num_bobina": "63090905070242",
+          "peso_bruto_kg": 1086,
+          "ancho_mm": null,
+          "longitud_m": 15497,
+          "diametro_mm": null,
+          "cb_proveedor": "309090571086",
+          "dudoso": false
+        },
+        {
+          "num_bobina": "63090924030242",
+          "peso_bruto_kg": 1082,
+          "ancho_mm": null,
+          "longitud_m": 15396,
+          "diametro_mm": null,
+          "cb_proveedor": "309092431082",
+          "dudoso": false
+        },
+        {
+          "num_bobina": "63090924060242",
+          "peso_bruto_kg": 1086,
+          "ancho_mm": null,
+          "longitud_m": 15396,
+          "diametro_mm": null,
+          "cb_proveedor": "309092461086",
+          "dudoso": false
+        }
+      ]
+    }
+  ]
+}

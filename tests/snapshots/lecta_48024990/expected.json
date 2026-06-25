@@ -1,0 +1,73 @@
+{
+  "proveedor": "Lecta",
+  "num_albaran": "480624990",
+  "fecha": "2026-04-14",
+  "totales_documento": {
+    "num_bultos": 6,
+    "peso_kg": 7488.0,
+    "longitud_m": null
+  },
+  "ordenes": [
+    {
+      "orden_compra": "15325",
+      "bobinas": [
+        {
+          "num_bobina": "50510500265333",
+          "peso_bruto_kg": 1242.0,
+          "ancho_mm": null,
+          "longitud_m": 11700.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "50510500265334",
+          "peso_bruto_kg": 1240.0,
+          "ancho_mm": null,
+          "longitud_m": 11700.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "50510500265335",
+          "peso_bruto_kg": 1240.0,
+          "ancho_mm": null,
+          "longitud_m": 11700.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "50510500265336",
+          "peso_bruto_kg": 1240.0,
+          "ancho_mm": null,
+          "longitud_m": 11700.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "50510700492414",
+          "peso_bruto_kg": 1282.0,
+          "ancho_mm": null,
+          "longitud_m": 11812.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "50510700495105",
+          "peso_bruto_kg": 1244.0,
+          "ancho_mm": null,
+          "longitud_m": 11383.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        }
+      ],
+      "subtotal_bobinas": null,
+      "subtotal_peso_kg": null
+    }
+  ]
+}
