@@ -35,6 +35,7 @@ def cliente(monkeypatch):
 
 def test_stats_trae_version_layouts_y_modo(cliente):
     d = cliente.get("/stats").get_json()
+    assert d["app_version"] == importlib.import_module("app").APP_VERSION
     assert d["version"].startswith("dev")          # sin version.txt (no es un build)
     assert d["layouts"] == {
         "oc":        "Lineas_Orden_Compra",

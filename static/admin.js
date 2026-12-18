@@ -92,7 +92,8 @@
       : '<p class="adm-nul">Sin extracciones desde el arranque.</p>';
     cont.innerHTML = '<h3>Servidor</h3>' + alerta + `
       <table class="adm-kv">
-        ${fila('Versión', `<code id="adm-version">${v(s.version)}</code>`)}
+        ${fila('Versión', esc(s.app_version ?? '—'))}
+        ${fila('Build', `<code id="adm-version">${v(s.version)}</code>`)}
         ${fila('Arranque', v(s.inicio ? Sesion.fecha(s.inicio) : null))}
         ${fila('Extracciones', `${s.total} · ${s.ok} OK · ${s.advertencias} aviso · ${s.errores} error`)}
         ${fila('Duración media', s.duracion_media_s != null ? `${fmt(s.duracion_media_s, 1)} s` : v(null))}

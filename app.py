@@ -99,6 +99,11 @@ def _static_v() -> str:
     )))
 
 
+# Versión de la aplicación: se cambia a mano al publicar (y se etiqueta en git: v1.2…).
+# La pantalla la muestra discreta (esquina inferior izquierda); /stats la da junto al build.
+APP_VERSION = "1.2"
+
+
 def _modo_pruebas() -> bool:
     # Botones de prueba (⚡ y "Verificar todas"): ocultos salvo MODO_PRUEBAS=1
     return os.getenv("MODO_PRUEBAS", "0").strip() == "1"
@@ -106,9 +111,11 @@ def _modo_pruebas() -> bool:
 
 def _version() -> str:
     """Build desplegado: version.txt lo escribe build.ps1 (hash de git + fecha). En desarrollo no existe."""
-    base = Path(sys._MEIPASS) if getattr(sys, "frozen", False) else Path(__file__).parent
+    # Solo dentro del .exe: el version.txt que build.ps1 deja en la raíz es del último build, no del código en marcha
+    if not getattr(sys, "frozen", False):
+        return f"dev ({_static_v()})"
     try:
-        return (base / "version.txt").read_text(encoding="utf-8-sig").strip()   # utf-8-sig: PS 5.1 escribe BOM
+        return (Path(sys._MEIPASS) / "version.txt").read_text(encoding="utf-8-sig").strip()   # utf-8-sig: PS 5.1 escribe BOM
     except OSError:
         return f"dev ({_static_v()})"
 
@@ -125,7 +132,8 @@ def _layouts() -> dict:
 
 @app.route("/")
 def index():
-    return render_template("index.html", static_v=_static_v(), modo_pruebas=_modo_pruebas())
+    return render_template("index.html", static_v=_static_v(), modo_pruebas=_modo_pruebas(),
+                           app_version=APP_VERSION)
 
 
 
@@ -312,7 +320,8 @@ def stats():
         **_stats,
         "duracion_media_s": round(_stats["duracion_total_s"] / total, 2) if total else None,
         # Para el panel de administrador (static/admin.js)
-        "version":      _version(),
+        "app_version":  APP_VERSION,
+        "version":      _version(),          # build: hash de git + fecha
         "layouts":      _layouts(),
         "modo_pruebas": _modo_pruebas(),
     })

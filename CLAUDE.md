@@ -58,7 +58,8 @@ build.ps1              # Genera dist/AlbaranesJomagar/ en el PC de desarrollo (u
 instalar-servicio.ps1  # Instala y arranca como servicio Windows con NSSM (en el servidor)
 ```
 
-- `build.ps1` escribe `version.txt` (hash corto de git, `-mod` si hay cambios sin commitear, y fecha; ignorado en git) y el `.spec` lo mete en `_internal`: el panel de administrador lo muestra para comprobar que el redespliegue ha entrado. Sin build, `/stats` da `dev (<static_v>)`
+- **Versión de la app** (desde la 1.2, 2026-12-18): `APP_VERSION` en `app.py`, a mano al publicar, + etiqueta git `vX.Y`. Se ve discreta en la pantalla (`#app-version`, esquina inferior izquierda, gris y casi transparente); no se muestran novedades en el sistema. `/stats` la da en `app_version` y el panel ⚙ la muestra como "Versión" (y el build aparte)
+- `build.ps1` escribe `version.txt` (hash corto de git, `-mod` si hay cambios sin commitear, y fecha; ignorado en git) y el `.spec` lo mete en `_internal`: el panel de administrador lo muestra como "Build" para comprobar que el redespliegue ha entrado. Solo se lee dentro del .exe: sin build (`python app.py`), `/stats` da `dev (<static_v>)` aunque haya un `version.txt` viejo en la raíz
 - `app.py`, `extractor.py` y `prompts/` van **dentro del .exe / `_internal`**: cualquier cambio de backend o de prompt exige `build.ps1` + redespliegue (copiar solo `static/` no basta).
 - `templates/` también va dentro: `index.html` carga `sesion.js` antes que `app.js`. Si se copia solo `static/` sin reconstruir, `app.js` falla (`Sesion is not defined`) y el visor no funciona.
 - Redespliegue: `nssm stop AlbaranesJomagar` → copiar `dist\AlbaranesJomagar\` encima de `C:\JomagarApp\paper-reel-extractor\dist\AlbaranesJomagar\` **sin borrar** `.env` ni `nssm.exe` (no salen del build) → `nssm start AlbaranesJomagar`.

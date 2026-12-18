@@ -1558,6 +1558,12 @@
     tr.sm-incident td { color: #92400e; }
 
 /* ── Panel de administrador (admin.js; solo con ?admin=1 o MODO_PRUEBAS) ── */
+    /* Versión: casi invisible, solo para consultar qué hay desplegado */
+    #app-version {
+      position: fixed; left: .6rem; bottom: .4rem; z-index: 1;
+      font-size: .65rem; color: var(--muted); opacity: .5;
+      pointer-events: none; user-select: none;
+    }
     #adm-btn {
       position: fixed; right: .75rem; bottom: .75rem; z-index: 960;   /* sobre el panel: lo abre y lo cierra */
       width: 2.5rem; height: 2.5rem; border-radius: 50%;

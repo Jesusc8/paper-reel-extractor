@@ -472,6 +472,9 @@
   </div>
 </div>
 
+<!-- Versión: discreta, solo para saber qué hay desplegado -->
+<div id="app-version" aria-hidden="true">v{{ app_version }}</div>
+
 <script>window.MODO_PRUEBAS = {{ 'true' if modo_pruebas else 'false' }};</script>
 <script src="{{ url_for('static', filename='sesion.js') }}?v={{ static_v }}"></script>
 <script src="{{ url_for('static', filename='app.js') }}?v={{ static_v }}"></script>

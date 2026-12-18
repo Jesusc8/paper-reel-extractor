@@ -83,7 +83,7 @@ def _servidor(recibido, evento):
 
     @app.route("/")
     def index():
-        html = render_template("index.html", static_v="test", modo_pruebas=False)
+        html = render_template("index.html", static_v="test", modo_pruebas=False, app_version="test")
         marca = '<script src="/static/sesion.js'
         assert marca in html, "index.html debe cargar sesion.js antes que app.js"
         return html.replace(marca, '<script src="/__test__/mock_fm.js"></script>\n' + marca, 1)
