@@ -1,7 +1,9 @@
+import base64
 import io
 import json
 import logging
 import os
+import re
 import sys
 import tempfile
 
@@ -19,8 +21,9 @@ from pathlib import Path
 from dotenv import load_dotenv
 from flask import Flask, jsonify, render_template, request
 from openai import OpenAI
+from PIL import Image
 
-from extractor import extraer_albaran
+from extractor import extraer_albaran, orientar_imagen
 from fm_client import FMClient
 from validators import (
     PROVEEDORES_PENDIENTES,
@@ -58,6 +61,8 @@ _mlog.addHandler(RotatingFileHandler(
 client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
 
 # Contadores en memoria — se reinician con el servidor
+_MAX_PAGINAS_ARCHIVOS = 10   # máx. archivos (hojas) que se unen en un solo albarán
+
 _stats: dict = {
     "inicio":           datetime.now(timezone.utc).isoformat(),
     "total":            0,
@@ -70,40 +75,90 @@ _stats: dict = {
 }
 
 
+# Copia para el contenedor Albaran_PDF: lado largo de un A4 a 200 DPI. Una foto del
+# iPad (4032 px, 3–4 MB) queda en unos 300 KB y sigue legible.
+_GUARDAR_DPI    = 200
+_GUARDAR_MAX_PX = round(11.69 * _GUARDAR_DPI)   # 2338 px
+
+
+def _imagen_para_guardar(data: bytes) -> bytes:
+    """Reduce una foto (ya enderezada) a JPEG de ~200 DPI para guardarla en FM."""
+    im = Image.open(io.BytesIO(data)).convert("RGB")
+    im.thumbnail((_GUARDAR_MAX_PX, _GUARDAR_MAX_PX))
+    buf = io.BytesIO()
+    # dpi en el JPEG → la página del PDF sale de tamaño A4 en vez de 4032 pt
+    im.save(buf, "JPEG", quality=80, dpi=(_GUARDAR_DPI, _GUARDAR_DPI))
+    return buf.getvalue()
+
+
 @app.route("/")
 def index():
-    return render_template("index.html")
+    from pathlib import Path as _P
+    _static = _P(__file__).parent / "static"
+    _v = str(int(max(
+        (_static / f).stat().st_mtime for f in ("app.js", "app.css", "sesion.js")
+    )))
+    # Botones de prueba (⚡ y "Verificar todas"): ocultos salvo MODO_PRUEBAS=1
+    modo_pruebas = os.getenv("MODO_PRUEBAS", "0").strip() == "1"
+    return render_template("index.html", static_v=_v, modo_pruebas=modo_pruebas)
 
 
 
 @app.route("/upload", methods=["POST"])
 def upload():
-    if "pdf" not in request.files:
+    archivos = [a for a in request.files.getlist("pdf") if a and a.filename]
+    if not archivos:
         return jsonify({"error": "No se recibió ningún archivo"}), 400
-
-    archivo = request.files["pdf"]
-    nombre  = archivo.filename.lower()
-    ext     = Path(nombre).suffix
+    if len(archivos) > _MAX_PAGINAS_ARCHIVOS:
+        return jsonify({"error": f"Máximo {_MAX_PAGINAS_ARCHIVOS} archivos por albarán."}), 400
 
     _ALLOWED = {".pdf", ".jpg", ".jpeg", ".png"}
-    if ext not in _ALLOWED:
+    if any(Path(a.filename.lower()).suffix not in _ALLOWED for a in archivos):
         return jsonify({"error": "Formato no admitido. Usa PDF, JPG o PNG."}), 400
+
+    nombre_log = " + ".join(a.filename for a in archivos)
 
     with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as tmp:
         tmp_path = Path(tmp.name)
 
-    if ext == ".pdf":
-        archivo.save(str(tmp_path))
+    # pdf_guardar: copia del albarán que la web pasa a FM para el contenedor Albaran_PDF
+    # (sustituye a la foto). Las fotos van reducidas a 200 DPI; el PDF de análisis no se toca.
+    ext0 = Path(archivos[0].filename.lower()).suffix
+    if len(archivos) == 1 and ext0 == ".pdf":
+        archivos[0].save(str(tmp_path))
+        pdf_guardar = tmp_path.read_bytes()
     else:
-        # Imagen escaneada → convertir a PDF de una página con PyMuPDF
+        # Una o varias hojas (PDF/imagen) → un único PDF, en el orden recibido
         import fitz as _fitz
-        img_bytes = archivo.read()
-        img_stream = io.BytesIO(img_bytes)
-        img_doc = _fitz.open(stream=img_stream, filetype=ext.lstrip("."))
-        pdf_bytes = img_doc.convert_to_pdf()
-        img_doc.close()
-        tmp_path.write_bytes(pdf_bytes)
-        print(f"  [IMG→PDF] {nombre} ({len(img_bytes)//1024} KB) convertida a PDF")
+        merged  = _fitz.open()
+        guardar = _fitz.open()
+        for a in archivos:
+            ext = Path(a.filename.lower()).suffix
+            data = a.read()
+            if ext == ".pdf":
+                src = _fitz.open(stream=data, filetype="pdf")
+                guardar.insert_pdf(src)
+            else:
+                # Imagen escaneada → PDF de una página. Antes se endereza: una foto
+                # tumbada hace que GPT lea filas cruzadas (ver orientar_imagen)
+                enderezada = orientar_imagen(client, data)
+                tipo = ext.lstrip(".") if enderezada is data else "jpg"
+                data = enderezada
+                img_doc = _fitz.open(stream=io.BytesIO(data), filetype=tipo)
+                src = _fitz.open(stream=img_doc.convert_to_pdf(), filetype="pdf")
+                img_doc.close()
+                print(f"  [IMG→PDF] {a.filename} ({len(data)//1024} KB) convertida a PDF")
+                ligera = _fitz.open(stream=io.BytesIO(_imagen_para_guardar(data)), filetype="jpg")
+                guardar.insert_pdf(_fitz.open(stream=ligera.convert_to_pdf(), filetype="pdf"))
+                ligera.close()
+            merged.insert_pdf(src)
+            src.close()
+        merged.save(str(tmp_path))
+        merged.close()
+        pdf_guardar = guardar.tobytes(garbage=3, deflate=True)
+        guardar.close()
+        if len(archivos) > 1:
+            print(f"  [MERGE] {len(archivos)} archivos unidos: {nombre_log}")
 
     fm_lineas_raw = request.form.get("fm_lineas")
     fm_lineas = json.loads(fm_lineas_raw) if fm_lineas_raw else None
@@ -126,7 +181,7 @@ def upload():
         dur = round(time.monotonic() - t0, 2)
         _mlog.info(json.dumps({
             "ts":          datetime.now(timezone.utc).isoformat(),
-            "file":        archivo.filename,
+            "file":        nombre_log,
             "proveedor":   albaran.proveedor,
             "num_albaran": albaran.num_albaran,
             "num_bobinas": albaran.num_bobinas,
@@ -195,14 +250,21 @@ def upload():
                 }
                 for oc in albaran.ordenes
             ],
+            # La web lo separa de los datos (no va a la sesión de localStorage) y lo pasa
+            # al script FM guardar_albaran_pdf al guardar la recepción
+            "pdf_guardar": {
+                "nombre": "albaran_" + (re.sub(r"[^\w-]+", "_", albaran.num_albaran).strip("_") or "sin_numero") + ".pdf",
+                "b64":    base64.b64encode(pdf_guardar).decode(),
+            },
         }
+        print(f"  [PDF] Copia para el contenedor: {len(pdf_guardar)//1024} KB")
         return jsonify(datos)
 
     except Exception as exc:
         dur = round(time.monotonic() - t0, 2)
         _mlog.info(json.dumps({
             "ts": datetime.now(timezone.utc).isoformat(),
-            "file": archivo.filename,
+            "file": nombre_log,
             "duration_s": dur,
             "ok": False,
             "error": str(exc),
@@ -210,7 +272,7 @@ def upload():
         _stats["total"]           += 1
         _stats["errores"]         += 1
         _stats["duracion_total_s"] = round(_stats["duracion_total_s"] + dur, 2)
-        nombre = archivo.filename  # proveedor desconocido en error; agrupamos por fichero
+        nombre = nombre_log  # proveedor desconocido en error; agrupamos por fichero
         _stats["por_proveedor"].setdefault(nombre, {"ok": 0, "adv": 0, "err": 0})["err"] += 1
         return jsonify({"error": str(exc)}), 500
 
@@ -225,6 +287,40 @@ def stats():
         **_stats,
         "duracion_media_s": round(_stats["duracion_total_s"] / total, 2) if total else None,
     })
+
+
+@app.route("/fm/zones")
+def fm_zones():
+    """Devuelve zonas y filas (con su __ID_Movimiento_Zona) desde Movimientos_Stock_Zonas_DEV."""
+    layout = os.environ.get("FM_LAYOUT_ZONAS", "Movimientos_Stock_Zonas_DEV")
+    try:
+        with FMClient() as fm:
+            records = fm.get_all_records(layout)
+        from collections import defaultdict
+        # {zona: {fila: (localizacion, id)}}
+        groups: dict[str, dict] = defaultdict(dict)
+        for rec in records:
+            fd   = rec.get("fieldData", {})
+            zona = str(fd.get("Zona", "")).strip()
+            fila = str(fd.get("Fila", "")).strip()
+            loc  = str(fd.get("Localizacion", "")).strip()
+            zid  = str(fd.get("__ID_Movimiento_Zona", "")).strip()
+            if zona and fila:
+                if fila not in groups[zona]:
+                    groups[zona][fila] = (loc or f"{zona} - Fila {fila}", zid)
+        result = [
+            {
+                "zona": z,
+                "filas": [
+                    {"fila": f, "localizacion": groups[z][f][0], "id": groups[z][f][1]}
+                    for f in sorted(groups[z], key=lambda x: int(x) if x.isdigit() else x)
+                ],
+            }
+            for z in sorted(groups)
+        ]
+        return jsonify({"zones": result})
+    except Exception as exc:
+        return jsonify({"error": str(exc)}), 500
 
 
 @app.route("/fm/fields")

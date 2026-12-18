@@ -1,0 +1,241 @@
+[
+  {
+    "fn": "registrar_cabecera",
+    "args": {
+      "proveedor": "Norske Skog",
+      "num_albaran": "82479617/82479618",
+      "fecha": "2026-05-18"
+    },
+    "result": "OK — Norske Skog · 82479617/82479618 · 2026-05-18"
+  },
+  {
+    "fn": "iniciar_orden_compra",
+    "args": {
+      "orden_compra": "16092",
+      "producto": "Norcote Super H 80 g/m2",
+      "gramaje_gm2": 80,
+      "ancho_mm": 860,
+      "diametro_mm": 1250,
+      "subtotal_bobinas": 8,
+      "subtotal_peso_kg": 10568
+    },
+    "result": "OK — orden '16092' iniciada"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "4180177712841001",
+      "peso_bruto_kg": 1284,
+      "longitud_m": 18350,
+      "dudoso": false
+    },
+    "result": "OK #1: 4180177712841001 / 1284 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "4180177812921001",
+      "peso_bruto_kg": 1292,
+      "longitud_m": 18350,
+      "dudoso": false
+    },
+    "result": "OK #2: 4180177812921001 / 1292 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "4180178413341001",
+      "peso_bruto_kg": 1334,
+      "longitud_m": 19300,
+      "dudoso": false
+    },
+    "result": "OK #3: 4180178413341001 / 1334 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "4180179813421001",
+      "peso_bruto_kg": 1342,
+      "longitud_m": 19400,
+      "dudoso": false
+    },
+    "result": "OK #4: 4180179813421001 / 1342 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "4180179913501001",
+      "peso_bruto_kg": 1350,
+      "longitud_m": 19400,
+      "dudoso": false
+    },
+    "result": "OK #5: 4180179913501001 / 1350 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "4180180813201001",
+      "peso_bruto_kg": 1320,
+      "longitud_m": 19100,
+      "dudoso": false
+    },
+    "result": "OK #6: 4180180813201001 / 1320 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "4180180913281001",
+      "peso_bruto_kg": 1328,
+      "longitud_m": 19100,
+      "dudoso": false
+    },
+    "result": "OK #7: 4180180913281001 / 1328 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "4180193413181001",
+      "peso_bruto_kg": 1318,
+      "longitud_m": 19100,
+      "dudoso": false
+    },
+    "result": "OK #8: 4180193413181001 / 1318 kg"
+  },
+  {
+    "fn": "iniciar_orden_compra",
+    "args": {
+      "orden_compra": "16092",
+      "producto": "Norcote Super H 90 g/m2",
+      "gramaje_gm2": 90,
+      "ancho_mm": 860,
+      "diametro_mm": 1250,
+      "subtotal_bobinas": 11,
+      "subtotal_peso_kg": 14344
+    },
+    "result": "OK — orden '16092' iniciada"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "4180195612941001",
+      "peso_bruto_kg": 1294,
+      "longitud_m": 16770,
+      "dudoso": false
+    },
+    "result": "OK #9: 4180195612941001 / 1294 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "4180196012941001",
+      "peso_bruto_kg": 1294,
+      "longitud_m": 16770,
+      "dudoso": false
+    },
+    "result": "OK #10: 4180196012941001 / 1294 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "4180196112981001",
+      "peso_bruto_kg": 1298,
+      "longitud_m": 16770,
+      "dudoso": false
+    },
+    "result": "OK #11: 4180196112981001 / 1298 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "4180196213021001",
+      "peso_bruto_kg": 1302,
+      "longitud_m": 16770,
+      "dudoso": false
+    },
+    "result": "OK #12: 4180196213021001 / 1302 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "4180196413021001",
+      "peso_bruto_kg": 1302,
+      "longitud_m": 16770,
+      "dudoso": false
+    },
+    "result": "OK #13: 4180196413021001 / 1302 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "4180197013081001",
+      "peso_bruto_kg": 1308,
+      "longitud_m": 16770,
+      "dudoso": false
+    },
+    "result": "OK #14: 4180197013081001 / 1308 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "4180197313101001",
+      "peso_bruto_kg": 1310,
+      "longitud_m": 16770,
+      "dudoso": false
+    },
+    "result": "OK #15: 4180197313101001 / 1310 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "4180197413141001",
+      "peso_bruto_kg": 1314,
+      "longitud_m": 16770,
+      "dudoso": false
+    },
+    "result": "OK #16: 4180197413141001 / 1314 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "4180197513161001",
+      "peso_bruto_kg": 1316,
+      "longitud_m": 16770,
+      "dudoso": false
+    },
+    "result": "OK #17: 4180197513161001 / 1316 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "4180197613161001",
+      "peso_bruto_kg": 1316,
+      "longitud_m": 16770,
+      "dudoso": false
+    },
+    "result": "OK #18: 4180197613161001 / 1316 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "4180198712901001",
+      "peso_bruto_kg": 1290,
+      "longitud_m": 16770,
+      "dudoso": false
+    },
+    "result": "OK #19: 4180198712901001 / 1290 kg"
+  },
+  {
+    "fn": "registrar_totales",
+    "args": {
+      "num_bultos": 19,
+      "peso_kg": 24912,
+      "longitud_m": 336570
+    },
+    "result": "OK — totales: {'num_bultos': 19, 'peso_kg': 24912, 'longitud_m': 336570}"
+  },
+  {
+    "fn": "finalizar",
+    "args": {},
+    "result": "OK — extraccion finalizada (19 bobinas registradas)"
+  }
+]

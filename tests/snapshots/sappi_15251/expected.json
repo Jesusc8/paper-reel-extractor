@@ -1,15 +1,19 @@
 {
   "proveedor": "Sappi Paper Holding GmbH",
-  "num_albaran": "519328",
+  "num_albaran": "519328/519329/519330",
   "fecha": "2026-04-23",
   "totales_documento": {
     "num_bultos": 22,
     "peso_kg": 23846.0,
-    "longitud_m": 340619.0
+    "longitud_m": null
   },
   "ordenes": [
     {
       "orden_compra": "15251",
+      "producto": "GALERIE BRITE SILK",
+      "gramaje_gm2": 80,
+      "ancho_mm": 860,
+      "diametro_mm": null,
       "bobinas": [
         {
           "num_bobina": "63090861040242",
@@ -210,8 +214,8 @@
           "dudoso": false
         }
       ],
-      "subtotal_bobinas": null,
-      "subtotal_peso_kg": null
+      "subtotal_bobinas": 22,
+      "subtotal_peso_kg": 23846.0
     }
   ]
 }

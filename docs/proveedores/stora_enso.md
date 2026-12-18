@@ -22,10 +22,13 @@
 
 ## Código de barras (CB almacén)
 
-- **Dígitos**: 16
-- **Fórmula**: `num_bobina[:8] + peso.zfill(4) + 4_dígitos_internos`
-- Los **4 últimos dígitos** no figuran en el albarán → se capturan escaneando la cartela.
-- **Prefijo verificable**: `31401625` + `1064` = `314016251064` (12 dígitos)
+- **Dígitos**: depende del papel (`producto`)
+  - **Publipress**: 12 exactos = `num_bobina[:8] + peso.zfill(4)`
+  - **Newspress**: 16 = lo anterior + 4 dígitos finales (cartela `42155074 0870 1209`). No están en el albarán ni como dato en la cartela: no se validan, solo se guardan con el código
+  - Otro papel: se trata como Publipress
+  - Un camión trae un solo producto: el albarán ya viene con su nombre
+- El peso de la cartela es el único del albarán expresado en kg (`Gewicht (KG)`).
+- **Ejemplo**: `31401625` + `1064` = `314016251064`
 
 ## Notas de extracción
 

@@ -10,6 +10,10 @@
   "ordenes": [
     {
       "orden_compra": "16092",
+      "producto": "Norcote Super H 80 g/m2",
+      "gramaje_gm2": 80,
+      "ancho_mm": 860,
+      "diametro_mm": 1250,
       "bobinas": [
         {
           "num_bobina": "4120236313521001",
@@ -120,7 +124,7 @@
           "dudoso": false
         },
         {
-          "num_bobina": "4180000011276100",
+          "num_bobina": "4180000112761001",
           "peso_bruto_kg": 1276.0,
           "ancho_mm": null,
           "longitud_m": 19000.0,
@@ -129,7 +133,7 @@
           "dudoso": false
         },
         {
-          "num_bobina": "4180000051300100",
+          "num_bobina": "4180000513001001",
           "peso_bruto_kg": 1300.0,
           "ancho_mm": null,
           "longitud_m": 19000.0,
@@ -138,7 +142,7 @@
           "dudoso": false
         },
         {
-          "num_bobina": "4180000071280100",
+          "num_bobina": "4180000712801001",
           "peso_bruto_kg": 1280.0,
           "ancho_mm": null,
           "longitud_m": 19000.0,
@@ -147,7 +151,7 @@
           "dudoso": false
         },
         {
-          "num_bobina": "4180000091294100",
+          "num_bobina": "4180000912941001",
           "peso_bruto_kg": 1294.0,
           "ancho_mm": null,
           "longitud_m": 19000.0,
@@ -174,8 +178,8 @@
           "dudoso": false
         }
       ],
-      "subtotal_bobinas": null,
-      "subtotal_peso_kg": null
+      "subtotal_bobinas": 18,
+      "subtotal_peso_kg": 23860.0
     }
   ]
 }

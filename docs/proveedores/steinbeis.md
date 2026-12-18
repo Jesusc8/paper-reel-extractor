@@ -23,10 +23,9 @@
 ## Código de barras (CB almacén)
 
 - **Dígitos**: 14
-- **Fórmula**: `num_bobina[:10] + peso_bruto_kg.zfill(4)`
-- **Ejemplo**: `6261325403` + `1183` = `62613254031183`
-
-> Nótese que el `num_bobina` de 14 dígitos ya **incluye el peso** en los últimos 4. El CB = `num_bobina` directamente.
+- **Fórmula**: CB = `num_bobina` (Packaging no.) tal cual — ya lleva el peso bruto en los 4 últimos (`6261325403` + `1183` = `62613254031183`). Solo si GPT da 10 dígitos se completa con `peso_bruto_kg.zfill(4)`.
+- **Qué escanear**: el código grande, abajo a la derecha de la cartela.
+- **Comprobación en la extracción** (`_error_fila`): si los 4 últimos dígitos no son el Gross(kg) de la fila, GPT la relee.
 
 ## Problema de extracción: página gigante
 

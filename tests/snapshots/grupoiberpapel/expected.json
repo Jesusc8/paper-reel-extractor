@@ -1,0 +1,235 @@
+{
+  "proveedor": "PAPELERA GUIPUZCOANA DE ZICUÑAGA, S.A.U.",
+  "num_albaran": "2607VA06719",
+  "fecha": "2026-06-02",
+  "totales_documento": null,
+  "ordenes": [
+    {
+      "orden_compra": "2607VP02719/10000",
+      "producto": "OFFSET BOB M76 BLANCO K2 1ªCAL",
+      "gramaje_gm2": 60,
+      "ancho_mm": 890,
+      "diametro_mm": null,
+      "bobinas": [
+        {
+          "num_bobina": "08222321",
+          "peso_bruto_kg": 879.0,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "08222322",
+          "peso_bruto_kg": 882.0,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "08222323",
+          "peso_bruto_kg": 877.0,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "08222324",
+          "peso_bruto_kg": 878.0,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "08222325",
+          "peso_bruto_kg": 882.0,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "08222329",
+          "peso_bruto_kg": 883.0,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "08222330",
+          "peso_bruto_kg": 884.0,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "08222331",
+          "peso_bruto_kg": 881.0,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "08222332",
+          "peso_bruto_kg": 883.0,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "08222333",
+          "peso_bruto_kg": 882.0,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "08222346",
+          "peso_bruto_kg": 884.0,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "08222347",
+          "peso_bruto_kg": 886.0,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "08222348",
+          "peso_bruto_kg": 885.0,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "08222349",
+          "peso_bruto_kg": 884.0,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "08222350",
+          "peso_bruto_kg": 883.0,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "08222380",
+          "peso_bruto_kg": 874.0,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "08222381",
+          "peso_bruto_kg": 878.0,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "08222382",
+          "peso_bruto_kg": 874.0,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "08222383",
+          "peso_bruto_kg": 877.0,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "08222384",
+          "peso_bruto_kg": 878.0,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "08222390",
+          "peso_bruto_kg": 877.0,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "08222391",
+          "peso_bruto_kg": 883.0,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "08222392",
+          "peso_bruto_kg": 877.0,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "08222393",
+          "peso_bruto_kg": 880.0,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        }
+      ],
+      "subtotal_bobinas": null,
+      "subtotal_peso_kg": null
+    }
+  ]
+}

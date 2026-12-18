@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Pruebas de sesión</title>
+<!-- Mismo origen que el visor: comparte localStorage e IndexedDB con él -->
+<script src="/static/sesion.js"></script>
+</head>
+<body>
+<pre id="log"></pre>
+<iframe id="f" style="width:1200px;height:800px;border:1px solid #ccc"></iframe>
+<script>
+// Escenarios de la sesión por recepción (tests/test_sesion_navegador.py los lanza en
+// Edge/Chrome headless y lee el resultado de POST /__resultado__). El visor va en el iframe
+// con tests/web/mock_fm.js inyectado: FileMaker y /upload simulados.
+'use strict';
+const frame = document.getElementById('f');
+const logEl = document.getElementById('log');
+const log = m => { logEl.textContent += m + '\n'; };
+const espera = ms => new Promise(r => setTimeout(r, ms));
+let nonce = 0;
+
+const DESC = 'PAPEL 90 gr 860 mm';
+const qsCliente = (recep, art = 'A1') =>
+  `id_recepcion=${recep}&id_articulo=${art}&articulo=${encodeURIComponent(DESC)}`;
+const KEY = (recep, art = 'A1') => `albaran_scan_data:${recep}:${art}`;
+const LS = k => { const s = localStorage.getItem(k); return s ? JSON.parse(s) : null; };
+
+function cargar(qs = '') {
+  return new Promise((res, rej) => {
+    const t = setTimeout(() => rej(new Error('tiempo agotado cargando el visor ?' + qs)), 15000);
+    frame.onload = () => { clearTimeout(t); res(frame.contentWindow); };
+    frame.src = '/?' + (qs ? qs + '&' : '') + '_n=' + (++nonce);
+  });
+}
+
+async function hasta(cond, desc, ms = 8000) {
+  const t0 = Date.now();
+  while (Date.now() - t0 < ms) {
+    try { const v = await cond(); if (v) return v; } catch { /* aún no */ }
+    await espera(50);
+  }
+  throw new Error('tiempo agotado esperando: ' + desc);
+}
+function ok(c, msg) { if (!c) throw new Error(msg); }
+function eq(a, b, msg) {
+  if (a !== b) throw new Error(`${msg}: esperado ${JSON.stringify(b)}, obtenido ${JSON.stringify(a)}`);
+}
+
+const $ = (w, sel) => w.document.querySelector(sel);
+const banner = w => $(w, '.restore-banner');
+const b64 = s => btoa(s);
+
+// Respuesta de /upload con la forma real de app.py
+function albaran(num, { pdf = true } = {}) {
+  return () => ({
+    proveedor: 'Holmen', num_albaran: num, fecha: '2026-11-16',
+    num_bobinas: 2, longitud_total_m: 0, peso_bruto_total_kg: 1108, duracion_s: 1,
+    aviso_proveedor: null, validacion_totales: null,
+    ordenes: [{
+      orden_compra: '3063', producto: 'PAPEL', gramaje_gm2: 90, ancho_mm: 860, diametro_mm: null,
+      num_bobinas: 2, longitud_total_m: 0, peso_total_kg: 1108,
+      subtotal_bobinas: 2, subtotal_peso_kg: 1108, linea_incompleta: false,
+      bobinas: [
+        { num_bobina: '71709321', peso_bruto_kg: 556 },
+        { num_bobina: '71709322', peso_bruto_kg: 552 },
+      ],
+    }],
+    ...(pdf ? { pdf_guardar: {
+      nombre: `albaran_${num}.pdf`,
+      b64: typeof pdf === 'string' ? pdf : b64('%PDF-' + num),
+    } } : {}),
+  });
+}
+
+function hoja(w) { return new w.File(['%PDF-1.4 prueba'], 'hoja1.pdf', { type: 'application/pdf' }); }
+
+async function analizar(w, { esperarPdf = true } = {}) {
+  const antes = __cfg.subidas || 0;
+  w.addFiles([hoja(w)]);
+  $(w, '#analyze-btn').click();
+  await hasta(() => $(w, '#global-fm-btn'), 'resultados tras analizar');
+  eq(__cfg.subidas, antes + 1, 'una llamada a /upload');
+  if (!esperarPdf) return;
+  // pdfGuardar es asíncrono: esperar a que el PDF (o su borrado) llegue a IndexedDB
+  const esperado = __cfg.respuestaUpload().pdf_guardar?.b64 ?? null;
+  const k = w.sessionKey();
+  await hasta(async () => ((await Sesion.pdfCargar(k))?.b64 ?? null) === esperado,
+    'PDF escrito en IndexedDB');
+}
+
+async function recuperar(w) {
+  $(w, '#restore-yes').click();
+  await hasta(() => $(w, '#global-fm-btn'), 'resultados tras Recuperar');
+}
+
+async function abrirGuardar(w) {
+  $(w, '#global-fm-btn').click();
+  await hasta(() => !$(w, '#fm-modal').hidden, 'modal de guardado');
+  return $(w, '#fm-insert-btn');
+}
+
+async function guardarFM(w) {
+  const btn = await abrirGuardar(w);
+  const n = w.__fm.length;
+  btn.click();
+  await hasta(() => $(w, '#fm-result').style.display === 'block', 'resultado del guardado');
+  return w.__fm.slice(n);
+}
+
+const scripts = env => env.map(x => x.nombre).join(',');
+
+async function limpiar() {
+  frame.onload = null;
+  frame.src = 'about:blank';
+  await espera(150);
+  localStorage.clear();
+  await new Promise(res => {
+    const r = indexedDB.deleteDatabase('albaranes_jomagar');
+    r.onsuccess = r.onerror = () => res();
+    r.onblocked = () => setTimeout(res, 500);
+  });
+  window.__cfg = { respuestaUpload: albaran('ALB-1') };
+  window.__errores = [];
+}
+
+// ── Escenarios ────────────────────────────────────────────────
+const E = {};
+
+E.clave_por_recepcion = async () => {
+  const w = await cargar(qsCliente('R1'));
+  await analizar(w);
+  const d = LS(KEY('R1'));
+  eq(d?.num_albaran, 'ALB-1', 'sesión con la clave de la recepción');
+  eq(d._ctx.id_recepcion, 'R1', '_ctx.id_recepcion');
+  eq(d._ctx.id_articulo, 'A1', '_ctx.id_articulo');
+  eq(localStorage.getItem('albaran_scan_data'), null, 'no usa la clave genérica');
+  ok(!localStorage.getItem(KEY('R1')).includes(b64('%PDF-ALB-1')), 'el PDF no va en localStorage');
+};
+
+E.otra_recepcion_no_ofrece_recuperar = async () => {
+  let w = await cargar(qsCliente('R1'));
+  await analizar(w);
+  w = await cargar(qsCliente('R2'));
+  eq(banner(w), null, 'R2 no ve la sesión de R1');
+  w = await cargar(qsCliente('R1', 'A2'));
+  eq(banner(w), null, 'otro artículo de la misma recepción no la ve');
+  w = await cargar(qsCliente('R1'));
+  const t = banner(w)?.textContent || '';
+  ok(t.includes('ALB-1'), 'R1 sí ve su sesión');
+  ok(t.includes('guardada el'), 'el aviso muestra cuándo se guardó');
+  ok(t.includes('escaneadas 0/2'), 'el aviso muestra el progreso del escaneo');
+  eq($(w, '#restore-yes').textContent, 'Recuperar', 'botón Recuperar');
+};
+
+E.dos_recepciones_conviven = async () => {
+  __cfg.respuestaUpload = albaran('ALB-R1');
+  let w = await cargar(qsCliente('R1'));
+  await analizar(w);
+  __cfg.respuestaUpload = albaran('ALB-R2');
+  w = await cargar(qsCliente('R2'));
+  await analizar(w);
+  w = await cargar(qsCliente('R1'));
+  ok(banner(w)?.textContent.includes('ALB-R1'), 'R1 conserva su albarán tras analizar R2');
+  await recuperar(w);
+  const env = await guardarFM(w);
+  const pdf = env.find(x => x.nombre === 'guardar_albaran_pdf');
+  ok(pdf, 'R1 envía su PDF');
+  eq(JSON.parse(pdf.param).b64, b64('%PDF-ALB-R1'), 'el PDF es el de R1, no el de R2');
+  w = await cargar(qsCliente('R2'));
+  ok(banner(w)?.textContent.includes('ALB-R2'), 'R2 conserva el suyo');
+};
+
+E.pdf_se_recupera_y_va_antes_que_los_datos = async () => {
+  let w = await cargar(qsCliente('R1'));
+  await analizar(w);
+  w = await cargar(qsCliente('R1'));
+  await recuperar(w);
+  const env = await guardarFM(w);
+  eq($(w, '#fm-sin-pdf'), null, 'sin aviso de "no hay PDF"');
+  eq(scripts(env), 'guardar_albaran_pdf,recepcion_cliente_completada', 'orden de los scripts FM');
+  const p = JSON.parse(env[0].param);
+  eq(p.id_recepcion, 'R1', 'id_recepcion del PDF');
+  eq(p.nombre, 'albaran_ALB-1.pdf', 'nombre del PDF');
+  eq(p.b64, b64('%PDF-ALB-1'), 'contenido del PDF');
+  eq(JSON.parse(env[1].param).id_recepcion, 'R1', 'id_recepcion de los datos');
+};
+
+E.pdf_grande_se_recupera_integro = async () => {
+  const grande = 'A'.repeat(6 * 1024 * 1024);   // 6 MB: no cabría en localStorage
+  __cfg.respuestaUpload = albaran('GRANDE', { pdf: grande });
+  let w = await cargar(qsCliente('R1'));
+  await analizar(w);
+  ok(localStorage.getItem(KEY('R1')).length < 100000, 'la sesión de localStorage sigue siendo pequeña');
+  w = await cargar(qsCliente('R1'));
+  await recuperar(w);
+  const env = await guardarFM(w);
+  eq(JSON.parse(env.find(x => x.nombre === 'guardar_albaran_pdf').param).b64.length,
+     grande.length, 'PDF íntegro');
+};
+
+E.escaneo_recuperado_llega_a_fm = async () => {
+  let w = await cargar(qsCliente('R1'));
+  await analizar(w);
+  // Simula una bobina escaneada antes de la interrupción. Primero se sale del visor: al salir,
+  // pagehide vuelve a guardar la sesión y pisaría el cambio
+  frame.src = 'about:blank';
+  await espera(150);
+  const d = LS(KEY('R1'));
+  Object.assign(d.ordenes[0].bobinas[0], { codigo_cb: '7170932105561072', _scan_done: true, ubicacion: 'Zona PB - Fila 1' });
+  localStorage.setItem(KEY('R1'), JSON.stringify(d));
+  w = await cargar(qsCliente('R1'));
+  ok(banner(w).textContent.includes('escaneadas 1/2'), 'el aviso cuenta la escaneada');
+  await recuperar(w);
+  const env = await guardarFM(w);
+  const json = JSON.parse(env.find(x => x.nombre === 'recepcion_cliente_completada').param).json;
+  eq(json.bobinas[0].codigo_cb, '7170932105561072', 'el CB escaneado llega a FM');
+  eq(json.bobinas[0].ubicacion, 'Zona PB - Fila 1', 'la ubicación llega a FM');
+  ok(!('_ctx' in json) && !('_enviado_fm' in json), 'los campos internos no van a FM');
+};
+
+E.marca_enviado_y_reenvio_en_dos_pasos = async () => {
+  let w = await cargar(qsCliente('R1'));
+  await analizar(w);
+  let btn = await abrirGuardar(w);
+  eq(btn.textContent, 'Guardar Recepción →', 'primer envío: botón normal');
+  let n = w.__fm.length;
+  btn.click();
+  await hasta(() => w.__fm.slice(n).some(x => x.nombre === 'recepcion_cliente_completada'),
+    'primer envío en un solo clic');
+  ok(LS(KEY('R1'))._enviado_fm, 'la sesión queda marcada como enviada (no se borra)');
+
+  w = await cargar(qsCliente('R1'));
+  ok(banner(w).textContent.includes('ya enviada a FM'), 'el aviso dice que ya se envió');
+  eq($(w, '#restore-yes').textContent, 'Ver', 'botón Ver');
+  await recuperar(w);
+  btn = await abrirGuardar(w);
+  ok(btn.textContent.startsWith('Reenviar a FM'), 'botón de reenvío');
+  n = w.__fm.length;
+  btn.click();
+  await espera(300);
+  eq(w.__fm.length, n, 'el primer clic no reenvía');
+  ok(btn.textContent.includes('Pulsa otra vez'), 'pide confirmación');
+  // Cerrar y volver a abrir el modal anula la confirmación a medias
+  btn = await abrirGuardar(w);
+  ok(btn.textContent.startsWith('Reenviar a FM'), 'al reabrir vuelve a pedir confirmación');
+  btn.click();
+  await espera(300);
+  eq(w.__fm.length, n, 'tras reabrir, el primer clic tampoco reenvía');
+  btn.click();
+  await hasta(() => w.__fm.slice(n).some(x => x.nombre === 'recepcion_cliente_completada'),
+    'segundo clic reenvía');
+};
+
+E.descartar_borra_datos_y_pdf = async () => {
+  let w = await cargar(qsCliente('R1'));
+  await analizar(w);
+  w = await cargar(qsCliente('R1'));
+  $(w, '#restore-no').click();
+  eq(banner(w), null, 'el aviso desaparece');
+  eq(localStorage.getItem(KEY('R1')), null, 'datos borrados');
+  eq(JSON.parse(localStorage.getItem('albaran_scan_index') || '{}')[KEY('R1')], undefined, 'fuera del índice');
+  await hasta(async () => !(await Sesion.pdfCargar(KEY('R1'))), 'PDF borrado');
+  w = await cargar(qsCliente('R1'));
+  eq(banner(w), null, 'no se vuelve a ofrecer');
+};
+
+E.analizar_con_sesion_pendiente_analiza_a_la_primera = async () => {
+  let w = await cargar(qsCliente('R1'));
+  await analizar(w);
+  w = await cargar(qsCliente('R1'));
+  ok(banner(w), 'hay aviso de sesión anterior');
+  __cfg.respuestaUpload = albaran('ALB-NUEVO');
+  const textoBoton = $(w, '#analyze-btn').textContent;
+  ok(!textoBoton.includes('pulsa otra vez'), 'el botón no pide confirmación');
+  await analizar(w);   // un solo clic: analiza
+  eq(banner(w), null, 'el aviso desaparece');
+  eq(LS(KEY('R1')).num_albaran, 'ALB-NUEVO', 'la sesión pasa a ser la nueva');
+};
+
+// Aviso si los datos de la URL no cuadran con el albarán guardado
+const guardarSesion = (key, extra = {}, oc = {}) => localStorage.setItem(key, JSON.stringify({
+  proveedor: 'Stora Enso', num_albaran: 'LM-1', num_bobinas: 1, ordenes: [
+    { orden_compra: '1', gramaje_gm2: 90, ancho_mm: 860, bobinas: [{ num_bobina: '1' }], ...oc }],
+  ...extra,
+}));
+
+E.aviso_si_el_papel_no_coincide_con_la_url = async () => {
+  // El artículo de la URL pide 90 gr / 860 mm; el albarán guardado es de 70 g / 860 mm
+  guardarSesion(KEY('R1'), { _ctx: { id_recepcion: 'R1', id_articulo: 'A1' } }, { gramaje_gm2: 70 });
+  const w = await cargar(qsCliente('R1'));
+  const b = banner(w);
+  ok(b, 'se ofrece la sesión');
+  ok(b.classList.contains('restore-banner-alerta'), 'el aviso se marca en ámbar');
+  const t = b.textContent;
+  ok(t.includes('no coincide con lo que pide esta recepción'), 'texto del aviso: ' + t);
+  ok(t.includes('70 g/m²') && t.includes('90 g/m²'), 'muestra ambos papeles: ' + t);
+  ok($(w, '#restore-yes'), 'sigue pudiendo recuperarse (puede haber varios papeles)');
+  ok($(w, '#restore-no'), 'y descartarse');
+};
+
+E.sin_aviso_si_los_datos_cuadran = async () => {
+  guardarSesion(KEY('R1'), { _ctx: { id_recepcion: 'R1', id_articulo: 'A1' } });
+  const w = await cargar(qsCliente('R1'));
+  ok(banner(w), 'se ofrece la sesión');
+  ok(!banner(w).classList.contains('restore-banner-alerta'), 'sin aviso ámbar');
+  ok(!banner(w).textContent.includes('no coincide'), 'sin texto de aviso');
+};
+
+E.ancho_en_cm_de_fm_cuadra_con_mm_del_albaran = async () => {
+  // FM manda el ancho en cm (86) y el albarán trae mm (860): son compatibles
+  guardarSesion(KEY('R1'), { _ctx: { id_recepcion: 'R1', id_articulo: 'A1' } });
+  const w = await cargar(`id_recepcion=R1&id_articulo=A1&articulo=${encodeURIComponent('PAPEL 90 gr 86 mm')}`);
+  ok(banner(w) && !banner(w).textContent.includes('no coincide'), 'sin aviso');
+};
+
+E.sesion_de_otra_recepcion_se_avisa_y_no_se_recupera = async () => {
+  // Bajo la clave de R1 hay un albarán analizado para R7 (p. ej. cambio de recepción en caliente)
+  guardarSesion(KEY('R1'), { _ctx: { id_recepcion: 'R7', id_articulo: 'A1' } });
+  const w = await cargar(qsCliente('R1'));
+  const b = banner(w);
+  ok(b, 'se muestra el aviso en vez de ocultarlo');
+  ok(b.textContent.includes('recepción R7'), 'dice de qué recepción es: ' + b.textContent);
+  eq($(w, '#restore-yes'), null, 'no hay botón Recuperar');
+  $(w, '#restore-no').click();
+  eq(localStorage.getItem(KEY('R1')), null, 'Descartar la borra');
+};
+
+E.aviso_en_modo_oc_si_ninguna_linea_cuadra = async () => {
+  guardarSesion('albaran_scan_data:53214', { _ctx: { id_recepcion: '53214', id_articulo: null } },
+    { gramaje_gm2: 70, ancho_mm: 940 });
+  const lineas = { '53214': { '4962': { An: 860, Gr: 90, Marca: 'PAPEL', OC: 3063, Linea: 1 } } };
+  let w = await cargar('lineas=' + encodeURIComponent(JSON.stringify(lineas)));
+  ok(banner(w)?.textContent.includes('no coincide con lo que pide esta recepción'), 'avisa en modo OC');
+  // Con otra línea que sí cuadra, ya no avisa
+  lineas['53214']['4963'] = { An: 940, Gr: 70, Marca: 'PAPEL', OC: 3064, Linea: 2 };
+  w = await cargar('lineas=' + encodeURIComponent(JSON.stringify(lineas)));
+  ok(banner(w) && !banner(w).textContent.includes('no coincide'), 'una línea que cuadra basta');
+};
+
+E.empezar_de_nuevo_no_borra_la_sesion_guardada = async () => {
+  let w = await cargar(qsCliente('R1'));
+  await analizar(w);
+  w = await cargar(qsCliente('R1'));
+  w.addFiles([hoja(w)]);           // p. ej. la foto que trae el contenedor
+  $(w, '#cancel-btn').click();
+  await espera(300);
+  ok(LS(KEY('R1')), 'la sesión guardada sigue');
+  ok(banner(w), 'el aviso sigue');
+  ok(await Sesion.pdfCargar(KEY('R1')), 'el PDF sigue');
+};
+
+E.empezar_de_nuevo_con_albaran_abierto_si_borra = async () => {
+  const w = await cargar(qsCliente('R1'));
+  await analizar(w);
+  w.resetUpload();                 // con un albarán abierto en la página
+  eq(localStorage.getItem(KEY('R1')), null, 'sesión borrada');
+  await hasta(async () => !(await Sesion.pdfCargar(KEY('R1'))), 'PDF borrado');
+};
+
+E.reset_por_url_borra = async () => {
+  let w = await cargar(qsCliente('R1'));
+  await analizar(w);
+  w = await cargar(qsCliente('R1') + '&accion=reset');
+  eq(banner(w), null, 'sin aviso');
+  eq(localStorage.getItem(KEY('R1')), null, 'sesión borrada');
+  await hasta(async () => !(await Sesion.pdfCargar(KEY('R1'))), 'PDF borrado');
+};
+
+E.reset_de_fm_en_caliente_borra = async () => {
+  let w = await cargar(qsCliente('R1'));
+  await analizar(w);
+  w = await cargar(qsCliente('R1'));
+  ok(banner(w), 'aviso presente');
+  w.receiveFMData(JSON.stringify({ accion: 'reset' }));
+  eq(banner(w), null, 'el aviso se quita');
+  eq(localStorage.getItem(KEY('R1')), null, 'sesión borrada');
+  await hasta(async () => !(await Sesion.pdfCargar(KEY('R1'))), 'PDF borrado');
+};
+
+E.scan_de_fm_no_abre_sesion_sin_recuperar = async () => {
+  let w = await cargar(qsCliente('R1'));
+  await analizar(w);
+  w = await cargar(qsCliente('R1'));
+  w.receiveFMData(JSON.stringify({ accion: 'scan' }));
+  await espera(200);
+  const modal = $(w, '#scan-modal');
+  ok(!modal || modal.hidden || getComputedStyle(modal).display === 'none',
+    'FM "scan" no abre el escaneo de una sesión no recuperada');
+};
+
+E.cambio_de_recepcion_sin_recargar_no_mezcla = async () => {
+  const w = await cargar(qsCliente('R1'));
+  await analizar(w);
+  // FM cambia de recepción sin recargar el visor
+  w.receiveFMData(JSON.stringify({ accion: 'lineas', id_recepcion: 'R9',
+    lineas: { A1: { Gr: 90, An: 860, Desc: DESC } } }));
+  await hasta(() => $(w, '#global-fm-btn'), 'resultados re-renderizados');
+  const btn = await abrirGuardar(w);
+  const n = w.__fm.length;
+  btn.click();
+  await hasta(() => $(w, '#fm-result').style.display === 'block', 'resultado');
+  eq(w.__fm.length, n, 'no se envía nada a FM');
+  ok($(w, '#fm-result').textContent.includes('recepción R1'), 'explica que es de la R1');
+  w.saveSession();
+  eq(localStorage.getItem(KEY('R9')), null, 'no se guarda como sesión de R9');
+  eq(LS(KEY('R1')).num_albaran, 'ALB-1', 'la de R1 sigue intacta');
+};
+
+E.analizar_sin_pdf_no_reutiliza_el_anterior = async () => {
+  let w = await cargar(qsCliente('R1'));
+  await analizar(w);                                   // con PDF
+  w = await cargar(qsCliente('R1'));
+  __cfg.respuestaUpload = albaran('SIN-PDF', { pdf: false });
+  await analizar(w);                                   // espera a que se borre el PDF anterior
+  w = await cargar(qsCliente('R1'));
+  await recuperar(w);
+  await abrirGuardar(w);
+  ok($(w, '#fm-sin-pdf'), 'el modal avisa de que no hay PDF');
+  const n = w.__fm.length;
+  $(w, '#fm-insert-btn').click();
+  await hasta(() => $(w, '#fm-result').style.display === 'block', 'resultado');
+  eq(scripts(w.__fm.slice(n)), 'recepcion_cliente_completada', 'no envía el PDF del albarán anterior');
+};
+
+E.sin_indexeddb_recupera_datos_sin_pdf = async () => {
+  __cfg.sinIndexedDB = true;
+  let w = await cargar(qsCliente('R1'));
+  eq(w.indexedDB, undefined, 'simulación sin IndexedDB activa');
+  await analizar(w, { esperarPdf: false });
+  w = await cargar(qsCliente('R1'));
+  await recuperar(w);
+  await abrirGuardar(w);
+  ok($(w, '#fm-sin-pdf'), 'avisa de que no hay PDF');
+  const n = w.__fm.length;
+  $(w, '#fm-insert-btn').click();
+  await hasta(() => $(w, '#fm-result').style.display === 'block', 'resultado');
+  eq(scripts(w.__fm.slice(n)), 'recepcion_cliente_completada', 'los datos se envían igual');
+};
+
+E.poda_conserva_las_8_mas_recientes = async () => {
+  const w = await cargar(qsCliente('R0'));
+  for (let i = 1; i <= 10; i++) {
+    const k = KEY('P' + i);
+    await w.Sesion.pdfGuardar(k, { nombre: 'p.pdf', b64: 'QQ==' });
+    ok(w.Sesion.guardar(k, { proveedor: 'X', num_albaran: 'P' + i, ordenes: [] }), 'guardar ' + i);
+    await espera(5);   // marcas de tiempo distintas
+  }
+  await hasta(async () => !(await Sesion.pdfCargar(KEY('P2'))), 'PDF de la sesión podada');
+  eq(localStorage.getItem(KEY('P1')), null, 'P1 podada');
+  eq(localStorage.getItem(KEY('P2')), null, 'P2 podada');
+  for (let i = 3; i <= 10; i++) ok(localStorage.getItem(KEY('P' + i)), `P${i} conservada`);
+  eq(Object.keys(JSON.parse(localStorage.getItem('albaran_scan_index'))).length, 8, 'índice con 8');
+  eq(await Sesion.pdfCargar(KEY('P1')), null, 'PDF de P1 borrado');
+  ok(await Sesion.pdfCargar(KEY('P3')), 'PDF de P3 conservado');
+};
+
+E.pdf_huerfano_se_limpia = async () => {
+  let w = await cargar(qsCliente('R1'));
+  await w.Sesion.pdfGuardar('albaran_scan_data:HUERFANO', { nombre: 'h.pdf', b64: 'QQ==' });
+  w = await cargar(qsCliente('R1'));
+  await hasta(async () => !(await Sesion.pdfCargar('albaran_scan_data:HUERFANO')),
+    'limpieza de huérfanos al cargar', 8000);
+};
+
+E.navegador_sin_fm_usa_clave_generica = async () => {
+  let w = await cargar('');
+  await analizar(w);
+  eq(LS('albaran_scan_data')?.num_albaran, 'ALB-1', 'clave genérica');
+  w = await cargar('');
+  ok(banner(w)?.textContent.includes('ALB-1'), 'se ofrece al volver');
+};
+
+E.sesion_antigua_sin_contexto_no_se_ofrece = async () => {
+  localStorage.setItem('albaran_scan_data',
+    JSON.stringify({ proveedor: 'Viejo', num_albaran: 'OLD', ordenes: [] }));
+  const w = await cargar(qsCliente('R1'));
+  eq(banner(w), null, 'la sesión de la clave antigua no se ofrece en una recepción');
+};
+
+E.modo_oc_clave_desde_lineas = async () => {
+  const lineas = { '53214': { '4962': { An: 860, Gr: 90, Marca: 'PAPEL', OC: 3063, Linea: 1 } } };
+  const qs = 'lineas=' + encodeURIComponent(JSON.stringify(lineas));
+  let w = await cargar(qs);
+  await analizar(w);
+  eq(LS('albaran_scan_data:53214')?.num_albaran, 'ALB-1', 'clave con el id del parámetro lineas');
+  w = await cargar(qs);
+  await recuperar(w);
+  const env = await guardarFM(w);
+  eq(scripts(env), 'guardar_albaran_pdf,recepcion_oc_completada', 'scripts del flujo de OC');
+  const p = JSON.parse(env[1].param);
+  eq(p.id_recepcion, '53214', 'id_recepcion');
+  eq(p.lineas[0].lineas_oc_id, '4962', 'línea de OC vinculada');
+};
+
+// ── Ejecución ─────────────────────────────────────────────────
+(async () => {
+  const res = {};
+  const solo = new URLSearchParams(location.search).get('solo');   // depurar uno: ?solo=nombre
+  for (const [nombre, fn] of Object.entries(E)) {
+    if (solo && nombre !== solo) continue;
+    await limpiar();
+    try {
+      await fn();
+      if (window.__errores.length) throw new Error('errores JS en el visor: ' + window.__errores.join(' | '));
+      res[nombre] = { ok: true };
+      log('OK    ' + nombre);
+    } catch (e) {
+      res[nombre] = { ok: false, error: String(e && e.message || e) };
+      log('FALLO ' + nombre + ': ' + (e && e.message || e));
+    }
+  }
+  await limpiar();
+  try {
+    await fetch('/__resultado__', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ escenarios: res }) });
+  } catch { /* abierto a mano en un navegador: el resultado queda en pantalla */ }
+})();
+</script>
+</body>
+</html>

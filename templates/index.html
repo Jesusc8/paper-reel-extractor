@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Extractor de Albaranes · Bobinas</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}?v={{ static_v }}">
 </head>
 <body>
 
@@ -39,7 +39,7 @@
             </svg>
             Seleccionar archivo
           </button>
-          <input type="file" id="file-input" accept=".pdf,.jpg,.jpeg,.png,image/*" title=" ">
+          <input type="file" id="file-input" accept=".pdf,.jpg,.jpeg,.png,image/*" title=" " multiple>
         </div>
       </div>
 
@@ -64,15 +64,26 @@
         </div>
         <div class="dz-filename" id="dz-filename"></div>
         <div class="dz-meta" id="dz-meta"></div>
+        <div class="dz-sheets">
+          <ol class="dz-list" id="dz-list"></ol>
+          <button type="button" class="dz-add-tile" id="add-page-btn">
+            <span class="dz-add-plus">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+                <path d="M12 4v16M4 12h16"/>
+              </svg>
+            </span>
+            <span class="dz-add-txt"><strong>Añadir otra hoja</strong></span>
+          </button>
+        </div>
         <div class="dz-actions">
-          <button class="btn btn-fm" id="analyze-btn">Analizar →</button>
-          <button class="btn btn-outline" id="cancel-btn">Cambiar archivo</button>
+          <button class="btn btn-fm btn-xl" id="analyze-btn">Analizar albarán →</button>
+          <button class="btn-link-danger" id="cancel-btn">Empezar de nuevo</button>
         </div>
       </div>
 
     </div>
 
-    <div class="scan-warning">
+    <div class="scan-warning" id="go-warning">
       <svg width="16" height="16" fill="none" viewBox="0 0 24 24"
            stroke="currentColor" stroke-width="2" flex-shrink="0">
         <path stroke-linecap="round" stroke-linejoin="round"
@@ -81,10 +92,8 @@
              3.378c-.866-1.5-3.032-1.5-3.898 0L2.697
              16.126zM12 15.75h.007v.008H12v-.008z"/>
       </svg>
-      <span>Acepta PDF, JPG o PNG. En <strong>FileMaker Go</strong> el selector accede solo
-        a la Fototeca: fotografía el albarán con la cámara del selector, o escanéalo
-        previamente con <em>Notas</em> o <em>Archivos</em> y comparte la imagen a la
-        Fototeca antes de subirlo aquí.</span>
+      <span>PDF, JPG o PNG. En <strong>iPad</strong>: haz la foto con la cámara
+        o elige una de la Fototeca.</span>
     </div>
   </section>
 
@@ -103,61 +112,104 @@
 
 </main>
 
-<!-- ── Scan Modal ────────────────────────────────────────── -->
-<div id="scan-modal" class="modal-backdrop" hidden style="align-items:center;justify-content:center;">
-  <div class="modal-box" style="position:relative;">
+<!-- ── Scan Modal (modo bobinero) ─────────────────────────── -->
+<div id="scan-modal" class="modal-backdrop" hidden>
+  <div class="sm-bober-box">
+
+    <!-- Cabecera -->
     <div class="scan-modal-head">
-      <h3>Escaneo de llegada &nbsp;·&nbsp; <span id="sm-prov"></span> &nbsp;·&nbsp; <span id="sm-alb"></span></h3>
+      <h3><span id="sm-prov"></span><span class="sm-head-sep">·</span><span id="sm-alb"></span></h3>
       <span class="sm-chip" id="sm-chip">0 / 0</span>
       <button class="sm-close-x" id="sm-close-x">✕</button>
     </div>
-    <div class="scan-modal-body">
-      <!-- Left: scan zone -->
-      <div class="sm-left">
-        <div class="sm-zone" id="sm-zone">
-          <div class="sm-zone-icon">🔍</div>
-          <div class="sm-zone-lbl">Apunta el escáner a la cartela y escanea</div>
-          <input id="sm-input" type="text" autocomplete="off" spellcheck="false"
-                 inputmode="none" placeholder="Esperando escaneo…">
-        </div>
-        <div class="sm-hint-box" id="sm-format-hint" style="display:none"></div>
-        <div class="sm-error" id="sm-error"></div>
-        <button class="sm-btn-incident" id="sm-incident-btn"
-                title="Registrar incidencia: kilos de más/menos, bobina no recibida, CB ilegible…">
-          ⚠ Incidencia
-        </button>
-        <div class="sm-match" id="sm-match">
-          <div class="sm-match-title">
-            <span id="sm-m-title">Coincidencia</span>
-            <span class="badge" id="sm-m-badge"></span>
-          </div>
-          <div class="sm-match-nb"  id="sm-m-nb"></div>
-          <div class="sm-match-info" id="sm-m-info"></div>
-          <div class="sm-match-cb"  id="sm-m-cb"></div>
-          <div class="sm-match-btns">
-            <button class="sm-btn-ok"  id="sm-confirm">✓ Confirmar</button>
-            <button class="sm-btn-alt" id="sm-other">Otra bobina</button>
-            <button class="sm-btn-incident-card" id="sm-incident-match-btn">⚠ Incidencia</button>
-          </div>
+
+    <!-- Cuerpo principal (escaneo) -->
+    <div class="sm-bober-body" id="sm-bober-body">
+
+      <!-- Zona por defecto -->
+      <div class="sm-zona-wrap" id="sm-zona-wrap">
+        <label class="sm-zona-lbl">Zona por defecto</label>
+        <div class="sm-zona-selects">
+          <select id="sm-zona-sel" class="sm-zona-inp">
+            <option value="">Selecciona zona y fila…</option>
+          </select>
         </div>
       </div>
-      <!-- Right: table -->
-      <div class="sm-right">
+
+      <!-- Zona de escaneo -->
+      <div class="sm-zone" id="sm-zone">
+        <div class="sm-zone-lbl">Escanea la cartela</div>
+        <input id="sm-input" type="text" autocomplete="off" spellcheck="false"
+               inputmode="none" placeholder="Esperando escaneo…">
+      </div>
+      <div class="sm-hint-box" id="sm-format-hint" style="display:none"></div>
+
+      <!-- Contador grande -->
+      <div class="sm-bober-counter">
+        <span class="sm-counter-nums" id="sm-counter-nums">0 / 0</span>
+        <span class="sm-counter-lbl">bobinas escaneadas</span>
+      </div>
+
+      <!-- Resultado del último escaneo: UN solo aviso a la vez (verde ✓ / rojo ✕ / ámbar ¿?) -->
+      <div class="sm-last-ok" id="sm-last-ok"></div>
+      <div class="sm-error" id="sm-error"></div>
+      <div class="sm-match" id="sm-match">
+        <div class="sm-match-title">
+          <span id="sm-m-title">Coincidencia</span>
+          <span class="badge" id="sm-m-badge"></span>
+        </div>
+        <div class="sm-match-nb"  id="sm-m-nb"></div>
+        <div class="sm-match-info" id="sm-m-info"></div>
+        <div class="sm-match-cb"  id="sm-m-cb"></div>
+        <label class="sm-match-peso" id="sm-m-peso-row" hidden>
+          Peso a guardar
+          <input id="sm-m-peso" type="number" min="1" inputmode="numeric"> kg
+        </label>
+        <div class="sm-match-btns">
+          <button class="sm-btn-ok"  id="sm-confirm">✓ Confirmar</button>
+          <button class="sm-btn-alt" id="sm-other">Otra bobina</button>
+          <button class="sm-btn-incident-card" id="sm-incident-match-btn">⚠ Incidencia</button>
+        </div>
+      </div>
+
+      <!-- Pila de escaneadas: la última arriba -->
+      <div class="sm-pila" id="sm-pila">
+        <div class="sm-pila-head"><span>Última escaneada arriba</span></div>
+        <div class="sm-pila-list" id="sm-pila-list"></div>
+      </div>
+
+      <!-- Acciones secundarias -->
+      <div class="sm-bober-actions">
+        <button class="sm-btn-incident" id="sm-incident-btn">⚠ Incidencia</button>
+        <button class="sm-btn-lista" id="sm-lista-btn">☰ Ver lista</button>
+      </div>
+
+      <span class="sm-fm-status" id="sm-fm-status"></span>
+
+    </div>
+
+    <!-- Vista de lista (reemplaza el cuerpo al pulsar "Ver lista") -->
+    <div class="sm-lista-view" id="sm-lista-view" hidden>
+      <div class="sm-lista-head">
+        <button class="sm-lista-back" id="sm-lista-back">← Escanear</button>
+        <span>Lista de bobinas</span>
+        <select id="sm-ubic-filter" class="ubic-filter" title="Filtrar por ubicación"></select>
+      </div>
+      <div class="sm-right sm-lista-body">
         <table>
           <thead><tr id="sm-thead"></tr></thead>
           <tbody id="sm-tbody"></tbody>
         </table>
       </div>
     </div>
+
+    <!-- Pie -->
     <div class="scan-modal-foot">
-      <span class="sm-fm-status" id="sm-fm-status"></span>
-      <button class="btn btn-ghost" id="sm-close2">Cancelar</button>
-      <button class="btn btn-test-all" id="sm-test-all-btn" title="Solo para pruebas — confirma todas las bobinas con el CB esperado">⚡ Confirmar todo</button>
-      <button class="btn btn-fm" id="sm-accept-btn" disabled>
-        ✓ Aceptar
-      </button>
+      <button class="btn btn-test-all" id="sm-test-all-btn" title="Solo para pruebas" {% if not modo_pruebas %}hidden style="display:none"{% endif %}>⚡</button>
+      <button class="btn btn-fm" id="sm-accept-btn" disabled>✓ Aceptar</button>
     </div>
-    <!-- Selection sub-modal -->
+
+    <!-- Sub-modal selección manual -->
     <div id="sm-sel-modal" hidden>
       <div class="sm-sel-box">
         <div class="sm-sel-head">Seleccionar bobina manualmente</div>
@@ -167,6 +219,7 @@
         </div>
       </div>
     </div>
+
   </div>
 </div>
 
@@ -200,6 +253,11 @@
         <label class="er-lbl">Peso bruto (kg) <span style="color:#dc2626">*</span></label>
         <input id="er-peso" type="number" min="1" class="er-inp">
       </div>
+      <div style="grid-column:1/-1;">
+        <label class="er-lbl">CB de la cartela <span style="font-weight:400;">(si no se puede escanear)</span></label>
+        <input id="er-cb" type="text" inputmode="numeric" class="er-inp" style="font-family:monospace;" placeholder="Sin escanear">
+        <div id="er-cb-msg" class="er-cb-msg"></div>
+      </div>
       <div>
         <label class="er-lbl">Ancho (mm)</label>
         <input id="er-ancho" type="number" min="1" class="er-inp" placeholder="—">
@@ -211,6 +269,12 @@
       <div>
         <label class="er-lbl">Diámetro (mm)</label>
         <input id="er-diam" type="number" min="1" class="er-inp" placeholder="—">
+      </div>
+      <div style="grid-column:1/-1;">
+        <label class="er-lbl">Ubicación</label>
+        <select id="er-ubic-sel" class="er-inp">
+          <option value="">Sin ubicación</option>
+        </select>
       </div>
       <div style="grid-column:1/-1;display:flex;align-items:center;gap:.5rem;">
         <input type="checkbox" id="er-dudoso" style="width:15px;height:15px;">
@@ -286,13 +350,15 @@
           <option value="kilos_mas">Kilos de más — peso recibido mayor al declarado</option>
           <option value="kilos_menos">Kilos de menos — peso recibido menor al declarado</option>
           <option value="no_recibida">Bobina no recibida</option>
+          <option value="cartela_rota">Cartela rota — no hay etiqueta física</option>
+          <option value="cb_ilegible">CB ilegible — etiqueta presente pero no se puede leer</option>
           <option value="otro">Otro</option>
         </select>
       </div>
       <div class="inc-field" id="inc-peso-real-wrap" style="display:none">
         <label class="inc-lbl">Peso real recibido (kg) <span class="req">*</span></label>
         <input id="inc-peso-real" type="number" min="1" class="inc-inp"
-               placeholder="Pesa la bobina e introduce el valor">
+               placeholder="Pesa la bobina para identificarla (opcional)">
         <div class="inc-diff-msg" id="inc-diff-msg" style="display:none"></div>
       </div>
       <div class="inc-field">
@@ -406,7 +472,9 @@
   </div>
 </div>
 
-<script src="{{ url_for('static', filename='app.js') }}"></script>
+<script>window.MODO_PRUEBAS = {{ 'true' if modo_pruebas else 'false' }};</script>
+<script src="{{ url_for('static', filename='sesion.js') }}?v={{ static_v }}"></script>
+<script src="{{ url_for('static', filename='app.js') }}?v={{ static_v }}"></script>
 
 </body>
 </html>

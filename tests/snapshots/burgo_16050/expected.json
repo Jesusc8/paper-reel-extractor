@@ -1,166 +1,170 @@
 {
-  "proveedor": "BURGO ARDENNES",
+  "proveedor": "Burgo Ardennes",
   "num_albaran": "089008098",
   "fecha": "2026-04-30",
   "totales_documento": {
-    "num_bultos": 24,
-    "peso_kg": 18840.0,
+    "num_bultos": 30,
+    "peso_kg": 23786.0,
     "longitud_m": null
   },
   "ordenes": [
     {
       "orden_compra": "8962051/1",
+      "producto": "CHORUS NATURAL PEFC",
+      "gramaje_gm2": 100,
+      "ancho_mm": 780,
+      "diametro_mm": 120,
       "bobinas": [
         {
           "num_bobina": "11856684",
           "peso_bruto_kg": 762.0,
-          "ancho_mm": 780,
+          "ancho_mm": null,
           "longitud_m": null,
-          "diametro_mm": 120,
+          "diametro_mm": null,
           "cb_proveedor": null,
           "dudoso": false
         },
         {
           "num_bobina": "11507031",
           "peso_bruto_kg": 768.0,
-          "ancho_mm": 780,
+          "ancho_mm": null,
           "longitud_m": null,
-          "diametro_mm": 120,
+          "diametro_mm": null,
           "cb_proveedor": null,
           "dudoso": false
         },
         {
           "num_bobina": "11507011",
           "peso_bruto_kg": 768.0,
-          "ancho_mm": 780,
+          "ancho_mm": null,
           "longitud_m": null,
-          "diametro_mm": 120,
+          "diametro_mm": null,
           "cb_proveedor": null,
           "dudoso": false
         },
         {
           "num_bobina": "11507032",
           "peso_bruto_kg": 774.0,
-          "ancho_mm": 780,
+          "ancho_mm": null,
           "longitud_m": null,
-          "diametro_mm": 120,
+          "diametro_mm": null,
           "cb_proveedor": null,
           "dudoso": false
         },
         {
           "num_bobina": "11856899",
           "peso_bruto_kg": 768.0,
-          "ancho_mm": 780,
+          "ancho_mm": null,
           "longitud_m": null,
-          "diametro_mm": 120,
+          "diametro_mm": null,
           "cb_proveedor": null,
           "dudoso": false
         },
         {
           "num_bobina": "11507021",
           "peso_bruto_kg": 764.0,
-          "ancho_mm": 780,
+          "ancho_mm": null,
           "longitud_m": null,
-          "diametro_mm": 120,
+          "diametro_mm": null,
           "cb_proveedor": null,
           "dudoso": false
         },
         {
           "num_bobina": "11856609",
           "peso_bruto_kg": 762.0,
-          "ancho_mm": 780,
+          "ancho_mm": null,
           "longitud_m": null,
-          "diametro_mm": 120,
+          "diametro_mm": null,
           "cb_proveedor": null,
           "dudoso": false
         },
         {
           "num_bobina": "11507023",
           "peso_bruto_kg": 760.0,
-          "ancho_mm": 780,
+          "ancho_mm": null,
           "longitud_m": null,
-          "diametro_mm": 120,
+          "diametro_mm": null,
           "cb_proveedor": null,
           "dudoso": false
         },
         {
           "num_bobina": "11856474",
           "peso_bruto_kg": 770.0,
-          "ancho_mm": 780,
+          "ancho_mm": null,
           "longitud_m": null,
-          "diametro_mm": 120,
+          "diametro_mm": null,
           "cb_proveedor": null,
           "dudoso": false
         },
         {
           "num_bobina": "11856512",
           "peso_bruto_kg": 766.0,
-          "ancho_mm": 780,
+          "ancho_mm": null,
           "longitud_m": null,
-          "diametro_mm": 120,
+          "diametro_mm": null,
           "cb_proveedor": null,
           "dudoso": false
         },
         {
           "num_bobina": "11507043",
           "peso_bruto_kg": 750.0,
-          "ancho_mm": 780,
+          "ancho_mm": null,
           "longitud_m": null,
-          "diametro_mm": 120,
+          "diametro_mm": null,
           "cb_proveedor": null,
           "dudoso": false
         },
         {
           "num_bobina": "11507033",
           "peso_bruto_kg": 778.0,
-          "ancho_mm": 780,
+          "ancho_mm": null,
           "longitud_m": null,
-          "diametro_mm": 120,
+          "diametro_mm": null,
           "cb_proveedor": null,
           "dudoso": false
         },
         {
           "num_bobina": "11856429",
           "peso_bruto_kg": 772.0,
-          "ancho_mm": 780,
+          "ancho_mm": null,
           "longitud_m": null,
-          "diametro_mm": 120,
+          "diametro_mm": null,
           "cb_proveedor": null,
           "dudoso": false
         },
         {
           "num_bobina": "11507012",
           "peso_bruto_kg": 774.0,
-          "ancho_mm": 780,
+          "ancho_mm": null,
           "longitud_m": null,
-          "diametro_mm": 120,
+          "diametro_mm": null,
           "cb_proveedor": null,
           "dudoso": false
         },
         {
           "num_bobina": "11507041",
           "peso_bruto_kg": 762.0,
-          "ancho_mm": 780,
+          "ancho_mm": null,
           "longitud_m": null,
-          "diametro_mm": 120,
+          "diametro_mm": null,
           "cb_proveedor": null,
           "dudoso": false
         },
         {
           "num_bobina": "11856331",
           "peso_bruto_kg": 766.0,
-          "ancho_mm": 780,
+          "ancho_mm": null,
           "longitud_m": null,
-          "diametro_mm": 120,
+          "diametro_mm": null,
           "cb_proveedor": null,
           "dudoso": false
         },
         {
           "num_bobina": "11856785",
           "peso_bruto_kg": 770.0,
-          "ancho_mm": 780,
+          "ancho_mm": null,
           "longitud_m": null,
-          "diametro_mm": 120,
+          "diametro_mm": null,
           "cb_proveedor": null,
           "dudoso": false
         }
@@ -170,60 +174,127 @@
     },
     {
       "orden_compra": "8962051/2",
+      "producto": "CHORUS NATURAL PEFC",
+      "gramaje_gm2": 100,
+      "ancho_mm": 860,
+      "diametro_mm": 120,
       "bobinas": [
+        {
+          "num_bobina": "10507024",
+          "peso_bruto_kg": 822.0,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "10506812",
+          "peso_bruto_kg": 828.0,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "10507034",
+          "peso_bruto_kg": 814.0,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "10506344",
+          "peso_bruto_kg": 824.0,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "11222341",
+          "peso_bruto_kg": 838.0,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "11002731",
+          "peso_bruto_kg": 848.0,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "10506442",
+          "peso_bruto_kg": 832.0,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
         {
           "num_bobina": "10507014",
           "peso_bruto_kg": 822.0,
-          "ancho_mm": 860,
+          "ancho_mm": null,
           "longitud_m": null,
-          "diametro_mm": 120,
+          "diametro_mm": null,
           "cb_proveedor": null,
           "dudoso": false
         },
         {
           "num_bobina": "01855808",
           "peso_bruto_kg": 824.0,
-          "ancho_mm": 860,
+          "ancho_mm": null,
           "longitud_m": null,
-          "diametro_mm": 120,
+          "diametro_mm": null,
           "cb_proveedor": null,
-          "dudoso": false
+          "dudoso": true
         },
         {
           "num_bobina": "10506354",
           "peso_bruto_kg": 828.0,
-          "ancho_mm": 860,
+          "ancho_mm": null,
           "longitud_m": null,
-          "diametro_mm": 120,
+          "diametro_mm": null,
           "cb_proveedor": null,
           "dudoso": false
         },
         {
           "num_bobina": "10506334",
           "peso_bruto_kg": 830.0,
-          "ancho_mm": 860,
+          "ancho_mm": null,
           "longitud_m": null,
-          "diametro_mm": 120,
+          "diametro_mm": null,
           "cb_proveedor": null,
           "dudoso": false
         },
         {
           "num_bobina": "10507044",
           "peso_bruto_kg": 816.0,
-          "ancho_mm": 860,
+          "ancho_mm": null,
           "longitud_m": null,
-          "diametro_mm": 120,
+          "diametro_mm": null,
           "cb_proveedor": null,
           "dudoso": false
         },
         {
           "num_bobina": "01855802",
           "peso_bruto_kg": 826.0,
-          "ancho_mm": 860,
+          "ancho_mm": null,
           "longitud_m": null,
-          "diametro_mm": 120,
+          "diametro_mm": null,
           "cb_proveedor": null,
-          "dudoso": false
+          "dudoso": true
         }
       ],
       "subtotal_bobinas": 13,

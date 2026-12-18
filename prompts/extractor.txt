@@ -22,9 +22,11 @@ REGLAS POR PROVEEDOR
   num_albaran  → primer número "No." que aparece (ej: 519328)
   fecha        → esquina superior derecha (DD.MM.YYYY → YYYY-MM-DD)
   Por bobina:
-    num_bobina    = columna "Package No." (14 dígitos) — identificador del rollo
+    cb_proveedor  = columna "IFRA/EUGROPA1" — EXACTAMENTE 12 dígitos. CAMPO CRÍTICO Y OBLIGATORIO:
+                  es el código de barras de la cartela; el bobinero lo escanea y se valida contra él.
+    num_bobina    = columna "Package No." (14 dígitos) — referencia secundaria del rollo.
+                  NO confundir con el IFRA.
     peso_bruto_kg = columna "gross" (ya en kg)
-    cb_proveedor  = columna "IFRA/EUGROPA1" (12 dígitos) — el proveedor LO MUESTRA
     longitud_m    = columna "Sheets/RM" — extraer el valor RM (reel meters).
                   El valor usa punto como separador de miles (notación europea):
                   "15.591" → 15591.0 metros. Devolver siempre como número entero de metros.
@@ -162,7 +164,7 @@ REGLAS POR PROVEEDOR
 
 ▸ HOLMEN (documento "Loading Specification")
   orden_compra → campo "Purchase Order" — número de 4 dígitos (ej: 3063, 3045)
-  num_albaran  → campo "Delivery Note" — número de 7 dígitos (ej: 1291783)
+  num_albaran  → campo "Delivery Note" — número de 8 dígitos (ej: 13107804), NO el Waybill de al lado
                 Si el PDF tiene varias páginas con distinto "Delivery Note", úne los números
                 con "/" (ej: "1301783/1301637"). Si lees 8 o más dígitos en uno, revisa.
   fecha        → campo "Dispatch Date" de la primera página (DD-MM-YYYY → YYYY-MM-DD)
@@ -260,8 +262,8 @@ REGLAS POR PROVEEDOR
   num_albaran  → número de albarán o packing list
   fecha        → fecha del documento (YYYY-MM-DD)
   Por bobina:
-    num_bobina    = columna "Número de bobina" o "Roll No." (exactamente 8 dígitos)
-    peso_bruto_kg = columna de peso bruto — ya en kg
+    num_bobina    = columna "Embalagem Nº / Pack Nº" (exactamente 8 dígitos)
+    peso_bruto_kg = columna "Peso Liquido / Net Wgt" (NETO, es el que se factura) — ya en kg
     cb_proveedor  = null — se construye en Python
 
 ▸ PERLEN PAPIER (encabezado "perlen papier" o "Perlen Papier AG")

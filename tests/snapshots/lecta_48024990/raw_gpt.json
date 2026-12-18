@@ -1,73 +1,95 @@
-{
-  "proveedor": "Lecta",
-  "num_albaran": "480624990",
-  "fecha": "2026-04-14",
-  "totales_documento": {
-    "num_bultos": 6,
-    "peso_kg": 7488.0,
-    "longitud_m": null
+[
+  {
+    "fn": "registrar_cabecera",
+    "args": {
+      "proveedor": "Cartiere del Garda S.p.A. (Lecta)",
+      "num_albaran": "480624990",
+      "fecha": "2026-04-14"
+    },
+    "result": "OK — Cartiere del Garda S.p.A. (Lecta) · 480624990 · 2026-04-14"
   },
-  "ordenes": [
-    {
+  {
+    "fn": "iniciar_orden_compra",
+    "args": {
       "orden_compra": "15325",
-      "subtotal_bobinas": null,
-      "subtotal_peso_kg": null,
-      "bobinas": [
-        {
-          "num_bobina": "50510500265333",
-          "peso_bruto_kg": 1242.0,
-          "ancho_mm": null,
-          "longitud_m": 11700.0,
-          "diametro_mm": null,
-          "cb_proveedor": null,
-          "dudoso": false
-        },
-        {
-          "num_bobina": "50510500265334",
-          "peso_bruto_kg": 1240.0,
-          "ancho_mm": null,
-          "longitud_m": 11700.0,
-          "diametro_mm": null,
-          "cb_proveedor": null,
-          "dudoso": false
-        },
-        {
-          "num_bobina": "50510500265335",
-          "peso_bruto_kg": 1240.0,
-          "ancho_mm": null,
-          "longitud_m": 11700.0,
-          "diametro_mm": null,
-          "cb_proveedor": null,
-          "dudoso": false
-        },
-        {
-          "num_bobina": "50510500265336",
-          "peso_bruto_kg": 1240.0,
-          "ancho_mm": null,
-          "longitud_m": 11700.0,
-          "diametro_mm": null,
-          "cb_proveedor": null,
-          "dudoso": false
-        },
-        {
-          "num_bobina": "50510700492414",
-          "peso_bruto_kg": 1282.0,
-          "ancho_mm": null,
-          "longitud_m": 11812.0,
-          "diametro_mm": null,
-          "cb_proveedor": null,
-          "dudoso": false
-        },
-        {
-          "num_bobina": "50510700495105",
-          "peso_bruto_kg": 1244.0,
-          "ancho_mm": null,
-          "longitud_m": 11383.0,
-          "diametro_mm": null,
-          "cb_proveedor": null,
-          "dudoso": false
-        }
-      ]
-    }
-  ]
-}
+      "producto": "CreatorGloss Polaris",
+      "gramaje_gm2": 130,
+      "ancho_mm": 860,
+      "diametro_mm": 125
+    },
+    "result": "OK — orden '15325' iniciada"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "50510500265333",
+      "peso_bruto_kg": 1242,
+      "longitud_m": 11700,
+      "dudoso": false
+    },
+    "result": "OK #1: 50510500265333 / 1242 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "50510500265334",
+      "peso_bruto_kg": 1240,
+      "longitud_m": 11700,
+      "dudoso": false
+    },
+    "result": "OK #2: 50510500265334 / 1240 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "50510500265335",
+      "peso_bruto_kg": 1240,
+      "longitud_m": 11700,
+      "dudoso": false
+    },
+    "result": "OK #3: 50510500265335 / 1240 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "50510500265336",
+      "peso_bruto_kg": 1240,
+      "longitud_m": 11700,
+      "dudoso": false
+    },
+    "result": "OK #4: 50510500265336 / 1240 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "50510700492414",
+      "peso_bruto_kg": 1282,
+      "longitud_m": 11812,
+      "dudoso": false
+    },
+    "result": "OK #5: 50510700492414 / 1282 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "50510700495105",
+      "peso_bruto_kg": 1244,
+      "longitud_m": 11383,
+      "dudoso": false
+    },
+    "result": "OK #6: 50510700495105 / 1244 kg"
+  },
+  {
+    "fn": "registrar_totales",
+    "args": {
+      "num_bultos": 6,
+      "peso_kg": 7488
+    },
+    "result": "OK — totales: {'num_bultos': 6, 'peso_kg': 7488}"
+  },
+  {
+    "fn": "finalizar",
+    "args": {},
+    "result": "OK — extraccion finalizada (6 bobinas registradas)"
+  }
+]

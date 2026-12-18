@@ -1,233 +1,333 @@
-{
-  "proveedor": "BURGO ARDENNES",
-  "num_albaran": "089008098",
-  "fecha": "2026-04-30",
-  "totales_documento": {
-    "num_bultos": 24,
-    "peso_kg": 18840.0,
-    "longitud_m": null
-  },
-  "ordenes": [
-    {
-      "orden_compra": "8962051/1",
-      "subtotal_bobinas": 17,
-      "subtotal_peso_kg": 13034.0,
-      "bobinas": [
-        {
-          "num_bobina": "11856684",
-          "peso_bruto_kg": 762.0,
-          "ancho_mm": 780,
-          "longitud_m": null,
-          "diametro_mm": 120,
-          "cb_proveedor": null,
-          "dudoso": false
-        },
-        {
-          "num_bobina": "11507031",
-          "peso_bruto_kg": 768.0,
-          "ancho_mm": 780,
-          "longitud_m": null,
-          "diametro_mm": 120,
-          "cb_proveedor": null,
-          "dudoso": false
-        },
-        {
-          "num_bobina": "11507011",
-          "peso_bruto_kg": 768.0,
-          "ancho_mm": 780,
-          "longitud_m": null,
-          "diametro_mm": 120,
-          "cb_proveedor": null,
-          "dudoso": false
-        },
-        {
-          "num_bobina": "11507032",
-          "peso_bruto_kg": 774.0,
-          "ancho_mm": 780,
-          "longitud_m": null,
-          "diametro_mm": 120,
-          "cb_proveedor": null,
-          "dudoso": false
-        },
-        {
-          "num_bobina": "11856899",
-          "peso_bruto_kg": 768.0,
-          "ancho_mm": 780,
-          "longitud_m": null,
-          "diametro_mm": 120,
-          "cb_proveedor": null,
-          "dudoso": false
-        },
-        {
-          "num_bobina": "11507021",
-          "peso_bruto_kg": 764.0,
-          "ancho_mm": 780,
-          "longitud_m": null,
-          "diametro_mm": 120,
-          "cb_proveedor": null,
-          "dudoso": false
-        },
-        {
-          "num_bobina": "11856609",
-          "peso_bruto_kg": 762.0,
-          "ancho_mm": 780,
-          "longitud_m": null,
-          "diametro_mm": 120,
-          "cb_proveedor": null,
-          "dudoso": false
-        },
-        {
-          "num_bobina": "11507023",
-          "peso_bruto_kg": 760.0,
-          "ancho_mm": 780,
-          "longitud_m": null,
-          "diametro_mm": 120,
-          "cb_proveedor": null,
-          "dudoso": false
-        },
-        {
-          "num_bobina": "11856474",
-          "peso_bruto_kg": 770.0,
-          "ancho_mm": 780,
-          "longitud_m": null,
-          "diametro_mm": 120,
-          "cb_proveedor": null,
-          "dudoso": false
-        },
-        {
-          "num_bobina": "11856512",
-          "peso_bruto_kg": 766.0,
-          "ancho_mm": 780,
-          "longitud_m": null,
-          "diametro_mm": 120,
-          "cb_proveedor": null,
-          "dudoso": false
-        },
-        {
-          "num_bobina": "11507043",
-          "peso_bruto_kg": 750.0,
-          "ancho_mm": 780,
-          "longitud_m": null,
-          "diametro_mm": 120,
-          "cb_proveedor": null,
-          "dudoso": false
-        },
-        {
-          "num_bobina": "11507033",
-          "peso_bruto_kg": 778.0,
-          "ancho_mm": 780,
-          "longitud_m": null,
-          "diametro_mm": 120,
-          "cb_proveedor": null,
-          "dudoso": false
-        },
-        {
-          "num_bobina": "11856429",
-          "peso_bruto_kg": 772.0,
-          "ancho_mm": 780,
-          "longitud_m": null,
-          "diametro_mm": 120,
-          "cb_proveedor": null,
-          "dudoso": false
-        },
-        {
-          "num_bobina": "11507012",
-          "peso_bruto_kg": 774.0,
-          "ancho_mm": 780,
-          "longitud_m": null,
-          "diametro_mm": 120,
-          "cb_proveedor": null,
-          "dudoso": false
-        },
-        {
-          "num_bobina": "11507041",
-          "peso_bruto_kg": 762.0,
-          "ancho_mm": 780,
-          "longitud_m": null,
-          "diametro_mm": 120,
-          "cb_proveedor": null,
-          "dudoso": false
-        },
-        {
-          "num_bobina": "11856331",
-          "peso_bruto_kg": 766.0,
-          "ancho_mm": 780,
-          "longitud_m": null,
-          "diametro_mm": 120,
-          "cb_proveedor": null,
-          "dudoso": false
-        },
-        {
-          "num_bobina": "11856785",
-          "peso_bruto_kg": 770.0,
-          "ancho_mm": 780,
-          "longitud_m": null,
-          "diametro_mm": 120,
-          "cb_proveedor": null,
-          "dudoso": false
-        }
-      ]
+[
+  {
+    "fn": "registrar_cabecera",
+    "args": {
+      "proveedor": "Burgo Ardennes",
+      "num_albaran": "089008098",
+      "fecha": "2026-04-30"
     },
-    {
+    "result": "OK — Burgo Ardennes · 089008098 · 2026-04-30"
+  },
+  {
+    "fn": "iniciar_orden_compra",
+    "args": {
+      "orden_compra": "8962051/1",
+      "producto": "CHORUS NATURAL PEFC",
+      "gramaje_gm2": 100,
+      "ancho_mm": 780,
+      "diametro_mm": 120,
+      "subtotal_bobinas": 17,
+      "subtotal_peso_kg": 13034
+    },
+    "result": "OK — orden '8962051/1' iniciada"
+  },
+  {
+    "fn": "iniciar_orden_compra",
+    "args": {
       "orden_compra": "8962051/2",
+      "producto": "CHORUS NATURAL PEFC",
+      "gramaje_gm2": 100,
+      "ancho_mm": 860,
+      "diametro_mm": 120,
       "subtotal_bobinas": 13,
-      "subtotal_peso_kg": 10752.0,
-      "bobinas": [
-        {
-          "num_bobina": "10507014",
-          "peso_bruto_kg": 822.0,
-          "ancho_mm": 860,
-          "longitud_m": null,
-          "diametro_mm": 120,
-          "cb_proveedor": null,
-          "dudoso": false
-        },
-        {
-          "num_bobina": "01855808",
-          "peso_bruto_kg": 824.0,
-          "ancho_mm": 860,
-          "longitud_m": null,
-          "diametro_mm": 120,
-          "cb_proveedor": null,
-          "dudoso": false
-        },
-        {
-          "num_bobina": "10506354",
-          "peso_bruto_kg": 828.0,
-          "ancho_mm": 860,
-          "longitud_m": null,
-          "diametro_mm": 120,
-          "cb_proveedor": null,
-          "dudoso": false
-        },
-        {
-          "num_bobina": "10506334",
-          "peso_bruto_kg": 830.0,
-          "ancho_mm": 860,
-          "longitud_m": null,
-          "diametro_mm": 120,
-          "cb_proveedor": null,
-          "dudoso": false
-        },
-        {
-          "num_bobina": "10507044",
-          "peso_bruto_kg": 816.0,
-          "ancho_mm": 860,
-          "longitud_m": null,
-          "diametro_mm": 120,
-          "cb_proveedor": null,
-          "dudoso": false
-        },
-        {
-          "num_bobina": "01855802",
-          "peso_bruto_kg": 826.0,
-          "ancho_mm": 860,
-          "longitud_m": null,
-          "diametro_mm": 120,
-          "cb_proveedor": null,
-          "dudoso": false
-        }
-      ]
-    }
-  ]
-}
+      "subtotal_peso_kg": 10752
+    },
+    "result": "Error: la orden actual '8962051/1' (CHORUS NATURAL PEFC, 100 g, 780 mm) aún no tiene bobinas. Procesa el documento EN ORDEN: registra primero con registrar_bobina() las filas de la sección de esa orden, y llama a iniciar_orden_compra() para la siguiente sección solo cuando llegues a ella. Si la orden actual de verdad no tiene filas, repite esta misma llamada y se aceptará."
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "11856684",
+      "peso_bruto_kg": 762,
+      "dudoso": false
+    },
+    "result": "OK #1: 11856684 / 762 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "11507031",
+      "peso_bruto_kg": 768,
+      "dudoso": false
+    },
+    "result": "OK #2: 11507031 / 768 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "11507011",
+      "peso_bruto_kg": 768,
+      "dudoso": false
+    },
+    "result": "OK #3: 11507011 / 768 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "11507032",
+      "peso_bruto_kg": 774,
+      "dudoso": false
+    },
+    "result": "OK #4: 11507032 / 774 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "11856899",
+      "peso_bruto_kg": 768,
+      "dudoso": false
+    },
+    "result": "OK #5: 11856899 / 768 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "11507021",
+      "peso_bruto_kg": 764,
+      "dudoso": false
+    },
+    "result": "OK #6: 11507021 / 764 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "11856609",
+      "peso_bruto_kg": 762,
+      "dudoso": false
+    },
+    "result": "OK #7: 11856609 / 762 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "11507023",
+      "peso_bruto_kg": 760,
+      "dudoso": false
+    },
+    "result": "OK #8: 11507023 / 760 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "11856474",
+      "peso_bruto_kg": 770,
+      "dudoso": false
+    },
+    "result": "OK #9: 11856474 / 770 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "11856512",
+      "peso_bruto_kg": 766,
+      "dudoso": false
+    },
+    "result": "OK #10: 11856512 / 766 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "11507043",
+      "peso_bruto_kg": 750,
+      "dudoso": false
+    },
+    "result": "OK #11: 11507043 / 750 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "11507033",
+      "peso_bruto_kg": 778,
+      "dudoso": false
+    },
+    "result": "OK #12: 11507033 / 778 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "11856429",
+      "peso_bruto_kg": 772,
+      "dudoso": false
+    },
+    "result": "OK #13: 11856429 / 772 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "11507012",
+      "peso_bruto_kg": 774,
+      "dudoso": false
+    },
+    "result": "OK #14: 11507012 / 774 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "11507041",
+      "peso_bruto_kg": 762,
+      "dudoso": false
+    },
+    "result": "OK #15: 11507041 / 762 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "11856331",
+      "peso_bruto_kg": 766,
+      "dudoso": false
+    },
+    "result": "OK #16: 11856331 / 766 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "11856785",
+      "peso_bruto_kg": 770,
+      "dudoso": false
+    },
+    "result": "OK #17: 11856785 / 770 kg"
+  },
+  {
+    "fn": "iniciar_orden_compra",
+    "args": {
+      "orden_compra": "8962051/2",
+      "producto": "CHORUS NATURAL PEFC",
+      "gramaje_gm2": 100,
+      "ancho_mm": 860,
+      "diametro_mm": 120,
+      "subtotal_bobinas": 13,
+      "subtotal_peso_kg": 10752
+    },
+    "result": "OK — orden '8962051/2' iniciada"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "10507024",
+      "peso_bruto_kg": 822,
+      "dudoso": false
+    },
+    "result": "OK #18: 10507024 / 822 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "10506812",
+      "peso_bruto_kg": 828,
+      "dudoso": false
+    },
+    "result": "OK #19: 10506812 / 828 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "10507034",
+      "peso_bruto_kg": 814,
+      "dudoso": false
+    },
+    "result": "OK #20: 10507034 / 814 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "10506344",
+      "peso_bruto_kg": 824,
+      "dudoso": false
+    },
+    "result": "OK #21: 10506344 / 824 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "11222341",
+      "peso_bruto_kg": 838,
+      "dudoso": false
+    },
+    "result": "OK #22: 11222341 / 838 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "11002731",
+      "peso_bruto_kg": 848,
+      "dudoso": false
+    },
+    "result": "OK #23: 11002731 / 848 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "10506442",
+      "peso_bruto_kg": 832,
+      "dudoso": false
+    },
+    "result": "OK #24: 10506442 / 832 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "10507014",
+      "peso_bruto_kg": 822,
+      "dudoso": false
+    },
+    "result": "OK #25: 10507014 / 822 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "01855808",
+      "peso_bruto_kg": 824,
+      "dudoso": true
+    },
+    "result": "OK #26: 01855808 / 824 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "10506354",
+      "peso_bruto_kg": 828,
+      "dudoso": false
+    },
+    "result": "OK #27: 10506354 / 828 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "10506334",
+      "peso_bruto_kg": 830,
+      "dudoso": false
+    },
+    "result": "OK #28: 10506334 / 830 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "10507044",
+      "peso_bruto_kg": 816,
+      "dudoso": false
+    },
+    "result": "OK #29: 10507044 / 816 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "01855802",
+      "peso_bruto_kg": 826,
+      "dudoso": true
+    },
+    "result": "OK #30: 01855802 / 826 kg"
+  },
+  {
+    "fn": "registrar_totales",
+    "args": {
+      "num_bultos": 30,
+      "peso_kg": 23786
+    },
+    "result": "OK — totales: {'num_bultos': 30, 'peso_kg': 23786}"
+  },
+  {
+    "fn": "finalizar",
+    "args": {},
+    "result": "OK — extraccion finalizada (30 bobinas registradas)"
+  }
+]

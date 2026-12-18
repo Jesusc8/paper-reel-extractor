@@ -31,7 +31,7 @@ CB = [Pack_dígitos[:6]] + [OF con "/"→"0", 7 díg.] + [Bob/Pack zfill(2)] + [
    = "35278126023020001"  (ajustar según la fórmula definitiva)
 ```
 
-> **Nota**: la fórmula exacta de 20 dígitos está **en desarrollo** — caso especial pendiente de validación completa con el almacén.
+> **Nota**: la fórmula exacta está **en desarrollo** — caso especial pendiente de validación completa con el almacén. Ojo: el ejemplo de arriba suma 17 dígitos, no 20, y la cartela real revisada el 2026-10-27 imprime `352780126/230204002` (18 dígitos + "/"; O.F. `35278-1`, palet `26/2302`, Nº PACK 7, peso 903). Hacen falta más cartelas con su albarán.
 
 ## Corrección automática `_corregir_oria`
 

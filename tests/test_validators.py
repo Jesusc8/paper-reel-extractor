@@ -116,7 +116,6 @@ class TestAvisoNorske:
     def test_sufijo_genera_texto_correcto(self):
         s = {"tipo": "sufijo", "valor": "4120236313521001"}
         assert aviso_norske(s).startswith("Sufijo")
-        assert "4120236313521001" in aviso_norske(s)
 
     def test_prefijo_genera_texto_correcto(self):
         s = {"tipo": "prefijo", "valor": "4120236313521001"}

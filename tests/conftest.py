@@ -94,10 +94,10 @@ def sappi_con_ifra():
 
 @pytest.fixture
 def holmen_delivery_note_largo():
-    """OCR lee el Delivery Note + Waybill adyacente → 8 dígitos en vez de 7."""
+    """OCR pega el Delivery Note (8 díg.) con el Waybill adyacente → más de 8 dígitos."""
     return AlbaranExtraido(
         proveedor="Holmen",
-        num_albaran="12917839",    # 8 dígitos — debe quedar en 7
+        num_albaran="130726623000436779",    # Delivery Note + Waybill — debe quedar en 8
         fecha="2026-04-28",
         ordenes=[OrdenCompra(
             orden_compra="3063",

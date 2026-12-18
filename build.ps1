@@ -11,15 +11,20 @@ Write-Host "  ALBARANES JOMAGAR - BUILD EJECUTABLE"    -ForegroundColor Cyan
 Write-Host "==========================================" -ForegroundColor Cyan
 Write-Host ""
 
-# Activar venv si existe
-if (Test-Path ".\venv\Scripts\Activate.ps1") {
-    Write-Host "  Activando entorno virtual..."
-    & ".\venv\Scripts\Activate.ps1"
+# Usar siempre el Python del venv directamente (la activación no siempre
+# actualiza el PATH en scripts de PowerShell)
+$PYTHON = ".\venv\Scripts\python.exe"
+
+if (-not (Test-Path $PYTHON)) {
+    Write-Host "  [ERROR] No se encontro el venv. Ejecuta primero:" -ForegroundColor Red
+    Write-Host "    python -m venv venv" -ForegroundColor Yellow
+    Write-Host "    .\venv\Scripts\pip install -r requirements.txt" -ForegroundColor Yellow
+    exit 1
 }
 
 # Instalar/actualizar pyinstaller
 Write-Host "  Instalando PyInstaller..."
-pip install pyinstaller --quiet
+& $PYTHON -m pip install pyinstaller --quiet
 
 # Limpiar build anterior
 if (Test-Path ".\dist\AlbaranesJomagar") {
@@ -29,7 +34,7 @@ if (Test-Path ".\dist\AlbaranesJomagar") {
 
 # Construir
 Write-Host "  Construyendo ejecutable (puede tardar 2-3 minutos)..."
-pyinstaller AlbaranesJomagar.spec --clean --noconfirm
+& $PYTHON -m PyInstaller AlbaranesJomagar.spec --clean --noconfirm
 
 if ($LASTEXITCODE -ne 0) {
     Write-Host "  [ERROR] Fallo el build." -ForegroundColor Red

@@ -96,6 +96,16 @@ class FMClient:
             raise RuntimeError(f"FM {r.status_code} en {layout}: {msg_str or r.text[:200]}")
         return r.json()["response"]["data"]
 
+    def get_all_records(self, layout: str, limit: int = 1000) -> list[dict]:
+        """Devuelve todos los registros del layout (hasta `limit`)."""
+        r = self._s.get(
+            f"{self._base}/layouts/{urllib.parse.quote(layout, safe='')}/records",
+            params={"_limit": limit},
+            timeout=10,
+        )
+        r.raise_for_status()
+        return r.json()["response"]["data"]
+
     def update_record(self, layout: str, record_id: str, field_data: dict) -> None:
         """Actualiza un registro existente por su recordId interno de FM."""
         r = self._s.patch(

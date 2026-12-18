@@ -1,5 +1,5 @@
 {
-  "proveedor": "STEINBEIS PAPIER",
+  "proveedor": "Steinbeis Papier",
   "num_albaran": "1351887",
   "fecha": "2026-04-27",
   "totales_documento": {
@@ -10,11 +10,15 @@
   "ordenes": [
     {
       "orden_compra": "15283",
+      "producto": "Steinbeis Silk",
+      "gramaje_gm2": 60,
+      "ancho_mm": 880,
+      "diametro_mm": null,
       "bobinas": [
         {
           "num_bobina": "62613254031183",
           "peso_bruto_kg": 1183.0,
-          "ancho_mm": 880,
+          "ancho_mm": null,
           "longitud_m": 22000.0,
           "diametro_mm": null,
           "cb_proveedor": null,
@@ -23,7 +27,7 @@
         {
           "num_bobina": "62613256021179",
           "peso_bruto_kg": 1179.0,
-          "ancho_mm": 880,
+          "ancho_mm": null,
           "longitud_m": 22000.0,
           "diametro_mm": null,
           "cb_proveedor": null,
@@ -32,7 +36,7 @@
         {
           "num_bobina": "62613258021175",
           "peso_bruto_kg": 1175.0,
-          "ancho_mm": 880,
+          "ancho_mm": null,
           "longitud_m": 22000.0,
           "diametro_mm": null,
           "cb_proveedor": null,
@@ -41,7 +45,7 @@
         {
           "num_bobina": "62613260021177",
           "peso_bruto_kg": 1177.0,
-          "ancho_mm": 880,
+          "ancho_mm": null,
           "longitud_m": 22000.0,
           "diametro_mm": null,
           "cb_proveedor": null,
@@ -50,7 +54,7 @@
         {
           "num_bobina": "62613262021182",
           "peso_bruto_kg": 1182.0,
-          "ancho_mm": 880,
+          "ancho_mm": null,
           "longitud_m": 22000.0,
           "diametro_mm": null,
           "cb_proveedor": null,
@@ -59,7 +63,7 @@
         {
           "num_bobina": "62613264021153",
           "peso_bruto_kg": 1153.0,
-          "ancho_mm": 880,
+          "ancho_mm": null,
           "longitud_m": 21300.0,
           "diametro_mm": null,
           "cb_proveedor": null,
@@ -68,7 +72,7 @@
         {
           "num_bobina": "62613255021121",
           "peso_bruto_kg": 1121.0,
-          "ancho_mm": 880,
+          "ancho_mm": null,
           "longitud_m": 21000.0,
           "diametro_mm": null,
           "cb_proveedor": null,
@@ -77,7 +81,7 @@
         {
           "num_bobina": "62613257021179",
           "peso_bruto_kg": 1179.0,
-          "ancho_mm": 880,
+          "ancho_mm": null,
           "longitud_m": 22000.0,
           "diametro_mm": null,
           "cb_proveedor": null,
@@ -86,7 +90,7 @@
         {
           "num_bobina": "62613259021178",
           "peso_bruto_kg": 1178.0,
-          "ancho_mm": 880,
+          "ancho_mm": null,
           "longitud_m": 22000.0,
           "diametro_mm": null,
           "cb_proveedor": null,
@@ -95,7 +99,7 @@
         {
           "num_bobina": "62613261021182",
           "peso_bruto_kg": 1182.0,
-          "ancho_mm": 880,
+          "ancho_mm": null,
           "longitud_m": 22000.0,
           "diametro_mm": null,
           "cb_proveedor": null,
@@ -104,7 +108,7 @@
         {
           "num_bobina": "62613263021181",
           "peso_bruto_kg": 1181.0,
-          "ancho_mm": 880,
+          "ancho_mm": null,
           "longitud_m": 22000.0,
           "diametro_mm": null,
           "cb_proveedor": null,
@@ -113,15 +117,24 @@
         {
           "num_bobina": "62613265021066",
           "peso_bruto_kg": 1066.0,
-          "ancho_mm": 880,
+          "ancho_mm": null,
           "longitud_m": 19800.0,
           "diametro_mm": null,
           "cb_proveedor": null,
           "dudoso": false
+        },
+        {
+          "num_bobina": "NO_LEGIBLE_1",
+          "peso_bruto_kg": 1.0,
+          "ancho_mm": null,
+          "longitud_m": null,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": true
         }
       ],
-      "subtotal_bobinas": null,
-      "subtotal_peso_kg": null
+      "subtotal_bobinas": 19,
+      "subtotal_peso_kg": 22059.0
     }
   ]
 }

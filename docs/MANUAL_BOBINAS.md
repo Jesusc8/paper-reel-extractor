@@ -428,7 +428,7 @@ Un delta negativo (ej: Δ -7 bobinas) indica que GPT no pudo extraer todas las f
 | Burgo Ardennes | 8 | nb + peso | 12 | Sí |
 | Norske Skog | 16 | = num_bobina | 16 | No |
 | Holmen | 8 | nb + peso + 4int | 16 | Parcial (4 escaner) |
-| Stora Enso | 8 | nb + peso + 4int | 16 | Parcial (4 escaner) |
+| Stora Enso | 8 | nb + peso (Newspress: + 4) | 12 / 16 | Sí |
 | Smurfit Westrock | 16 | = num_bobina | 16 | No |
 | UPM | 8 | nb + peso + 4int | 16 | Parcial (4 escaner) |
 | Perlen Papier | 10 | = num_bobina | 10 | No |
@@ -439,7 +439,7 @@ Un delta negativo (ej: Δ -7 bobinas) indica que GPT no pudo extraer todas las f
 | Oria | variable | fórmula especial | 20 | Sí (\*en desarrollo) |
 | Zicuñaga | 7 | "0" + ref | 8 | Sí |
 
-### Nota sobre los 4 dígitos internos (Holmen, Stora Enso, UPM)
+### Nota sobre los 4 dígitos internos (Holmen, UPM)
 
 Los 4 últimos dígitos del CB de 16 no figuran en ningún campo del albarán. Son internos del proveedor y se obtienen **escaneando la cartela física** en el momento de la recepción en almacén. El sistema verifica que los 12 primeros dígitos (prefijo) coincidan.
 

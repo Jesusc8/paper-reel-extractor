@@ -1,0 +1,205 @@
+{
+  "proveedor": "Norske Skog",
+  "num_albaran": "82479617/82479618",
+  "fecha": "2026-05-18",
+  "totales_documento": {
+    "num_bultos": 19,
+    "peso_kg": 24912.0,
+    "longitud_m": 336570.0
+  },
+  "ordenes": [
+    {
+      "orden_compra": "16092",
+      "producto": "Norcote Super H 80 g/m2",
+      "gramaje_gm2": 80,
+      "ancho_mm": 860,
+      "diametro_mm": 1250,
+      "bobinas": [
+        {
+          "num_bobina": "4180177712841001",
+          "peso_bruto_kg": 1284.0,
+          "ancho_mm": null,
+          "longitud_m": 18350.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "4180177812921001",
+          "peso_bruto_kg": 1292.0,
+          "ancho_mm": null,
+          "longitud_m": 18350.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "4180178413341001",
+          "peso_bruto_kg": 1334.0,
+          "ancho_mm": null,
+          "longitud_m": 19300.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "4180179813421001",
+          "peso_bruto_kg": 1342.0,
+          "ancho_mm": null,
+          "longitud_m": 19400.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "4180179913501001",
+          "peso_bruto_kg": 1350.0,
+          "ancho_mm": null,
+          "longitud_m": 19400.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "4180180813201001",
+          "peso_bruto_kg": 1320.0,
+          "ancho_mm": null,
+          "longitud_m": 19100.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "4180180913281001",
+          "peso_bruto_kg": 1328.0,
+          "ancho_mm": null,
+          "longitud_m": 19100.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "4180193413181001",
+          "peso_bruto_kg": 1318.0,
+          "ancho_mm": null,
+          "longitud_m": 19100.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        }
+      ],
+      "subtotal_bobinas": 8,
+      "subtotal_peso_kg": 10568.0
+    },
+    {
+      "orden_compra": "16092",
+      "producto": "Norcote Super H 90 g/m2",
+      "gramaje_gm2": 90,
+      "ancho_mm": 860,
+      "diametro_mm": 1250,
+      "bobinas": [
+        {
+          "num_bobina": "4180195612941001",
+          "peso_bruto_kg": 1294.0,
+          "ancho_mm": null,
+          "longitud_m": 16770.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "4180196012941001",
+          "peso_bruto_kg": 1294.0,
+          "ancho_mm": null,
+          "longitud_m": 16770.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "4180196112981001",
+          "peso_bruto_kg": 1298.0,
+          "ancho_mm": null,
+          "longitud_m": 16770.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "4180196213021001",
+          "peso_bruto_kg": 1302.0,
+          "ancho_mm": null,
+          "longitud_m": 16770.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "4180196413021001",
+          "peso_bruto_kg": 1302.0,
+          "ancho_mm": null,
+          "longitud_m": 16770.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "4180197013081001",
+          "peso_bruto_kg": 1308.0,
+          "ancho_mm": null,
+          "longitud_m": 16770.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "4180197313101001",
+          "peso_bruto_kg": 1310.0,
+          "ancho_mm": null,
+          "longitud_m": 16770.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "4180197413141001",
+          "peso_bruto_kg": 1314.0,
+          "ancho_mm": null,
+          "longitud_m": 16770.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "4180197513161001",
+          "peso_bruto_kg": 1316.0,
+          "ancho_mm": null,
+          "longitud_m": 16770.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "4180197613161001",
+          "peso_bruto_kg": 1316.0,
+          "ancho_mm": null,
+          "longitud_m": 16770.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "4180198712901001",
+          "peso_bruto_kg": 1290.0,
+          "ancho_mm": null,
+          "longitud_m": 16770.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        }
+      ],
+      "subtotal_bobinas": 11,
+      "subtotal_peso_kg": 14344.0
+    }
+  ]
+}

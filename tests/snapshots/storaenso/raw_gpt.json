@@ -1,0 +1,254 @@
+[
+  {
+    "fn": "registrar_cabecera",
+    "args": {
+      "proveedor": "Stora Enso",
+      "num_albaran": "LM-746459",
+      "fecha": "2026-04-27"
+    },
+    "result": "OK — Stora Enso · LM-746459 · 2026-04-27"
+  },
+  {
+    "fn": "iniciar_orden_compra",
+    "args": {
+      "orden_compra": "MES600035 1",
+      "producto": "PUBLIPRESS O",
+      "gramaje_gm2": 52,
+      "ancho_mm": 720
+    },
+    "result": "OK — orden 'MES600035 1' iniciada"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "31401625",
+      "peso_bruto_kg": 1064,
+      "longitud_m": 27996,
+      "dudoso": false
+    },
+    "result": "OK #1: 31401625 / 1064 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "31401635",
+      "peso_bruto_kg": 1058,
+      "longitud_m": 27974,
+      "dudoso": false
+    },
+    "result": "OK #2: 31401635 / 1058 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "31401715",
+      "peso_bruto_kg": 1054,
+      "longitud_m": 27806,
+      "dudoso": false
+    },
+    "result": "OK #3: 31401715 / 1054 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "31401725",
+      "peso_bruto_kg": 1056,
+      "longitud_m": 27730,
+      "dudoso": false
+    },
+    "result": "OK #4: 31401725 / 1056 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "31401735",
+      "peso_bruto_kg": 1060,
+      "longitud_m": 27836,
+      "dudoso": false
+    },
+    "result": "OK #5: 31401735 / 1060 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "31401815",
+      "peso_bruto_kg": 1054,
+      "longitud_m": 27800,
+      "dudoso": false
+    },
+    "result": "OK #6: 31401815 / 1054 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "31401915",
+      "peso_bruto_kg": 1060,
+      "longitud_m": 28000,
+      "dudoso": false
+    },
+    "result": "OK #7: 31401915 / 1060 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "31401925",
+      "peso_bruto_kg": 1066,
+      "longitud_m": 28075,
+      "dudoso": false
+    },
+    "result": "OK #8: 31401925 / 1066 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "31402015",
+      "peso_bruto_kg": 1056,
+      "longitud_m": 27875,
+      "dudoso": false
+    },
+    "result": "OK #9: 31402015 / 1056 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "31402025",
+      "peso_bruto_kg": 1060,
+      "longitud_m": 27900,
+      "dudoso": false
+    },
+    "result": "OK #10: 31402025 / 1060 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "31402035",
+      "peso_bruto_kg": 1056,
+      "longitud_m": 27800,
+      "dudoso": false
+    },
+    "result": "OK #11: 31402035 / 1056 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "31402116",
+      "peso_bruto_kg": 1056,
+      "longitud_m": 28150,
+      "dudoso": false
+    },
+    "result": "OK #12: 31402116 / 1056 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "31402126",
+      "peso_bruto_kg": 1064,
+      "longitud_m": 28150,
+      "dudoso": false
+    },
+    "result": "OK #13: 31402126 / 1064 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "31611911",
+      "peso_bruto_kg": 1066,
+      "longitud_m": 28169,
+      "dudoso": false
+    },
+    "result": "OK #14: 31611911 / 1066 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "31611915",
+      "peso_bruto_kg": 1066,
+      "longitud_m": 28169,
+      "dudoso": false
+    },
+    "result": "OK #15: 31611915 / 1066 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "31611916",
+      "peso_bruto_kg": 1068,
+      "longitud_m": 28169,
+      "dudoso": false
+    },
+    "result": "OK #16: 31611916 / 1068 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "31611921",
+      "peso_bruto_kg": 1064,
+      "longitud_m": 28120,
+      "dudoso": false
+    },
+    "result": "OK #17: 31611921 / 1064 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "31611925",
+      "peso_bruto_kg": 1066,
+      "longitud_m": 28120,
+      "dudoso": false
+    },
+    "result": "OK #18: 31611925 / 1066 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "31611926",
+      "peso_bruto_kg": 1066,
+      "longitud_m": 28120,
+      "dudoso": false
+    },
+    "result": "OK #19: 31611926 / 1066 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "31611931",
+      "peso_bruto_kg": 1068,
+      "longitud_m": 28227,
+      "dudoso": false
+    },
+    "result": "OK #20: 31611931 / 1068 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "31611935",
+      "peso_bruto_kg": 1070,
+      "longitud_m": 28227,
+      "dudoso": false
+    },
+    "result": "OK #21: 31611935 / 1070 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "31611936",
+      "peso_bruto_kg": 1070,
+      "longitud_m": 28227,
+      "dudoso": false
+    },
+    "result": "OK #22: 31611936 / 1070 kg"
+  },
+  {
+    "fn": "registrar_totales",
+    "args": {
+      "num_bultos": 22,
+      "peso_kg": 23368
+    },
+    "result": "OK — totales: {'num_bultos': 22, 'peso_kg': 23368}"
+  },
+  {
+    "fn": "finalizar",
+    "args": {},
+    "result": "OK — extraccion finalizada (22 bobinas registradas)"
+  }
+]

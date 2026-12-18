@@ -1,171 +1,175 @@
 {
   "proveedor": "HOLMEN",
-  "num_albaran": "1291378",
+  "num_albaran": "12913782",
   "fecha": "2024-05-06",
   "totales_documento": {
     "num_bultos": 17,
-    "peso_kg": 11606.0,
+    "peso_kg": null,
     "longitud_m": null
   },
   "ordenes": [
     {
       "orden_compra": "3683",
+      "producto": "Holmen TRND 1.6 Heatset",
+      "gramaje_gm2": 70,
+      "ancho_mm": 860,
+      "diametro_mm": 1250,
       "bobinas": [
         {
           "num_bobina": "71601741",
           "peso_bruto_kg": 676.0,
-          "ancho_mm": 860,
+          "ancho_mm": null,
           "longitud_m": 11126.0,
-          "diametro_mm": 1250,
+          "diametro_mm": null,
           "cb_proveedor": null,
           "dudoso": false
         },
         {
           "num_bobina": "71814461",
           "peso_bruto_kg": 686.0,
-          "ancho_mm": 860,
+          "ancho_mm": null,
           "longitud_m": 11292.0,
-          "diametro_mm": 1250,
+          "diametro_mm": null,
           "cb_proveedor": null,
           "dudoso": false
         },
         {
           "num_bobina": "71814462",
           "peso_bruto_kg": 688.0,
-          "ancho_mm": 860,
+          "ancho_mm": null,
           "longitud_m": 11292.0,
-          "diametro_mm": 1250,
+          "diametro_mm": null,
           "cb_proveedor": null,
           "dudoso": false
         },
         {
           "num_bobina": "71814463",
           "peso_bruto_kg": 688.0,
-          "ancho_mm": 860,
+          "ancho_mm": null,
           "longitud_m": 11320.0,
-          "diametro_mm": 1250,
+          "diametro_mm": null,
           "cb_proveedor": null,
           "dudoso": false
         },
         {
           "num_bobina": "71814464",
           "peso_bruto_kg": 686.0,
-          "ancho_mm": 860,
+          "ancho_mm": null,
           "longitud_m": 11281.0,
-          "diametro_mm": 1250,
+          "diametro_mm": null,
           "cb_proveedor": null,
           "dudoso": false
         },
         {
           "num_bobina": "71814465",
           "peso_bruto_kg": 688.0,
-          "ancho_mm": 860,
+          "ancho_mm": null,
           "longitud_m": 11281.0,
-          "diametro_mm": 1250,
+          "diametro_mm": null,
           "cb_proveedor": null,
           "dudoso": false
         },
         {
           "num_bobina": "71814466",
           "peso_bruto_kg": 694.0,
-          "ancho_mm": 860,
+          "ancho_mm": null,
           "longitud_m": 11422.0,
-          "diametro_mm": 1250,
+          "diametro_mm": null,
           "cb_proveedor": null,
           "dudoso": false
         },
         {
           "num_bobina": "71814467",
           "peso_bruto_kg": 686.0,
-          "ancho_mm": 860,
+          "ancho_mm": null,
           "longitud_m": 11272.0,
-          "diametro_mm": 1250,
+          "diametro_mm": null,
           "cb_proveedor": null,
           "dudoso": false
         },
         {
           "num_bobina": "71814468",
           "peso_bruto_kg": 684.0,
-          "ancho_mm": 860,
+          "ancho_mm": null,
           "longitud_m": 11279.0,
-          "diametro_mm": 1250,
+          "diametro_mm": null,
           "cb_proveedor": null,
           "dudoso": false
         },
         {
           "num_bobina": "71814469",
           "peso_bruto_kg": 684.0,
-          "ancho_mm": 860,
+          "ancho_mm": null,
           "longitud_m": 11255.0,
-          "diametro_mm": 1250,
+          "diametro_mm": null,
           "cb_proveedor": null,
           "dudoso": false
         },
         {
           "num_bobina": "71814470",
           "peso_bruto_kg": 684.0,
-          "ancho_mm": 860,
+          "ancho_mm": null,
           "longitud_m": 11268.0,
-          "diametro_mm": 1250,
+          "diametro_mm": null,
           "cb_proveedor": null,
           "dudoso": false
         },
         {
           "num_bobina": "71814471",
           "peso_bruto_kg": 684.0,
-          "ancho_mm": 860,
+          "ancho_mm": null,
           "longitud_m": 11246.0,
-          "diametro_mm": 1250,
+          "diametro_mm": null,
           "cb_proveedor": null,
           "dudoso": false
         },
         {
           "num_bobina": "71814472",
           "peso_bruto_kg": 694.0,
-          "ancho_mm": 860,
+          "ancho_mm": null,
           "longitud_m": 11398.0,
-          "diametro_mm": 1250,
+          "diametro_mm": null,
           "cb_proveedor": null,
           "dudoso": false
         },
         {
           "num_bobina": "71814473",
           "peso_bruto_kg": 690.0,
-          "ancho_mm": 860,
+          "ancho_mm": null,
           "longitud_m": 11316.0,
-          "diametro_mm": 1250,
+          "diametro_mm": null,
           "cb_proveedor": null,
           "dudoso": false
         },
         {
           "num_bobina": "71814474",
           "peso_bruto_kg": 688.0,
-          "ancho_mm": 860,
+          "ancho_mm": null,
           "longitud_m": 11315.0,
-          "diametro_mm": 1250,
+          "diametro_mm": null,
           "cb_proveedor": null,
           "dudoso": false
         },
         {
           "num_bobina": "71814475",
           "peso_bruto_kg": 686.0,
-          "ancho_mm": 860,
+          "ancho_mm": null,
           "longitud_m": 11283.0,
-          "diametro_mm": 1250,
+          "diametro_mm": null,
           "cb_proveedor": null,
           "dudoso": false
         },
         {
           "num_bobina": "71814476",
           "peso_bruto_kg": 688.0,
-          "ancho_mm": 860,
+          "ancho_mm": null,
           "longitud_m": 11298.0,
-          "diametro_mm": 1250,
+          "diametro_mm": null,
           "cb_proveedor": null,
           "dudoso": false
         }
       ],
-      "subtotal_bobinas": null,
+      "subtotal_bobinas": 17,
       "subtotal_peso_kg": null
     }
   ]

@@ -1,217 +1,302 @@
-{
-  "proveedor": "Sappi Paper Holding GmbH",
-  "num_albaran": "519328",
-  "fecha": "2026-04-23",
-  "totales_documento": {
-    "num_bultos": 22,
-    "peso_kg": 23846.0,
-    "longitud_m": 340619
+[
+  {
+    "fn": "registrar_cabecera",
+    "args": {
+      "proveedor": "Sappi Paper Holding GmbH",
+      "num_albaran": "519328/519329/519330",
+      "fecha": "2026-04-23"
+    },
+    "result": "OK — Sappi Paper Holding GmbH · 519328/519329/519330 · 2026-04-23"
   },
-  "ordenes": [
-    {
+  {
+    "fn": "iniciar_orden_compra",
+    "args": {
       "orden_compra": "15251",
-      "subtotal_bobinas": null,
-      "subtotal_peso_kg": null,
-      "bobinas": [
-        {
-          "num_bobina": "63090861040242",
-          "peso_bruto_kg": 1080,
-          "ancho_mm": null,
-          "longitud_m": 15591,
-          "diametro_mm": null,
-          "cb_proveedor": "309086141080",
-          "dudoso": false
-        },
-        {
-          "num_bobina": "63090862040242",
-          "peso_bruto_kg": 1090,
-          "ancho_mm": null,
-          "longitud_m": 15640,
-          "diametro_mm": null,
-          "cb_proveedor": "309086241090",
-          "dudoso": false
-        },
-        {
-          "num_bobina": "63090863040242",
-          "peso_bruto_kg": 1092,
-          "ancho_mm": null,
-          "longitud_m": 15654,
-          "diametro_mm": null,
-          "cb_proveedor": "309086341092",
-          "dudoso": false
-        },
-        {
-          "num_bobina": "63090864040242",
-          "peso_bruto_kg": 1090,
-          "ancho_mm": null,
-          "longitud_m": 15651,
-          "diametro_mm": null,
-          "cb_proveedor": "309086441090",
-          "dudoso": false
-        },
-        {
-          "num_bobina": "63090881040242",
-          "peso_bruto_kg": 1096,
-          "ancho_mm": null,
-          "longitud_m": 15651,
-          "diametro_mm": null,
-          "cb_proveedor": "309088141096",
-          "dudoso": false
-        },
-        {
-          "num_bobina": "63090882040242",
-          "peso_bruto_kg": 1096,
-          "ancho_mm": null,
-          "longitud_m": 15636,
-          "diametro_mm": null,
-          "cb_proveedor": "309088241096",
-          "dudoso": false
-        },
-        {
-          "num_bobina": "63090883040242",
-          "peso_bruto_kg": 1102,
-          "ancho_mm": null,
-          "longitud_m": 15678,
-          "diametro_mm": null,
-          "cb_proveedor": "309088341102",
-          "dudoso": false
-        },
-        {
-          "num_bobina": "63090884040242",
-          "peso_bruto_kg": 1092,
-          "ancho_mm": null,
-          "longitud_m": 15651,
-          "diametro_mm": null,
-          "cb_proveedor": "309088441092",
-          "dudoso": false
-        },
-        {
-          "num_bobina": "63090904070242",
-          "peso_bruto_kg": 1082,
-          "ancho_mm": null,
-          "longitud_m": 15497,
-          "diametro_mm": null,
-          "cb_proveedor": "309090471082",
-          "dudoso": false
-        },
-        {
-          "num_bobina": "63090906070242",
-          "peso_bruto_kg": 1110,
-          "ancho_mm": null,
-          "longitud_m": 15831,
-          "diametro_mm": null,
-          "cb_proveedor": "309090671110",
-          "dudoso": false
-        },
-        {
-          "num_bobina": "63090921070242",
-          "peso_bruto_kg": 1066,
-          "ancho_mm": null,
-          "longitud_m": 15196,
-          "diametro_mm": null,
-          "cb_proveedor": "309092171066",
-          "dudoso": false
-        },
-        {
-          "num_bobina": "63090922020242",
-          "peso_bruto_kg": 1068,
-          "ancho_mm": null,
-          "longitud_m": 15197,
-          "diametro_mm": null,
-          "cb_proveedor": "309092221068",
-          "dudoso": false
-        },
-        {
-          "num_bobina": "63090922080242",
-          "peso_bruto_kg": 1064,
-          "ancho_mm": null,
-          "longitud_m": 15197,
-          "diametro_mm": null,
-          "cb_proveedor": "309092281064",
-          "dudoso": false
-        },
-        {
-          "num_bobina": "63090923030242",
-          "peso_bruto_kg": 1074,
-          "ancho_mm": null,
-          "longitud_m": 15296,
-          "diametro_mm": null,
-          "cb_proveedor": "309092331074",
-          "dudoso": false
-        },
-        {
-          "num_bobina": "63090923060242",
-          "peso_bruto_kg": 1080,
-          "ancho_mm": null,
-          "longitud_m": 15296,
-          "diametro_mm": null,
-          "cb_proveedor": "309092361080",
-          "dudoso": false
-        },
-        {
-          "num_bobina": "63090923080242",
-          "peso_bruto_kg": 1076,
-          "ancho_mm": null,
-          "longitud_m": 15296,
-          "diametro_mm": null,
-          "cb_proveedor": "309092381076",
-          "dudoso": false
-        },
-        {
-          "num_bobina": "63090923090242",
-          "peso_bruto_kg": 1068,
-          "ancho_mm": null,
-          "longitud_m": 15296,
-          "diametro_mm": null,
-          "cb_proveedor": "309092391068",
-          "dudoso": false
-        },
-        {
-          "num_bobina": "63090865040242",
-          "peso_bruto_kg": 1092,
-          "ancho_mm": null,
-          "longitud_m": 15651,
-          "diametro_mm": null,
-          "cb_proveedor": "309086541092",
-          "dudoso": false
-        },
-        {
-          "num_bobina": "63090866040242",
-          "peso_bruto_kg": 1074,
-          "ancho_mm": null,
-          "longitud_m": 15425,
-          "diametro_mm": null,
-          "cb_proveedor": "309086641074",
-          "dudoso": false
-        },
-        {
-          "num_bobina": "63090905070242",
-          "peso_bruto_kg": 1086,
-          "ancho_mm": null,
-          "longitud_m": 15497,
-          "diametro_mm": null,
-          "cb_proveedor": "309090571086",
-          "dudoso": false
-        },
-        {
-          "num_bobina": "63090924030242",
-          "peso_bruto_kg": 1082,
-          "ancho_mm": null,
-          "longitud_m": 15396,
-          "diametro_mm": null,
-          "cb_proveedor": "309092431082",
-          "dudoso": false
-        },
-        {
-          "num_bobina": "63090924060242",
-          "peso_bruto_kg": 1086,
-          "ancho_mm": null,
-          "longitud_m": 15396,
-          "diametro_mm": null,
-          "cb_proveedor": "309092461086",
-          "dudoso": false
-        }
-      ]
-    }
-  ]
-}
+      "producto": "GALERIE BRITE SILK",
+      "gramaje_gm2": 80,
+      "ancho_mm": 860,
+      "subtotal_bobinas": 8,
+      "subtotal_peso_kg": 8738
+    },
+    "result": "OK — orden '15251' iniciada"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "63090861040242",
+      "peso_bruto_kg": 1080,
+      "longitud_m": 15591,
+      "cb_proveedor": "309086141080",
+      "dudoso": false
+    },
+    "result": "OK #1: 63090861040242 / 1080 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "63090862040242",
+      "peso_bruto_kg": 1090,
+      "longitud_m": 15640,
+      "cb_proveedor": "309086241090",
+      "dudoso": false
+    },
+    "result": "OK #2: 63090862040242 / 1090 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "63090863040242",
+      "peso_bruto_kg": 1092,
+      "longitud_m": 15654,
+      "cb_proveedor": "309086341092",
+      "dudoso": false
+    },
+    "result": "OK #3: 63090863040242 / 1092 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "63090864040242",
+      "peso_bruto_kg": 1090,
+      "longitud_m": 15651,
+      "cb_proveedor": "309086441090",
+      "dudoso": false
+    },
+    "result": "OK #4: 63090864040242 / 1090 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "63090881040242",
+      "peso_bruto_kg": 1096,
+      "longitud_m": 15651,
+      "cb_proveedor": "309088141096",
+      "dudoso": false
+    },
+    "result": "OK #5: 63090881040242 / 1096 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "63090882040242",
+      "peso_bruto_kg": 1096,
+      "longitud_m": 15636,
+      "cb_proveedor": "309088241096",
+      "dudoso": false
+    },
+    "result": "OK #6: 63090882040242 / 1096 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "63090883040242",
+      "peso_bruto_kg": 1102,
+      "longitud_m": 15678,
+      "cb_proveedor": "309088341102",
+      "dudoso": false
+    },
+    "result": "OK #7: 63090883040242 / 1102 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "63090884040242",
+      "peso_bruto_kg": 1092,
+      "longitud_m": 15651,
+      "cb_proveedor": "309088441092",
+      "dudoso": false
+    },
+    "result": "OK #8: 63090884040242 / 1092 kg"
+  },
+  {
+    "fn": "iniciar_orden_compra",
+    "args": {
+      "orden_compra": "15251",
+      "producto": "GALERIE BRITE SILK",
+      "gramaje_gm2": 80,
+      "ancho_mm": 860,
+      "subtotal_bobinas": 9,
+      "subtotal_peso_kg": 9688
+    },
+    "result": "OK — orden '15251' iniciada"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "63090904070242",
+      "peso_bruto_kg": 1082,
+      "longitud_m": 15497,
+      "cb_proveedor": "309090471082",
+      "dudoso": false
+    },
+    "result": "OK #9: 63090904070242 / 1082 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "63090906070242",
+      "peso_bruto_kg": 1110,
+      "longitud_m": 15831,
+      "cb_proveedor": "309090671110",
+      "dudoso": false
+    },
+    "result": "OK #10: 63090906070242 / 1110 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "63090921070242",
+      "peso_bruto_kg": 1066,
+      "longitud_m": 15196,
+      "cb_proveedor": "309092171066",
+      "dudoso": false
+    },
+    "result": "OK #11: 63090921070242 / 1066 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "63090922020242",
+      "peso_bruto_kg": 1068,
+      "longitud_m": 15197,
+      "cb_proveedor": "309092221068",
+      "dudoso": false
+    },
+    "result": "OK #12: 63090922020242 / 1068 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "63090922080242",
+      "peso_bruto_kg": 1064,
+      "longitud_m": 15197,
+      "cb_proveedor": "309092281064",
+      "dudoso": false
+    },
+    "result": "OK #13: 63090922080242 / 1064 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "63090923030242",
+      "peso_bruto_kg": 1074,
+      "longitud_m": 15296,
+      "cb_proveedor": "309092331074",
+      "dudoso": false
+    },
+    "result": "OK #14: 63090923030242 / 1074 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "63090923060242",
+      "peso_bruto_kg": 1080,
+      "longitud_m": 15296,
+      "cb_proveedor": "309092361080",
+      "dudoso": false
+    },
+    "result": "OK #15: 63090923060242 / 1080 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "63090923080242",
+      "peso_bruto_kg": 1076,
+      "longitud_m": 15296,
+      "cb_proveedor": "309092381076",
+      "dudoso": false
+    },
+    "result": "OK #16: 63090923080242 / 1076 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "63090923090242",
+      "peso_bruto_kg": 1068,
+      "longitud_m": 15296,
+      "cb_proveedor": "309092391068",
+      "dudoso": false
+    },
+    "result": "OK #17: 63090923090242 / 1068 kg"
+  },
+  {
+    "fn": "iniciar_orden_compra",
+    "args": {
+      "orden_compra": "15251",
+      "producto": "GALERIE BRITE SILK",
+      "gramaje_gm2": 80,
+      "ancho_mm": 860,
+      "subtotal_bobinas": 5,
+      "subtotal_peso_kg": 5420
+    },
+    "result": "OK — orden '15251' iniciada"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "63090865040242",
+      "peso_bruto_kg": 1092,
+      "longitud_m": 15651,
+      "cb_proveedor": "309086541092",
+      "dudoso": false
+    },
+    "result": "OK #18: 63090865040242 / 1092 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "63090866040242",
+      "peso_bruto_kg": 1074,
+      "longitud_m": 15425,
+      "cb_proveedor": "309086641074",
+      "dudoso": false
+    },
+    "result": "OK #19: 63090866040242 / 1074 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "63090905070242",
+      "peso_bruto_kg": 1086,
+      "longitud_m": 15497,
+      "cb_proveedor": "309090571086",
+      "dudoso": false
+    },
+    "result": "OK #20: 63090905070242 / 1086 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "63090924030242",
+      "peso_bruto_kg": 1082,
+      "longitud_m": 15396,
+      "cb_proveedor": "309092431082",
+      "dudoso": false
+    },
+    "result": "OK #21: 63090924030242 / 1082 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "63090924060242",
+      "peso_bruto_kg": 1086,
+      "longitud_m": 15396,
+      "cb_proveedor": "309092461086",
+      "dudoso": false
+    },
+    "result": "OK #22: 63090924060242 / 1086 kg"
+  },
+  {
+    "fn": "registrar_totales",
+    "args": {
+      "num_bultos": 22,
+      "peso_kg": 23846
+    },
+    "result": "OK — totales: {'num_bultos': 22, 'peso_kg': 23846}"
+  },
+  {
+    "fn": "finalizar",
+    "args": {},
+    "result": "OK — extraccion finalizada (22 bobinas registradas)"
+  }
+]

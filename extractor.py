@@ -1,4 +1,5 @@
 import base64
+import io
 import json
 import math
 import re
@@ -6,6 +7,7 @@ from pathlib import Path
 
 import fitz
 from openai import OpenAI
+from PIL import Image, ImageOps
 
 from modelos import AlbaranExtraido, Bobina, OrdenCompra, TotalesDocumento
 
@@ -74,10 +76,11 @@ _TOOLS: list[dict] = [
                 "properties": {
                     "num_bobina":    {"type": "string",  "description": "Identificador del rollo"},
                     "peso_bruto_kg": {"type": "number",  "description": "Peso bruto en kg (ya convertido de toneladas)"},
+                    "peso_neto_kg":  {"type": "number",  "description": "Solo HOLMEN: columna Net Weight de la MISMA fila (para comprobarla; no se guarda)"},
                     "longitud_m":    {"type": "number",  "description": "Longitud en metros"},
                     "ancho_mm":      {"type": "integer", "description": "Ancho en mm (solo si varía respecto a la línea)"},
                     "diametro_mm":   {"type": "integer", "description": "Diámetro en mm (solo si varía respecto a la línea)"},
-                    "cb_proveedor":  {"type": "string",  "description": "CB del proveedor impreso en el documento"},
+                    "cb_proveedor":  {"type": "string",  "description": "CB impreso en el documento que coincide con la cartela (Sappi: IFRA/EUGROPA1, 12 dígitos, obligatorio)"},
                     "dudoso":        {"type": "boolean", "description": "true si algún campo no es legible con certeza"},
                 },
                 "required": ["num_bobina", "peso_bruto_kg", "dudoso"],
@@ -112,6 +115,9 @@ _TOOLS: list[dict] = [
 
 _MAX_ITER_TOOLS = 60  # máximo de turnos en el loop de tool calling
 
+# HOLMEN: Gross Weight − Net Weight en cada fila (Holmen 16490 y 13107804: siempre 4 kg)
+_HOLMEN_DIF_BRUTO_NETO = 4
+
 
 # ── Estado del extractor en modo tool calling ─────────────────────────────────
 
@@ -136,6 +142,9 @@ class _ExtractorState:
         self._n: int = 0  # contador de bobinas registradas
         self._intentos_finalizar: int = 0
         self._num_bobinas_registradas: set[str] = set()
+        self._rechazos_subtotal: set[tuple] = set()  # (orden, num_bobina) rechazadas por subtotal lleno
+        self._rechazos_apertura: set[tuple] = set()  # aperturas de orden rechazadas (orden previa vacía)
+        self._rechazos_fila: set[tuple] = set()      # bobinas rechazadas por peso incoherente con su fila
 
     # ── Dispatcher ──────────────────────────────────────────────────────────────
 
@@ -179,12 +188,43 @@ class _ExtractorState:
 
     def _iniciar_oc(self, orden_compra: str, **kwargs) -> str:
         # Si ya existe una OC con la misma referencia y aún sin bobinas
-        # (doble llamada por cabecera + sección de datos), reutilizarla.
+        # (doble llamada por cabecera + sección de datos), reutilizarla — pero SOLO si
+        # las especificaciones del papel no chocan: si GPT abre la OC 3683 a 80 g y luego
+        # a 70 g, son dos líneas distintas y reutilizar sobrescribiría el gramaje,
+        # mezclando ambos papeles en una sola línea (Holmen_3683).
+        def _compatible(oc: dict) -> bool:
+            # subtotal distinto = otra sección del documento (p. ej. otro Weight list de Sappi
+            # con el mismo papel): reutilizar sobrescribiría el subtotal (8 → 3).
+            for campo in ("producto", "gramaje_gm2", "ancho_mm", "subtotal_bobinas"):
+                a, b = oc.get(campo), kwargs.get(campo)
+                if a is not None and b is not None and str(a).strip().upper() != str(b).strip().upper():
+                    return False
+            return True
+
         for oc in self._ordenes:
-            if oc["orden_compra"] == orden_compra and not oc["bobinas"]:
+            if oc["orden_compra"] == orden_compra and not oc["bobinas"] and _compatible(oc):
                 oc.update({k: v for k, v in kwargs.items() if v is not None})
                 self._oc_actual = oc
                 return f"OK — orden '{orden_compra}' reanudada"
+
+        # No abrir una orden nueva mientras la actual siga VACÍA: GPT tiende a abrir todas
+        # las cabeceras al principio y luego registra todas las bobinas bajo la última
+        # abierta, mezclando papeles (Norske: 80 g y 90 g; Holmen_3683: 80 g y 70 g).
+        # Si GPT repite exactamente la misma llamada, se acepta (la orden actual no tenía filas).
+        prev = self._oc_actual
+        if prev is not None and not prev["bobinas"]:
+            clave = (id(prev), orden_compra, json.dumps(kwargs, sort_keys=True, default=str))
+            if clave not in self._rechazos_apertura:
+                self._rechazos_apertura.add(clave)
+                return (
+                    f"Error: la orden actual '{prev['orden_compra']}' ({prev.get('producto') or '?'}, "
+                    f"{prev.get('gramaje_gm2') or '?'} g, {prev.get('ancho_mm') or '?'} mm) aún no tiene "
+                    "bobinas. Procesa el documento EN ORDEN: registra primero con registrar_bobina() "
+                    "las filas de la sección de esa orden, y llama a iniciar_orden_compra() para la "
+                    "siguiente sección solo cuando llegues a ella. Si la orden actual de verdad no "
+                    "tiene filas, repite esta misma llamada y se aceptará."
+                )
+
         oc: dict = {"orden_compra": orden_compra, "bobinas": []}
         oc.update({k: v for k, v in kwargs.items() if v is not None})
         self._ordenes.append(oc)
@@ -200,6 +240,35 @@ class _ExtractorState:
     ) -> str:
         if self._oc_actual is None:
             return "Error: llama primero a iniciar_orden_compra()."
+
+        # Solo sirve para comprobar la fila (Holmen): no forma parte de la bobina
+        peso_neto_kg = kwargs.pop("peso_neto_kg", None)
+
+        # La orden actual ya tiene todas las bobinas que declara su subtotal: lo más
+        # probable es que GPT haya abierto varias órdenes seguidas y esté registrando
+        # bajo la equivocada (Holmen_3683: 39 bobinas en la línea de 70 g que declara 17).
+        oc_act = self._oc_actual
+        sub = oc_act.get("subtotal_bobinas")
+        clave_rechazo = (id(oc_act), num_bobina)
+        if sub and len(oc_act["bobinas"]) >= sub and clave_rechazo not in self._rechazos_subtotal:
+            # Si GPT reintenta la MISMA bobina en la misma orden, se acepta (subtotal mal leído)
+            self._rechazos_subtotal.add(clave_rechazo)
+            vacias = [
+                f"'{o['orden_compra']}' ({o.get('producto') or '?'}, {o.get('gramaje_gm2') or '?'} g, "
+                f"{o.get('ancho_mm') or '?'} mm) con {len(o['bobinas'])} de {o.get('subtotal_bobinas') or '?'}"
+                for o in self._ordenes
+                if o is not oc_act and (not o.get("subtotal_bobinas") or len(o["bobinas"]) < o["subtotal_bobinas"])
+            ]
+            return (
+                f"Error: la orden actual '{oc_act['orden_compra']}' ({oc_act.get('producto') or '?'}, "
+                f"{oc_act.get('gramaje_gm2') or '?'} g) ya tiene sus {sub} bobinas declaradas. "
+                "Esta bobina pertenece probablemente a OTRA línea: llama a iniciar_orden_compra() "
+                "con el producto/gramaje/ancho de la sección donde está esta fila y vuelve a "
+                "registrarla. "
+                + (f"Órdenes con bobinas pendientes: {'; '.join(vacias)}. " if vacias else "")
+                + "Solo si estás seguro de que pertenece a esta orden (subtotal mal leído), "
+                "vuelve a registrarla igual y se aceptará."
+            )
 
         errores: list[str] = []
 
@@ -250,8 +319,44 @@ class _ExtractorState:
                         )
                     break
 
+        # ── Validación del CB impreso por el proveedor (el que se escanea en cartela) ─
+        if self.proveedor and not dudoso:
+            prov_up = self.proveedor.upper()
+            for key, (esperada, obligatorio) in _CB_PROVEEDOR_ESPERADO.items():
+                if key not in prov_up:
+                    continue
+                cb = kwargs.get("cb_proveedor")
+                solo_dig = "".join(c for c in cb if c.isdigit()) if cb else ""
+                if not solo_dig:
+                    if obligatorio:
+                        errores.append(
+                            f"cb_proveedor falta: en {key} es el CB de la cartela y es obligatorio "
+                            f"({esperada} dígitos, columna IFRA). Léelo del documento, "
+                            "o usa null + dudoso=true si no es legible."
+                        )
+                elif len(solo_dig) != esperada:
+                    errores.append(
+                        f"cb_proveedor='{cb}' tiene {len(solo_dig)} dígitos "
+                        f"(se esperan exactamente {esperada} para {key}). "
+                        "Verifica el código en el documento y corrige, "
+                        "o usa null + dudoso=true si no es legible."
+                    )
+                break
+
         if errores:
             return "Error: " + " | ".join(errores)
+
+        # ── Coherencia del peso con su propia fila (contra leer el peso de la fila vecina) ─
+        # En una foto torcida GPT tomaba el peso de la fila de al lado o el neto como bruto
+        # (Holmen 13107804: 23 de 41). Se rechaza una vez; si GPT repite la MISMA llamada,
+        # se acepta (puede que el documento sea así).
+        error_fila = self._error_fila(num_bobina, peso_bruto_kg, peso_neto_kg, dudoso)
+        if error_fila:
+            clave = (num_bobina, peso_bruto_kg, peso_neto_kg)
+            if clave not in self._rechazos_fila:
+                self._rechazos_fila.add(clave)
+                return "Error: " + error_fila + (
+                    " Si después de revisarla la fila es exactamente así, repite la misma llamada y se aceptará.")
 
         bobina: dict = {
             "num_bobina":    num_bobina,
@@ -265,6 +370,35 @@ class _ExtractorState:
             self._num_bobinas_registradas.add(num_bobina)
         peso_str = f"{int(peso_bruto_kg)} kg" if peso_bruto_kg is not None else "null kg"
         return f"OK #{self._n}: {num_bobina} / {peso_str}"
+
+    def _error_fila(self, num_bobina, peso_bruto_kg, peso_neto_kg, dudoso) -> str | None:
+        """Devuelve el motivo si el peso no cuadra con otro dato de la MISMA fila."""
+        if dudoso or peso_bruto_kg is None or not self.proveedor:
+            return None
+        prov = self.proveedor.upper()
+        # HOLMEN: Gross Weight = Net Weight + 4 kg en todas las filas
+        if "HOLMEN" in prov and peso_neto_kg is not None:
+            dif = round(peso_bruto_kg - peso_neto_kg)
+            if dif != _HOLMEN_DIF_BRUTO_NETO:
+                return (
+                    f"bobina {num_bobina}: Gross Weight {peso_bruto_kg:g} y Net Weight {peso_neto_kg:g} "
+                    f"difieren {dif} kg, y en HOLMEN el bruto es SIEMPRE el neto + "
+                    f"{_HOLMEN_DIF_BRUTO_NETO} kg en la misma fila. Probablemente has leído uno de los "
+                    "dos de otra fila o has puesto el neto como bruto. Vuelve a leer, en la fila de "
+                    f"ese Package Number, las columnas Gross Weight y Net Weight."
+                )
+        # STEINBEIS: los 4 últimos dígitos del Packaging no. son el Gross(kg) de su fila
+        if "STEINBEIS" in prov and num_bobina:
+            nb = "".join(c for c in num_bobina if c.isdigit())
+            peso4 = str(round(peso_bruto_kg)).zfill(4)
+            if len(nb) == 14 and nb[-4:] != peso4:
+                return (
+                    f"bobina {num_bobina}: en STEINBEIS los 4 últimos dígitos del Packaging no. "
+                    f"({nb[-4:]}) son el Gross(kg) de la misma fila, pero has pasado "
+                    f"peso_bruto_kg={peso_bruto_kg:g}. Probablemente el peso es de otra fila o el "
+                    "número está mal leído: vuelve a leer esa fila."
+                )
+        return None
 
     def _finalizar(self) -> str:
         # Si ya conocemos el total del documento, exigir que el conteo cuadre.
@@ -291,9 +425,22 @@ class _ExtractorState:
                         f"Las {faltan} bobinas restantes no pudieron localizarse en el documento. "
                         "NO registres ceros ni valores inventados."
                     )
+                # Señalar qué órdenes no llegan a su subtotal declarado: orienta a GPT
+                # (p. ej. una sección que empieza al pie de una página y sigue en la siguiente).
+                incompletas = [
+                    f"'{oc['orden_compra']}' declara {oc['subtotal_bobinas']} y tiene {len(oc['bobinas'])}"
+                    for oc in self._ordenes
+                    if oc.get("subtotal_bobinas") and len(oc["bobinas"]) < oc["subtotal_bobinas"]
+                ]
+                pista = (
+                    f" Órdenes incompletas: {'; '.join(incompletas)}. Busca sus filas en TODAS las "
+                    "páginas: una sección puede empezar al pie de una página (tras notas o "
+                    "certificaciones) y continuar en la siguiente."
+                    if incompletas else ""
+                )
                 return (
                     f"Error: solo hay {self._n} bobinas registradas pero el documento indica "
-                    f"{esperadas} en total. Faltan {faltan} bobinas. "
+                    f"{esperadas} en total. Faltan {faltan} bobinas.{pista} "
                     "Revisa el documento — puede haber filas en la parte inferior de la tabla "
                     "o en páginas anteriores que no hayas procesado. "
                     "Registra las bobinas que faltan antes de llamar a finalizar()."
@@ -360,9 +507,74 @@ _DPI_MULTI         = 200   # PDF de 2+ páginas: 55% menos datos, GPT-4o lo lee 
 _DPI_GIGANTE       = 150   # páginas gigantes (ej. Steinbeis): se divide en tiras
 _TIRA_MAX_PTS      = 900   # altura máxima de cada tira en puntos de página
 _OVERLAP_PTS       = 30    # solape entre tiras para no cortar filas de tabla en el borde
+# Páginas normales también se envían en tiras: OpenAI reduce cada imagen a ~768 px de
+# ancho, así que un A4 entero llega con filas diminutas y GPT se salta algunas
+# (ej. Burgo_16050: 7 bobinas al pie de la página 1). En 2 tiras cada fila llega ~2× mayor.
+_TIRAS_PAGINA_NORMAL = 2
 
 
-def _pdf_a_imagenes(pdf_path: Path) -> list[str]:
+# Giro horario que aplica cada candidata A-D enviada a GPT en orientar_imagen().
+_GIROS_CANDIDATAS = (0, 90, 180, 270)
+_PROMPT_ORIENTACION = (
+    "Te envío la misma foto de un documento girada de 4 formas (A, B, C, D). "
+    "¿En cuál se lee el texto derecho, de izquierda a derecha, sin estar boca abajo? "
+    "Responde solo con la letra."
+)
+
+
+def orientar_imagen(client: OpenAI, data: bytes) -> bytes:
+    """Endereza la foto de un albarán antes de convertirla a PDF.
+
+    Una foto tumbada hace que GPT lea las filas en diagonal: en el Holmen 13107804 (foto
+    apaisada, sin EXIF) 23 de 41 pesos salieron de la fila vecina o eran el neto; con la
+    misma foto enderezada, 0 fallos.
+    1) Se aplica la orientación EXIF si la hay.
+    2) GPT elige, entre las 4 versiones giradas, la que se lee derecha. Preguntarle
+       "cuántos grados girar" confunde horario/antihorario (90 ↔ 270); elegir la legible
+       acertó 8/8. Miniaturas en detail=low: ~2k tokens y ~1 s por foto.
+    Devuelve los bytes originales si no hay que girar o si algo falla; si gira, un JPEG.
+    """
+    try:
+        original = Image.open(io.BytesIO(data))
+        girada_exif = original.getexif().get(0x0112, 1) != 1   # 0x0112 = etiqueta Orientation
+        im = ImageOps.exif_transpose(original)
+
+        content: list = [{"type": "text", "text": _PROMPT_ORIENTACION}]
+        for letra, giro in zip("ABCD", _GIROS_CANDIDATAS):
+            t = im.rotate(-giro, expand=True)   # PIL rota en sentido antihorario
+            t.thumbnail((768, 768))
+            buf = io.BytesIO()
+            t.convert("RGB").save(buf, "JPEG", quality=80)
+            content.append({"type": "text", "text": f"{letra}:"})
+            content.append({"type": "image_url", "image_url": {
+                "url": "data:image/jpeg;base64," + base64.standard_b64encode(buf.getvalue()).decode(),
+                "detail": "low"}})
+        resp = client.chat.completions.create(
+            model="gpt-5.2",
+            max_completion_tokens=20,
+            temperature=0,
+            messages=[{"role": "user", "content": content}],  # type: ignore[arg-type]
+        )
+        m = re.search(r"\b([ABCD])\b", (resp.choices[0].message.content or "").upper())
+        giro = _GIROS_CANDIDATAS["ABCD".index(m.group(1))] if m else 0
+        if not m:
+            print(f"  [ORIENT] Respuesta no reconocida: {resp.choices[0].message.content!r} — sin girar")
+    except Exception as e:
+        print(f"  [ORIENT] No se pudo detectar la orientación ({e}) — sin girar")
+        return data
+
+    if giro == 0 and not girada_exif:
+        print("  [ORIENT] Imagen derecha")
+        return data
+    print(f"  [ORIENT] Girada {giro}° en sentido horario" + (" (tras aplicar EXIF)" if girada_exif else ""))
+    buf = io.BytesIO()
+    im.rotate(-giro, expand=True).convert("RGB").save(buf, "JPEG", quality=92)
+    return buf.getvalue()
+
+
+def _pdf_a_imagenes(pdf_path: Path) -> list[tuple[str, str]]:
+    """Devuelve [(rótulo, png_base64)]: el rótulo indica página y tira para que GPT
+    sepa a qué cabecera pertenece cada fila cuando una página se divide en tiras."""
     doc = fitz.open(str(pdf_path))
     n_paginas = len(doc)
     # PDFs multipágina → DPI reducido para evitar tiempos > 5 min en documentos de 10+ MB.
@@ -376,11 +588,18 @@ def _pdf_a_imagenes(pdf_path: Path) -> list[str]:
         h_px_std = h_pts * dpi_base / 72
 
         if h_px_std <= _UMBRAL_GIGANTE_PX:
-            # Página normal
-            pix = page.get_pixmap(dpi=dpi_base)
-            kb  = len(pix.tobytes("png")) // 1024
-            imagenes.append(base64.standard_b64encode(pix.tobytes("png")).decode())
-            print(f"  [VISION] Pag {i_pag+1}/{n_paginas} -> {dpi_base} DPI, ~{kb} KB")
+            # Página normal → _TIRAS_PAGINA_NORMAL tiras horizontales con solape
+            n_tiras = _TIRAS_PAGINA_NORMAL
+            paso    = h_pts / n_tiras
+            kb      = 0
+            for i in range(n_tiras):
+                y0  = max(0.0, i * paso - _OVERLAP_PTS)
+                y1  = min(h_pts, (i + 1) * paso + _OVERLAP_PTS)
+                png = page.get_pixmap(dpi=dpi_base, clip=fitz.Rect(0, y0, page.rect.width, y1)).tobytes("png")
+                kb += len(png) // 1024
+                imagenes.append((f"Página {i_pag+1} de {n_paginas} — tira {i+1} de {n_tiras}",
+                                 base64.standard_b64encode(png).decode()))
+            print(f"  [VISION] Pag {i_pag+1}/{n_paginas} -> {n_tiras} tiras a {dpi_base} DPI, ~{kb} KB")
         else:
             # Página gigante: dividir en tiras horizontales a DPI reducido.
             # Beneficio: cada tira tiene mayor DPI efectivo en OpenAI Y GPT lee menos bobinas
@@ -393,7 +612,8 @@ def _pdf_a_imagenes(pdf_path: Path) -> list[str]:
                 y0  = max(0.0, i * paso - _OVERLAP_PTS)
                 y1  = min(h_pts, (i + 1) * paso + _OVERLAP_PTS)
                 pix = page.get_pixmap(dpi=_DPI_GIGANTE, clip=fitz.Rect(0, y0, page.rect.width, y1))
-                imagenes.append(base64.standard_b64encode(pix.tobytes("png")).decode())
+                imagenes.append((f"Página {i_pag+1} de {n_paginas} — tira {i+1} de {n_tiras}",
+                                 base64.standard_b64encode(pix.tobytes("png")).decode()))
     doc.close()
     return imagenes
 
@@ -405,8 +625,47 @@ def _aplicar_correcciones(albaran: AlbaranExtraido) -> AlbaranExtraido:
     _corregir_holmen(albaran)
     _corregir_burgo_ardennes(albaran)
     _corregir_oria(albaran)
+    _fusionar_lineas_iguales(albaran)
     _validar_longitudes(albaran)
     return albaran
+
+
+def _fusionar_lineas_iguales(albaran: AlbaranExtraido) -> None:
+    """
+    Une en una sola línea las órdenes con los mismos discriminantes:
+    orden_compra + producto + gramaje_gm2 + ancho_mm.
+
+    Caso típico: Sappi emite un weight list por paquete de envío (Nº 528996, 528997…);
+    GPT abre una orden por documento aunque sean la misma línea de pedido, y en la
+    interfaz la línea aparece partida (y una de las mitades queda sin vincular a FM).
+    """
+    def _norm(s: str | None) -> str:
+        return " ".join((s or "").upper().split())
+
+    fusionadas: dict[tuple, OrdenCompra] = {}
+    resultado: list[OrdenCompra] = []
+    for oc in albaran.ordenes:
+        clave = (_norm(oc.orden_compra), _norm(oc.producto), oc.gramaje_gm2, oc.ancho_mm)
+        base = fusionadas.get(clave)
+        if base is None:
+            fusionadas[clave] = oc
+            resultado.append(oc)
+            continue
+        base.bobinas.extend(oc.bobinas)
+        # Subtotales del documento: se suman solo si ambos los declaran
+        base.subtotal_bobinas = (
+            base.subtotal_bobinas + oc.subtotal_bobinas
+            if base.subtotal_bobinas is not None and oc.subtotal_bobinas is not None else None
+        )
+        base.subtotal_peso_kg = (
+            base.subtotal_peso_kg + oc.subtotal_peso_kg
+            if base.subtotal_peso_kg is not None and oc.subtotal_peso_kg is not None else None
+        )
+        base.diametro_mm = base.diametro_mm or oc.diametro_mm
+        print(f"  Líneas fusionadas: OC {oc.orden_compra} · {oc.gramaje_gm2} g/m² · "
+              f"{oc.ancho_mm} mm (+{len(oc.bobinas)} bobinas)")
+
+    albaran.ordenes = resultado
 
 
 def _procesar_respuesta(raw: str) -> AlbaranExtraido:
@@ -467,11 +726,19 @@ def _preparar_messages(
     else:
         print(f"  [VISION] PDF escaneado o layout especial")
         imagenes = _pdf_a_imagenes(pdf_path)
-        content: list = [
-            {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{img}", "detail": "high"}}
-            for img in imagenes
-        ]
-        content.append({"type": "text", "text": prompt_completo})
+        # Cada imagen va precedida de su rótulo (página/tira). Las tiras de una misma página
+        # solapan unos 30 pt: una fila puede verse repetida en el borde — regístrala una vez.
+        content: list = []
+        for rotulo, img in imagenes:
+            content.append({"type": "text", "text": f"[{rotulo}]"})
+            content.append({"type": "image_url", "image_url": {"url": f"data:image/png;base64,{img}", "detail": "high"}})
+        content.append({"type": "text", "text": (
+            "NOTA SOBRE LAS IMÁGENES: cada página del PDF se envía dividida en tiras horizontales, "
+            "rotuladas [Página N de M — tira K de T]. Las tiras de una misma página son trozos "
+            "consecutivos de esa página: la cabecera (producto, gramaje, ancho) de la tira 1 se "
+            "aplica a las filas de las tiras siguientes DE LA MISMA PÁGINA. Una página nueva puede "
+            "tener otra cabecera. Las tiras solapan ligeramente: si una fila aparece en el borde de "
+            "dos tiras, regístrala una sola vez.\n\n" + prompt_completo)})
         messages = [{"role": "user", "content": content}]
 
     return messages, tiene_texto
@@ -670,16 +937,17 @@ def _corregir_norske(albaran: AlbaranExtraido) -> None:
 
 def _corregir_holmen(albaran: AlbaranExtraido) -> None:
     """
-    El scan HOLMEN confunde el Delivery Note (7 dígitos) con el Waybill adyacente,
-    generando números de 8+ dígitos. Se conservan solo los 7 primeros.
+    El Delivery Note de HOLMEN tiene 8 dígitos (13072662, 13107804). Si el scan lo pega
+    con el Waybill adyacente (3000436779) salen más: se conservan solo los 8 primeros.
+    (Antes se recortaba a 7 y se perdía el último dígito.)
     El Purchase Order (4 dígitos) puede tener OCR incorrecto (óvalo azul en el scan);
     no hay fórmula fiable — se avisa al usuario.
     """
     if "HOLMEN" not in albaran.proveedor.upper():
         return
-    if len(albaran.num_albaran) > 7 and albaran.num_albaran.isdigit():
+    if len(albaran.num_albaran) > 8 and albaran.num_albaran.isdigit():
         original = albaran.num_albaran
-        albaran.num_albaran = albaran.num_albaran[:7]
+        albaran.num_albaran = albaran.num_albaran[:8]
         print(f"  HOLMEN: Delivery Note corregido {original} -> {albaran.num_albaran}")
     for oc in albaran.ordenes:
         if len(oc.orden_compra) == 4 and not oc.orden_compra.isdigit():
@@ -744,19 +1012,33 @@ _LONGITUDES_ESPERADAS: dict[str, int] = {
     "BURGO ARDENNES":                  8,  # N.Bobines
     "HOLMEN":                          8,  # Package Number
     "STORA ENSO":                      8,  # Rollnummer
-    "THE NAVIGATOR COMPANY":           8,  # Número de bobina
+    "UPM":                             8,  # últimos 8 díg. del Número de Bulto
+    "LECTA":                          14,  # num_bobina = CB completo
+    "NAVIGATOR":                       8,  # Embalagem Nº / Pack Nº (1 bobina por pack)
     "PERLEN":                         10,  # Reel no.
     "GRYCKSBO":                       14,  # Unit Code (G-Print / Arctic Paper Grycksbo)
     "AMBER":                           9,  # Unit Code
     "KOSTRZYN":                        9,  # Unit Code (Arctic Paper Kostrzyn)
     "PAPELERA GUIPUZCOANA DE ZICUÑAGA": 8, # Nº REF 7 díg. + "0" inicial = 8 díg.
     "PAPRESA":                         8,  # Nº bobina 8 díg. (CB = nb+peso+4 internos)
+    "STEINBEIS":                      14,  # Packaging no. (10 + peso bruto 4)
+    "LEIPA":                           8,  # últimos 8 díg. del Nº de bobina (CB = nb+peso+4 internos)
+}
+
+
+# CB impreso en el albarán que se compara con la cartela: clave → (dígitos, obligatorio).
+# Sappi: IFRA/EUGROPA1, es el CB real de la cartela. Kostrzyn: IFRA 16 díg. "si figura"
+# (el frontend lo calcula si falta, por eso no es obligatorio).
+_CB_PROVEEDOR_ESPERADO: dict[str, tuple[int, bool]] = {
+    "SAPPI":    (12, True),
+    "KOSTRZYN": (16, False),
 }
 
 
 def _validar_longitudes(albaran: AlbaranExtraido) -> None:
     """Avisa por consola si algún num_bobina no tiene la longitud esperada tras correcciones."""
-    esperada = _LONGITUDES_ESPERADAS.get(albaran.proveedor.upper())
+    prov = albaran.proveedor.upper()
+    esperada = next((n for key, n in _LONGITUDES_ESPERADAS.items() if key in prov), None)
     if not esperada:
         return
     errores = [

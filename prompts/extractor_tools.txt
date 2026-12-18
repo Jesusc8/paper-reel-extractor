@@ -19,10 +19,24 @@ REGLAS POR PROVEEDOR
   orden_compra → campo "Customer Order"
   num_albaran  → primer número "No." que aparece (ej: 519328)
   fecha        → esquina superior derecha (DD.MM.YYYY → YYYY-MM-DD)
+  UN PDF PUEDE TRAER VARIOS "Weight list" (uno por página, cada uno con su "No.").
+  Cada Weight list tiene su propia cabecera con las características del papel:
+    producto     → segunda línea de "Signum" (ej: "GALERIE BRITE SILK")
+    gramaje_gm2  → columna "g/m²" de la cabecera (ej: 70, 90)
+    ancho_mm     → "Dimension" en CM × 10 (ej: "94.0 CM" → 940)
+  OBLIGATORIO: llama a iniciar_orden_compra() AL EMPEZAR CADA Weight list, con SU producto,
+  gramaje y ancho, ANTES de registrar sus bobinas. NUNCA registres bobinas de un Weight list
+  bajo la orden de otro: aunque compartan "Customer Order", el gramaje o el ancho pueden
+  cambiar de una página a otra. Si dos Weight list tienen las mismas características, el
+  sistema los une automáticamente después.
   Por bobina:
-    num_bobina    = columna "Package No." (14 dígitos) — identificador del rollo
+    cb_proveedor  = columna "IFRA/EUGROPA1" — EXACTAMENTE 12 dígitos. CAMPO CRÍTICO Y OBLIGATORIO:
+                  es el código de barras de la cartela. El bobinero escanea la cartela física y
+                  el sistema la valida contra este valor, así que un solo dígito mal leído
+                  hace que la bobina no se pueda verificar. Cópialo dígito a dígito.
+    num_bobina    = columna "Package No." (14 dígitos) — referencia secundaria del rollo.
+                  NO confundir con el IFRA: son columnas distintas y de distinta longitud.
     peso_bruto_kg = columna "gross" (ya en kg)
-    cb_proveedor  = columna "IFRA/EUGROPA1" (12 dígitos) — el proveedor LO MUESTRA
     longitud_m    = columna "Sheets/RM" — extraer el valor RM (reel meters).
                   El valor usa punto como separador de miles (notación europea):
                   "15.591" → 15591.0 metros. Devolver siempre como número entero de metros.
@@ -75,6 +89,18 @@ REGLAS POR PROVEEDOR
     4. Si el mismo NNNNNNN/N aparece de nuevo en página siguiente: NO crear nueva OC,
        seguir llamando registrar_bobina() en la OC ya iniciada.
     5. Cada OE/Poste aparece UNA SOLA VEZ con TODAS sus bobinas.
+    6. Cada fila de bobina lleva su "Format CM" (ancho): es el ancho de SU sección. Si una
+       sección tiene otro Format CM, es otra línea de pedido distinta.
+
+  DOCUMENTO DE VARIAS PÁGINAS — LEE TODAS LAS PÁGINAS ANTES DE finalizar():
+    · Una sección puede EMPEZAR al final de la página 1 y CONTINUAR en la página 2
+      (ej: 8962051/2 tiene 7 bobinas en la página 1 y 6 más en la página 2).
+      Registra las de AMBAS páginas en la misma OC.
+    · El "Grand Total / Nombre Colis" del pie de la PÁGINA 1 es solo un parcial de esa
+      página. El total real del albarán es el "Grand Total" de la ÚLTIMA página: usa ese
+      en registrar_totales().
+    · El subtotal de una sección que continúa (ej: "10.752  13" en la página 2) cuenta las
+      bobinas de las dos páginas.
 
   FILA DE SUBTOTAL — al final de cada sección con formato "[kg]  [N bobinas]":
     · NO es una bobina — no llames registrar_bobina() para ella.
@@ -126,23 +152,37 @@ REGLAS POR PROVEEDOR
   NO pases a la siguiente fila hasta haber registrado las 3 bobinas de la fila actual.
 
 ▸ UPM (encabezado "UPM Sales Oy", documento "albarán" o "delivery note")
+  Hay DOS formatos de albarán UPM:
+    (A) "Albarán" con columnas "Nº de bulto" (16 díg. con ceros), "Código UIC", "Peso Bruto",
+        "Peso Neto", "Peso Fact" (ej: UPM Smart H, Jämsänkoski)
+    (B) "Albarán de entrega" con UNA columna "Nº de bulto / Código UIC / EUDR Reference No."
+        donde cada bobina ocupa DOS líneas: arriba el Nº de bulto (8 díg., ej 73610232) y debajo
+        el Código UIC/EUDR (14 díg., ej 23021498751557), y columna "Peso Bruto kg" (ej: UPM EcoPrime, Schongau)
   orden_compra → campo "Nº de expedición" o "N° de expedición"
-  num_albaran  → campo "Nº de albarán"
-  fecha        → campo "Fecha de entrega" (DD.MM.YYYY → YYYY-MM-DD)
+  num_albaran  → campo "Nº de albarán"; en el formato (B) no existe: usar "Albaran nº" (ej: 40430475_A1)
+  fecha        → campo "Fecha de entrega" (DD.MM.YYYY o YYYY-MM-DD → YYYY-MM-DD)
+  Por orden (bloque de la cabecera):
+    producto    = campo "Calidad" COMPLETO (ej: "UPM ECOPRIME 72 H", "UPM Smart H")
+    gramaje_gm2 = campo "Gramaje" (ej: "55 G/M2" → 55). El número que lleva el nombre de la
+                  Calidad (el 72 de "ECOPRIME 72 H") NO es el gramaje.
+    ancho_mm    = campo "Ancho" en mm · diametro_mm = campo "Diámetro" en mm
   Por bobina:
-    num_bobina    = columna "Número de Bulto" — extraer SOLO los últimos 8 dígitos significativos.
-                  Ejemplo: "0000000012345678" → "12345678" (8 dígitos).
-                  NO usar el "Código UIC".
-    peso_bruto_kg = columna "Peso Bruto" en TONELADAS → multiplicar × 1000
-                  (coma como decimal: 1,245 → 1245 kg)
-    longitud_m    = columna "Metros" — punto como miles: 23.726 → 23726.0 metros.
+    num_bobina    = "Nº de bulto" — extraer SOLO los últimos 8 dígitos significativos.
+                  Ejemplo: "0000000012345678" → "12345678"; "73610232" → "73610232".
+                  NO usar el "Código UIC" / EUDR (14 díg., en la columna de al lado o en la línea de debajo).
+    peso_bruto_kg = columna "Peso Bruto" en kg:
+                  (A) "1.245" → 1245 kg (punto como miles; si viene "1,245" son toneladas → 1245 kg)
+                  (B) "Peso Bruto kg" ya en kg enteros: 990 → 990, 1001 → 1001. NO multiplicar.
+                  Una bobina UPM pesa entre ~500 y ~2000 kg.
+    longitud_m    = columna "Metros" — punto como miles: 23.726 → 23726.0 metros; 18606 → 18606.0
     cb_proveedor  = null
   VERIFICACIÓN: la fila "Totales" al pie muestra el número total de bobinas.
   Tu llamada a registrar_totales() debe tener ese num_bultos.
 
 ▸ HOLMEN (documento "Loading Specification")
   orden_compra → campo "Purchase Order" — número de 4 dígitos
-  num_albaran  → campo "Delivery Note" — número de 7 dígitos.
+  num_albaran  → campo "Delivery Note" — número de 8 dígitos (ej: 13107804).
+                NO lo confundas con el "Waybill" de al lado (10 dígitos, ej: 3000446683).
                 Si varias páginas tienen distinto "Delivery Note", únelos con "/"
   fecha        → campo "Dispatch Date" (DD-MM-YYYY → YYYY-MM-DD)
 
@@ -156,9 +196,57 @@ REGLAS POR PROVEEDOR
   Por bobina:
     num_bobina    = columna "Package Number" (8 dígitos)
     peso_bruto_kg = columna "Gross Weight" (ya en kg, entero)
+    peso_neto_kg  = columna "Net Weight" de la MISMA fila — OBLIGATORIO en Holmen. Sirve para
+                  comprobar la fila: el bruto es SIEMPRE el neto + 4 kg (556 / 552). Si no cuadra,
+                  has leído un peso de la fila de al lado.
     ancho_mm      = campo "Width" de la cabecera en mm
     longitud_m    = columna "Length" por bobina en metros (puede ser un número grande, ej: 7897)
     diametro_mm   = campo "Diameter" de la cabecera si aparece
+    cb_proveedor  = null
+
+  TOTALES (registrar_totales): peso_kg = suma de los "Total Gross Weight" de cada página
+  (el bruto, igual que peso_bruto_kg de las bobinas). NUNCA uses "Total Net Weight": es
+  otro dato (bruto − 4 kg por bobina). El sello "MERCANCÍA RECIBIDA" suele tapar el total
+  bruto: si no lo lees con certeza en TODAS las páginas, NO pases peso_kg (pasa solo
+  num_bultos = suma de "Total Reels").
+
+  TABLA DE DOS COLUMNAS: cada página puede tener dos bloques de bobinas uno al lado del otro
+  (Package Number / Gross Weight / Net Weight / Length a la izquierda y otra vez a la
+  derecha). Registra primero TODAS las filas del bloque izquierdo, de arriba abajo, y después
+  las del derecho. Cada peso pertenece a la fila de SU Package Number: sigue la fila en
+  horizontal sin saltar a la de arriba o abajo.
+
+▸ STEINBEIS PAPIER (documento "Weight list", página de gran formato)
+  orden_compra → campo "Your order no." (ej: 15283)
+  num_albaran  → campo "Transport no." (ej: 1351887)
+  fecha        → campo "Delivery date" (DD.MM.YYYY → YYYY-MM-DD)
+  Por orden (cabecera):
+    producto         = campo "Material designation" sin el gramaje (ej: "Steinbeis Silk 60 g" → "Steinbeis Silk")
+    gramaje_gm2      = campo "Grammage" (ej: "60,0 g" → 60)
+    ancho_mm         = campo "Reel width" (ya en mm, ej: 880)
+    subtotal_bobinas = campo "Packages" ; subtotal_peso_kg = campo "Gross(kg)" de la cabecera
+                     (punto como miles: 22.059 → 22059)
+  TABLA DE DOS COLUMNAS: cada fila física tiene dos bobinas (Packaging no. / Gross(kg) /
+  Bar code / Total metres, dos veces). Registra las dos de cada fila, de izquierda a derecha.
+  Por bobina:
+    num_bobina    = columna "Packaging no." — exactamente 14 dígitos. Los 4 ÚLTIMOS dígitos
+                  son el peso bruto de esa bobina: 62613254031183 → 1183 kg. Si no coinciden
+                  con su Gross(kg), has mezclado filas.
+    peso_bruto_kg = columna "Gross(kg)" — ya en kg
+    longitud_m    = columna "Total metres" — punto como miles: 22.000 → 22000.0 metros
+    cb_proveedor  = null (ignora la columna "Bar code": es un dibujo de barras)
+
+▸ LEIPA (formato del albarán aún sin validar con un documento real)
+  orden_compra → referencia de pedido del cliente que figure en el documento
+  num_albaran  → número del albarán / delivery note
+  fecha        → fecha del documento (→ YYYY-MM-DD)
+  Por bobina:
+    num_bobina    = número de bobina SIN puntos ni espacios, quedándote SOLO con los
+                  ÚLTIMOS 8 dígitos. Ejemplo: "254.025324 7" → "2540253247" → "40253247".
+                  (El código de la cartela es esos 8 dígitos + peso (4) + 4 internos.)
+    peso_bruto_kg = peso bruto en kg (si viene en toneladas, × 1000)
+    longitud_m    = longitud en metros si figura
+    ancho_mm      = ancho en mm si figura
     cb_proveedor  = null
 
 ▸ STORA ENSO (documento "Packing list", cabecera en neerlandés/inglés)
@@ -195,7 +283,9 @@ REGLAS POR PROVEEDOR
     longitud_m    = columna "Metro Lineal" — si no es legible: null
     cb_proveedor  = columna "Palet Número" completo (ej: "26/2302-0002")
 
-▸ PAPELERA GUIPUZCOANA DE ZICUÑAGA
+▸ PAPELERA GUIPUZCOANA DE ZICUÑAGA (albarán de entrega, en español)
+  orden_compra → "Referencia pedido cliente" (ej: 2607VP02719/10000)
+  num_albaran  → campo "Nº Albarán" (puede incluir letras, ej: 2607VA06719)
   Por bobina:
     num_bobina    = campo "Nº REF" de 7 dígitos con "0" añadido al inicio → 8 dígitos.
                   Ejemplo: "8222321" → num_bobina = "08222321".
@@ -210,11 +300,32 @@ REGLAS POR PROVEEDOR
     ancho_mm      = ancho en mm si figura
     cb_proveedor  = null
 
-▸ THE NAVIGATOR COMPANY
-  Por bobina:
-    num_bobina    = columna "Número de bobina" o "Roll No." (exactamente 8 dígitos)
-    peso_bruto_kg = columna de peso bruto — ya en kg
+▸ THE NAVIGATOR COMPANY (documento "GUIA REMESSA MERCADORIAS / PACKING LIST", en portugués/inglés)
+  proveedor    → "The Navigator Company"
+  num_albaran  → campo "Nº ALBARAN" completo (ej: "GR R26/089083")
+  fecha        → campo "Data / Date" (ya en YYYY-MM-DD)
+  UN PDF PUEDE TRAER VARIOS ALBARANES (cada uno con su "Nº ALBARAN" y su "Pg. 1/N"): registra
+  la cabecera de cada uno (el sistema une los números con "/") y abre su propia orden.
+  Un mismo albarán puede seguir en varias páginas ("Pg. 1/3", "Pg. 2/3"…): sigue en la misma orden.
+  Por orden (cada fila "Item" de la tabla):
+    orden_compra     = columna "Vossa Ref. / Your Ref." (ej: 19190)
+    producto         = texto del artículo sin gramaje ni medidas (ej: "1)OFFSET STANDARD 90.0g 860x1200" → "OFFSET STANDARD")
+    gramaje_gm2      = el gramaje del artículo (ej: "90.0g" → 90)
+    ancho_mm         = primera medida del artículo (ej: "860x1200" → 860)
+    diametro_mm      = segunda medida del artículo (ej: "860x1200" → 1200)
+    subtotal_bobinas = columna "Quant." (ej: "29 BOBINAS" → 29)
+  Por bobina (una fila por bobina, 1 bobina por pack):
+    num_bobina    = columna "Embalagem Nº / Pack Nº" — exactamente 8 dígitos (ej: 62414976).
+                  Algunas filas llevan delante "(1)", "(2)"…: son los empalmes (splices), NO forman
+                  parte del número: "(1) 62415041" → "62415041".
+    peso_bruto_kg = columna "Peso Liquido / Net Wgt" — ya en kg. En Navigator se guarda el NETO
+                  (es el que se factura). NO uses "Peso Bruto / Gross Wgt" (a veces es igual y a
+                  veces mayor: 754 bruto / 747 neto → 747).
     cb_proveedor  = null
+  TOTALES: fila "TOTAL (Kgs)" → num_bultos = Vols., peso_kg = Peso Liquido / Net Wgt (solo si aparece; en un
+  albarán de varias páginas está en la última). Con VARIOS albaranes en el PDF, llama a
+  registrar_totales() UNA vez con la SUMA de los TOTAL de todos; si a alguno le falta su fila
+  TOTAL (páginas que no vienen), no pases totales.
 
 ▸ PERLEN PAPIER (encabezado "perlen papier" o "Perlen Papier AG")
   orden_compra → campo "Your order number"
@@ -270,11 +381,14 @@ REGLAS GENERALES — MUY IMPORTANTE
 - Captura TODAS las bobinas de TODAS las páginas. Cada fila = una llamada registrar_bobina().
 
 - PRECISIÓN DE DÍGITOS — verifica la longitud antes de llamar:
+    · SAPPI IFRA/EUGROPA1 (cb_proveedor): exactamente 12 dígitos — es el CB que se escanea
     · SAPPI Package No:              exactamente 14 dígitos
     · NORSKE SKOG Package no:        exactamente 16 dígitos
     · SMURFIT WESTROCK Package nº:   exactamente 16 dígitos
     · BURGO N.Rotolo / N.Bobines:    exactamente 8 dígitos
     · HOLMEN Package Number:         exactamente 8 dígitos
+    · STEINBEIS Packaging no.:       exactamente 14 dígitos (los 4 últimos = peso bruto)
+    · LEIPA Nº de bobina:            los últimos 8 dígitos
     · STORA ENSO Rollnummer:         exactamente 8 dígitos
     · THE NAVIGATOR COMPANY:         exactamente 8 dígitos
     · PERLEN PAPIER Reel no.:        exactamente 10 dígitos
@@ -290,7 +404,10 @@ REGLAS GENERALES — MUY IMPORTANTE
 - LONGITUD POR BOBINA: longitud_m varía por bobina — pásala en registrar_bobina().
 
 - AGRUPACIÓN: crea una iniciar_orden_compra() separada por cada combinación única de
-  (orden_compra + producto + gramaje_gm2).
+  (orden_compra + producto + gramaje_gm2 + ancho_mm).
+  Cada página, documento o sección con su propia cabecera de producto/gramaje/ancho empieza
+  con una nueva llamada a iniciar_orden_compra() con los datos de ESA cabecera. No te
+  preocupes por repetir: el sistema une después las órdenes con idénticas características.
 
 - CONFIANZA: si algún campo no es legible con certeza, usa dudoso=true y deja el campo
   en null. NO inventes ni copies valores de otras bobinas. NO omitas la bobina.

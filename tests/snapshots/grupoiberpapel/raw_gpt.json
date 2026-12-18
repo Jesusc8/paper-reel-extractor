@@ -1,0 +1,242 @@
+[
+  {
+    "fn": "registrar_cabecera",
+    "args": {
+      "proveedor": "PAPELERA GUIPUZCOANA DE ZICUÑAGA, S.A.U.",
+      "num_albaran": "2607VA06719",
+      "fecha": "2026-06-02"
+    },
+    "result": "OK — PAPELERA GUIPUZCOANA DE ZICUÑAGA, S.A.U. · 2607VA06719 · 2026-06-02"
+  },
+  {
+    "fn": "iniciar_orden_compra",
+    "args": {
+      "orden_compra": "2607VP02719/10000",
+      "producto": "OFFSET BOB M76 BLANCO K2 1ªCAL",
+      "gramaje_gm2": 60,
+      "ancho_mm": 890
+    },
+    "result": "OK — orden '2607VP02719/10000' iniciada"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "08222321",
+      "peso_bruto_kg": 879,
+      "dudoso": false
+    },
+    "result": "OK #1: 08222321 / 879 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "08222322",
+      "peso_bruto_kg": 882,
+      "dudoso": false
+    },
+    "result": "OK #2: 08222322 / 882 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "08222323",
+      "peso_bruto_kg": 877,
+      "dudoso": false
+    },
+    "result": "OK #3: 08222323 / 877 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "08222324",
+      "peso_bruto_kg": 878,
+      "dudoso": false
+    },
+    "result": "OK #4: 08222324 / 878 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "08222325",
+      "peso_bruto_kg": 882,
+      "dudoso": false
+    },
+    "result": "OK #5: 08222325 / 882 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "08222329",
+      "peso_bruto_kg": 883,
+      "dudoso": false
+    },
+    "result": "OK #6: 08222329 / 883 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "08222330",
+      "peso_bruto_kg": 884,
+      "dudoso": false
+    },
+    "result": "OK #7: 08222330 / 884 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "08222331",
+      "peso_bruto_kg": 881,
+      "dudoso": false
+    },
+    "result": "OK #8: 08222331 / 881 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "08222332",
+      "peso_bruto_kg": 883,
+      "dudoso": false
+    },
+    "result": "OK #9: 08222332 / 883 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "08222333",
+      "peso_bruto_kg": 882,
+      "dudoso": false
+    },
+    "result": "OK #10: 08222333 / 882 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "08222346",
+      "peso_bruto_kg": 884,
+      "dudoso": false
+    },
+    "result": "OK #11: 08222346 / 884 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "08222347",
+      "peso_bruto_kg": 886,
+      "dudoso": false
+    },
+    "result": "OK #12: 08222347 / 886 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "08222348",
+      "peso_bruto_kg": 885,
+      "dudoso": false
+    },
+    "result": "OK #13: 08222348 / 885 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "08222349",
+      "peso_bruto_kg": 884,
+      "dudoso": false
+    },
+    "result": "OK #14: 08222349 / 884 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "08222350",
+      "peso_bruto_kg": 883,
+      "dudoso": false
+    },
+    "result": "OK #15: 08222350 / 883 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "08222380",
+      "peso_bruto_kg": 874,
+      "dudoso": false
+    },
+    "result": "OK #16: 08222380 / 874 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "08222381",
+      "peso_bruto_kg": 878,
+      "dudoso": false
+    },
+    "result": "OK #17: 08222381 / 878 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "08222382",
+      "peso_bruto_kg": 874,
+      "dudoso": false
+    },
+    "result": "OK #18: 08222382 / 874 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "08222383",
+      "peso_bruto_kg": 877,
+      "dudoso": false
+    },
+    "result": "OK #19: 08222383 / 877 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "08222384",
+      "peso_bruto_kg": 878,
+      "dudoso": false
+    },
+    "result": "OK #20: 08222384 / 878 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "08222390",
+      "peso_bruto_kg": 877,
+      "dudoso": false
+    },
+    "result": "OK #21: 08222390 / 877 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "08222391",
+      "peso_bruto_kg": 883,
+      "dudoso": false
+    },
+    "result": "OK #22: 08222391 / 883 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "08222392",
+      "peso_bruto_kg": 877,
+      "dudoso": false
+    },
+    "result": "OK #23: 08222392 / 877 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "08222393",
+      "peso_bruto_kg": 880,
+      "dudoso": false
+    },
+    "result": "OK #24: 08222393 / 880 kg"
+  },
+  {
+    "fn": "finalizar",
+    "args": {},
+    "result": "OK — extraccion finalizada (24 bobinas registradas)"
+  }
+]

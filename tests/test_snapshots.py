@@ -14,9 +14,25 @@ from pathlib import Path
 
 import pytest
 
-from extractor import _procesar_respuesta
+from extractor import _aplicar_correcciones, _ExtractorState, _procesar_respuesta
 
 SNAPSHOT_DIR = Path(__file__).parent / "snapshots"
+
+
+def _reproducir(raw: str):
+    """Reconstruye el albarán desde raw_gpt.json sin llamar a la API.
+
+    Modo tool calling (activo): raw es el log [{fn, args, result}]; se reproducen las
+    llamadas contra un _ExtractorState nuevo y se aplican las correcciones por proveedor.
+    Modo JSON legacy: raw es el JSON del albarán.
+    """
+    datos = json.loads(raw)
+    if isinstance(datos, list):
+        estado = _ExtractorState()
+        for llamada in datos:
+            estado.ejecutar(llamada["fn"], llamada["args"])
+        return _aplicar_correcciones(estado.to_albaran())
+    return _procesar_respuesta(raw)
 
 
 def _snapshots() -> list[tuple[str, Path]]:
@@ -34,7 +50,7 @@ def test_snapshot(slug: str, snap_dir: Path) -> None:
     raw      = (snap_dir / "raw_gpt.json").read_text(encoding="utf-8")
     expected = json.loads((snap_dir / "expected.json").read_text(encoding="utf-8"))
 
-    albaran = _procesar_respuesta(raw)
+    albaran = _reproducir(raw)
     actual  = albaran.model_dump()
 
     # num_bobinas / peso son @property en Pydantic → no están en model_dump().

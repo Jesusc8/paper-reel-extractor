@@ -85,10 +85,10 @@ _FABRICANTES: dict[str, dict] = {
     },
     "STORA ENSO": {
         "documento": "Packing List (neerlandés)",
-        "cb_digitos": 16,
+        "cb_digitos": 12,
         "nb_digitos": 8,
-        "cb_fuente": "Rollnummer + peso + 4 internos",
-        "formula_cb": "num_bobina[:8] + str(int(peso)).zfill(4) + XXXX",
+        "cb_fuente": "Rollnummer + peso kg",
+        "formula_cb": "num_bobina[:8] + str(int(peso)).zfill(4) (Newspress: + 4 dígitos, 16 en total)",
         "peso_formato": "kg (punto como miles)",
         "estado": "CB pendiente almacen",
     },
@@ -105,10 +105,10 @@ _FABRICANTES: dict[str, dict] = {
         "documento": "Albarán / Delivery Note",
         "cb_digitos": 16,
         "nb_digitos": 8,
-        "cb_fuente": "Número de Bulto (últimos 8 díg.) + peso + 4 internos",
+        "cb_fuente": "Nº de bulto (últimos 8 díg.) + peso + 4 díg. nº de fabricante",
         "formula_cb": "num_bobina[:8] + str(int(peso)).zfill(4) + XXXX",
-        "peso_formato": "toneladas × 1000 (coma decimal)",
-        "estado": "CB pendiente almacen",
+        "peso_formato": "kg (punto como miles en el formato antiguo)",
+        "estado": "validado (cartela EcoPrime 74304325 1003 1917)",
         "nota": "NO usar Código UIC — es diferente al Número de Bulto",
     },
     "PERLEN": {
@@ -217,7 +217,7 @@ def info_fabricante(nombre: str) -> str:
 def construir_cb(proveedor: str, num_bobina: str, peso_kg: float) -> str:
     """
     Construye el código de barras de almacén para una bobina.
-    Para proveedores con 4 dígitos internos (Holmen, Stora Enso, UPM) devuelve el prefijo de 12.
+    Para proveedores con 4 dígitos internos (Holmen, UPM) devuelve el prefijo de 12.
 
     Args:
         proveedor: nombre o clave del fabricante (ej: 'Sappi', 'Norske Skog', 'Holmen')
@@ -231,8 +231,12 @@ def construir_cb(proveedor: str, num_bobina: str, peso_kg: float) -> str:
     if any(k in prov for k in ["NORSKE", "SMURFIT", "WESTROCK", "PERLEN", "GRYCKSBO", "KOSTRZYN", "LECTA"]):
         return f"CB (completo): {num_bobina}"
 
-    # CB = nb[:8] + peso — prefijo de 12 (los 4 finales son internos)
-    if any(k in prov for k in ["HOLMEN", "STORA", "UPM"]):
+    # Stora Enso: CB = nb[:8] + peso, 12 dígitos exactos
+    if "STORA" in prov:
+        return f"CB (12 díg. en Publipress): {num_bobina[:8] + peso_str}  ← Newspress lleva 4 dígitos más (16)"
+
+    # CB = nb[:8] + peso — prefijo de 12 (los 4 finales son internos / nº de fabricante)
+    if any(k in prov for k in ["HOLMEN", "UPM"]):
         prefijo = num_bobina[:8] + peso_str
         return f"CB prefijo (12 díg.): {prefijo}\nCB completo (16 díg.): {prefijo}XXXX  ← últimos 4 dígitos de la cartela física"
 

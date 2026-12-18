@@ -10,6 +10,10 @@
   "ordenes": [
     {
       "orden_compra": "40047775 A1",
+      "producto": "UPM Smart 11",
+      "gramaje_gm2": 60,
+      "ancho_mm": 860,
+      "diametro_mm": 1250,
       "bobinas": [
         {
           "num_bobina": "61513613",
@@ -174,7 +178,7 @@
           "dudoso": false
         },
         {
-          "num_bobina": "61590320",
+          "num_bobina": "61590520",
           "peso_bruto_kg": 1251.0,
           "ancho_mm": null,
           "longitud_m": 23908.0,
@@ -192,8 +196,8 @@
           "dudoso": false
         }
       ],
-      "subtotal_bobinas": null,
-      "subtotal_peso_kg": null
+      "subtotal_bobinas": 20,
+      "subtotal_peso_kg": 25090.0
     }
   ]
 }

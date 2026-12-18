@@ -15,17 +15,26 @@
 | `orden_compra` | `Nº de expedición` | `40047775 A1` | |
 | `num_bobina` | **Número de Bulto** (últimos 8 dígitos) | `61513613` | Ver nota crítica abajo |
 | `cb_proveedor` | — | `null` | construido en Python |
-| `peso_bruto_kg` | `Peso Bruto` | `1245` | en **toneladas** con coma decimal: `1,245` → 1245 kg |
+| `peso_bruto_kg` | `Peso Bruto` / `Peso Bruto kg` | `1245` | formato antiguo `1.245` (punto de miles) → 1245; formato EcoPrime ya en kg enteros (990) — **no multiplicar** |
 | `ancho_mm` | — | `null` | no figura en el albarán estándar |
 | `longitud_m` | `Metros` | `23729.0` | punto como miles: `23.726` → 23726.0 m |
 | `diametro_mm` | — | `null` | no figura |
 
 ## Código de barras (CB almacén)
 
-- **Dígitos**: 16
-- **Fórmula**: `num_bobina[:8] + peso.zfill(4) + 4_dígitos_internos`
-- Los **4 últimos dígitos** no figuran en el albarán → se capturan escaneando la cartela.
-- **Prefijo verificable**: `61513613` + `1245` = `615136131245` (12 dígitos)
+- **Dígitos**: 16 en todas las calidades (confirmado por el usuario, 2026-11-27)
+- **Fórmula**: `num_bobina[:8] + peso.zfill(4)` + 4 dígitos de **nº de fabricante** (no están en el albarán: se aceptan tal cual y no se validan)
+- **Cartela real** EcoPrime 72 H (Schongau): `7430432510031917` = `74304325` + `1003` + `1917` (`cartelas/upm-ecoprime.jpg`)
+- `cartelas/upm.jpeg` (Star Silk H, Rauma) muestra impreso `11902814 1201` (12): según el usuario el código válido es igualmente de 16.
+- El código amarillo de abajo y el "UPM internal" de la cartela EcoPrime (`24021137311557`) son el Código UIC/EUDR del albarán: no se escanean.
+- Ejemplo: `61513613` + `1245` + `XXXX` = `615136131245XXXX`
+
+## Formato EcoPrime ("Albarán de entrega", Schongau)
+
+- Una sola columna "Nº de bulto / Código UIC / EUDR Reference No.": cada bobina en **dos líneas**, arriba el Nº de bulto (8 díg.), debajo el UIC/EUDR (14 díg.).
+- No hay "Nº de albarán": se usa "Albaran nº" (`40430475_A1`). Fecha ya en `YYYY-MM-DD`.
+- "Calidad" `UPM ECOPRIME 72 H` con "Gramaje" `55 G/M2`: el 72 no es el gramaje.
+- Muestra: `albaranes_prueba/upm-ecoprime-1..3.jpg` (24 bobinas, 23.992 kg).
 
 ## Nota crítica: Número de Bulto vs Código UIC
 

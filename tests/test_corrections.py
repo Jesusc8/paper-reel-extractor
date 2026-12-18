@@ -86,21 +86,21 @@ class TestCorregirSappi:
 
 class TestCorregirHolmen:
 
-    def test_trunca_delivery_note_a_7_digitos(self, holmen_delivery_note_largo):
+    def test_trunca_delivery_note_a_8_digitos(self, holmen_delivery_note_largo):
         _corregir_holmen(holmen_delivery_note_largo)
-        assert holmen_delivery_note_largo.num_albaran == "1291783"
+        assert holmen_delivery_note_largo.num_albaran == "13072662"
 
-    def test_no_trunca_si_ya_tiene_7_digitos(self):
+    def test_no_trunca_si_ya_tiene_8_digitos(self):
         from modelos import AlbaranExtraido, OrdenCompra, Bobina
         albaran = AlbaranExtraido(
             proveedor="Holmen",
-            num_albaran="1291783",
+            num_albaran="13107804",
             fecha="2026-01-01",
             ordenes=[OrdenCompra(orden_compra="3063",
                                  bobinas=[Bobina(num_bobina="71709321", peso_bruto_kg=556)])],
         )
         _corregir_holmen(albaran)
-        assert albaran.num_albaran == "1291783"
+        assert albaran.num_albaran == "13107804"
 
     def test_no_modifica_si_no_es_holmen(self, norske_correcto):
         _corregir_holmen(norske_correcto)
@@ -156,3 +156,4 @@ class TestCorregirOria:
         _corregir_oria(norske_correcto)
         # No debe tocar las bobinas de Norske
         assert all(b.longitud_m == 19500 for b in norske_correcto.todas_bobinas)
+

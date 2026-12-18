@@ -1,100 +1,127 @@
-{
-  "proveedor": "Perlen Papier AG",
-  "num_albaran": "80709553",
-  "fecha": "2025-06-25",
-  "totales_documento": {
-    "num_bultos": 9,
-    "peso_kg": 10647.0,
-    "longitud_m": null
+[
+  {
+    "fn": "registrar_cabecera",
+    "args": {
+      "proveedor": "Perlen Papier AG",
+      "num_albaran": "80709553",
+      "fecha": "2025-06-25"
+    },
+    "result": "OK — Perlen Papier AG · 80709553 · 2025-06-25"
   },
-  "ordenes": [
-    {
+  {
+    "fn": "iniciar_orden_compra",
+    "args": {
       "orden_compra": "10935",
-      "subtotal_bobinas": null,
-      "subtotal_peso_kg": null,
-      "bobinas": [
-        {
-          "num_bobina": "1445039235",
-          "peso_bruto_kg": 1184.0,
-          "ancho_mm": 860,
-          "longitud_m": 16960,
-          "diametro_mm": 1250,
-          "cb_proveedor": null,
-          "dudoso": false
-        },
-        {
-          "num_bobina": "1445039237",
-          "peso_bruto_kg": 1180.0,
-          "ancho_mm": 860,
-          "longitud_m": 16960,
-          "diametro_mm": 1250,
-          "cb_proveedor": null,
-          "dudoso": false
-        },
-        {
-          "num_bobina": "1445039239",
-          "peso_bruto_kg": 1183.0,
-          "ancho_mm": 860,
-          "longitud_m": 16960,
-          "diametro_mm": 1250,
-          "cb_proveedor": null,
-          "dudoso": false
-        },
-        {
-          "num_bobina": "1445039240",
-          "peso_bruto_kg": 1188.0,
-          "ancho_mm": 860,
-          "longitud_m": 16958,
-          "diametro_mm": 1250,
-          "cb_proveedor": null,
-          "dudoso": false
-        },
-        {
-          "num_bobina": "1445039242",
-          "peso_bruto_kg": 1185.0,
-          "ancho_mm": 860,
-          "longitud_m": 16958,
-          "diametro_mm": 1250,
-          "cb_proveedor": null,
-          "dudoso": false
-        },
-        {
-          "num_bobina": "1445039243",
-          "peso_bruto_kg": 1181.0,
-          "ancho_mm": 860,
-          "longitud_m": 16958,
-          "diametro_mm": 1250,
-          "cb_proveedor": null,
-          "dudoso": false
-        },
-        {
-          "num_bobina": "1445039244",
-          "peso_bruto_kg": 1183.0,
-          "ancho_mm": 860,
-          "longitud_m": 16958,
-          "diametro_mm": 1250,
-          "cb_proveedor": null,
-          "dudoso": false
-        },
-        {
-          "num_bobina": "1445039245",
-          "peso_bruto_kg": 1182.0,
-          "ancho_mm": 860,
-          "longitud_m": 16958,
-          "diametro_mm": 1250,
-          "cb_proveedor": null,
-          "dudoso": false
-        },
-        {
-          "num_bobina": "1445039251",
-          "peso_bruto_kg": 1181.0,
-          "ancho_mm": 860,
-          "longitud_m": 16938,
-          "diametro_mm": 1250,
-          "cb_proveedor": null,
-          "dudoso": false
-        }
-      ]
-    }
-  ]
-}
+      "producto": "Perlentop gloss",
+      "gramaje_gm2": 80,
+      "ancho_mm": 860,
+      "diametro_mm": 1250,
+      "subtotal_bobinas": 9,
+      "subtotal_peso_kg": 10647
+    },
+    "result": "OK — orden '10935' iniciada"
+  },
+  {
+    "fn": "registrar_totales",
+    "args": {
+      "num_bultos": 9,
+      "peso_kg": 10647
+    },
+    "result": "OK — totales: {'num_bultos': 9, 'peso_kg': 10647}"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "1445039235",
+      "peso_bruto_kg": 1184,
+      "longitud_m": 16960,
+      "dudoso": false
+    },
+    "result": "OK #1: 1445039235 / 1184 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "1445039237",
+      "peso_bruto_kg": 1180,
+      "longitud_m": 16960,
+      "dudoso": false
+    },
+    "result": "OK #2: 1445039237 / 1180 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "1445039239",
+      "peso_bruto_kg": 1183,
+      "longitud_m": 16960,
+      "dudoso": false
+    },
+    "result": "OK #3: 1445039239 / 1183 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "1445039240",
+      "peso_bruto_kg": 1188,
+      "longitud_m": 16958,
+      "dudoso": false
+    },
+    "result": "OK #4: 1445039240 / 1188 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "1445039242",
+      "peso_bruto_kg": 1185,
+      "longitud_m": 16958,
+      "dudoso": false
+    },
+    "result": "OK #5: 1445039242 / 1185 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "1445039243",
+      "peso_bruto_kg": 1181,
+      "longitud_m": 16958,
+      "dudoso": false
+    },
+    "result": "OK #6: 1445039243 / 1181 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "1445039244",
+      "peso_bruto_kg": 1183,
+      "longitud_m": 16958,
+      "dudoso": false
+    },
+    "result": "OK #7: 1445039244 / 1183 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "1445039245",
+      "peso_bruto_kg": 1182,
+      "longitud_m": 16958,
+      "dudoso": false
+    },
+    "result": "OK #8: 1445039245 / 1182 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "1445039251",
+      "peso_bruto_kg": 1181,
+      "longitud_m": 16938,
+      "dudoso": false
+    },
+    "result": "OK #9: 1445039251 / 1181 kg"
+  },
+  {
+    "fn": "finalizar",
+    "args": {},
+    "result": "OK — extraccion finalizada (9 bobinas registradas)"
+  }
+]

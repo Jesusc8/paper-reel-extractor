@@ -11,7 +11,7 @@ from modelos import Bobina
 
 
 def expected_cb_prefix(num_bobina: str, peso_bruto_kg: float, proveedor: str,
-                        cb_proveedor: str | None = None) -> dict | None:
+                        cb_proveedor: str | None = None, producto: str = "") -> dict | None:
     """
     Reimplementación Python de getExpectedCB() (static/app.js).
     Devuelve {'prefix': str, 'exact': bool, 'total_digits': int} o None.
@@ -44,7 +44,9 @@ def expected_cb_prefix(num_bobina: str, peso_bruto_kg: float, proveedor: str,
         if len(nb) == 14:
             return {"prefix": nb, "exact": True, "total_digits": 14}
 
-    # Steinbeis: nb(10) + peso(4) = 14 dígitos exactos
+    # Steinbeis: el Packaging no. de 14 dígitos ya es el CB; si solo hay 10, + peso(4)
+    if "STEINBEIS" in prov and len(nb) == 14:
+        return {"prefix": nb, "exact": True, "total_digits": 14}
     if "STEINBEIS" in prov and len(nb) >= 10 and peso4:
         return {"prefix": nb[:10] + peso4, "exact": True, "total_digits": 14}
 
@@ -67,8 +69,18 @@ def expected_cb_prefix(num_bobina: str, peso_bruto_kg: float, proveedor: str,
         if len(nb) == 9:
             return {"prefix": nb, "exact": True, "total_digits": 9}
 
-    # Stora Enso / UPM / Holmen / LEIPA: nb(8) + peso(4) + 4 internos = 16 dígitos
-    if any(p in prov for p in ("STORA", "UPM", "HOLMEN", "LEIPA")) and len(nb) >= 8 and peso4:
+    # UPM: nb(8) + peso(4) + 4 díg. de nº de fabricante = 16 (los 4 últimos no se validan)
+    if "UPM" in prov and len(nb) >= 8 and peso4:
+        return {"prefix": nb[:8] + peso4, "exact": False, "total_digits": 16}
+
+    # Stora Enso: Publipress 12 exactos; Newspress + 4 dígitos sin validar
+    if "STORA" in prov and len(nb) >= 8 and peso4:
+        if "NEWSPRESS" in producto.upper():
+            return {"prefix": nb[:8] + peso4, "exact": False, "total_digits": 16}
+        return {"prefix": nb[:8] + peso4, "exact": True, "total_digits": 12}
+
+    # Holmen / LEIPA: nb(8) + peso(4) + 4 internos = 16 dígitos
+    if any(p in prov for p in ("HOLMEN", "LEIPA")) and len(nb) >= 8 and peso4:
         return {"prefix": nb[:8] + peso4, "exact": False, "total_digits": 16}
 
     return None
@@ -139,10 +151,31 @@ class TestBarcodeFormulaSappi:
         assert r["total_digits"] == 12
 
 
-class TestBarcodeFormulaStoraHolmenUPM:
+class TestBarcodeFormulaStora:
+    """Publipress: nb[:8] + peso(4), 12 exactos. Newspress: 4 dígitos más."""
+
+    def test_12_digitos_exactos(self):
+        r = expected_cb_prefix("31401625", 1064, "Stora Enso")
+        assert r["prefix"] == "314016251064"
+        assert r["exact"] is True
+        assert r["total_digits"] == 12
+
+    def test_peso_3_digitos_rellena_con_cero(self):
+        r = expected_cb_prefix("42155074", 870, "Stora Enso")
+        assert r["prefix"] == "421550740870"
+
+    def test_cartela_real_newspress(self):
+        r = expected_cb_prefix("42155074", 870, "Stora Enso", producto="NEWSPRESS")
+        cartela = "4215507408701209"
+        assert r["exact"] is False
+        assert len(cartela) == r["total_digits"]
+        assert cartela.startswith(r["prefix"])
+
+
+class TestBarcodeFormulaHolmen:
     """CB = nb[:8] + peso(4) + 4 internos = 16 dígitos (prefijo de 12 conocido)."""
 
-    @pytest.mark.parametrize("proveedor", ["Stora Enso", "Holmen", "UPM Sales Oy", "LEIPA"])
+    @pytest.mark.parametrize("proveedor", ["Holmen", "LEIPA"])
     def test_prefijo_12_digitos(self, proveedor):
         r = expected_cb_prefix("31401625", 1064, proveedor)
         assert r is not None
@@ -151,9 +184,35 @@ class TestBarcodeFormulaStoraHolmenUPM:
         assert r["exact"] is False
         assert r["total_digits"] == 16
 
-    def test_peso_3_digitos_rellena_con_cero_stora(self):
-        r = expected_cb_prefix("31401625", 924, "Stora Enso")
-        assert r["prefix"][-4:] == "0924"
+    def test_cartela_real_holmen(self):
+        """Cartela 71709324-0554-1072 ↔ Holmen 16490: Package 71709324, Gross 554 (Net 550)."""
+        r = expected_cb_prefix("71709324", 554, "Holmen")
+        cartela = "7170932405541072"
+        assert len(cartela) == r["total_digits"]
+        assert cartela.startswith(r["prefix"])
+
+
+class TestBarcodeFormulaSteinbeis:
+    """CB Steinbeis = Packaging no. de 14 dígitos tal cual (ya lleva el peso bruto)."""
+
+    def test_usa_el_numero_aunque_el_peso_extraido_difiera(self):
+        r = expected_cb_prefix("62613254031183", 1179, "Steinbeis Papier")
+        assert r == {"prefix": "62613254031183", "exact": True, "total_digits": 14}
+
+
+class TestBarcodeFormulaUPM:
+    """CB UPM = nb[:8] + peso(4) + 4 díg. de nº de fabricante = 16 (sin validar los 4 últimos)."""
+
+    def test_cartela_real_ecoprime(self):
+        # cartela 7430432510031917 = bulto 74304325 + peso 1003 + nº fabricante 1917
+        r = expected_cb_prefix("74304325", 1003, "UPM Sales Oy", producto="UPM ECOPRIME 72 H")
+        assert r == {"prefix": "743043251003", "exact": False, "total_digits": 16}
+        assert "7430432510031917".startswith(r["prefix"])
+
+    def test_16_digitos_en_cualquier_calidad(self):
+        for producto in ("UPM Smart H", "UPM Star Silk H", ""):
+            r = expected_cb_prefix("11902814", 1201, "UPM Sales Oy", producto=producto)
+            assert r == {"prefix": "119028141201", "exact": False, "total_digits": 16}
 
 
 class TestBarcodeFormulaNavigator:

@@ -1,5 +1,5 @@
 {
-  "proveedor": "Lecta",
+  "proveedor": "Cartiere del Garda S.p.A. (Lecta)",
   "num_albaran": "480624990",
   "fecha": "2026-04-14",
   "totales_documento": {
@@ -10,6 +10,10 @@
   "ordenes": [
     {
       "orden_compra": "15325",
+      "producto": "CreatorGloss Polaris",
+      "gramaje_gm2": 130,
+      "ancho_mm": 860,
+      "diametro_mm": 125,
       "bobinas": [
         {
           "num_bobina": "50510500265333",
