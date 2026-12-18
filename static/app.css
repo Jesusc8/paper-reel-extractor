@@ -853,6 +853,18 @@
     .restore-aviso { flex-basis: 100%; font-weight: 600; }
     .btn-sm { padding: .25rem .65rem !important; font-size: .75rem !important; }
 
+    /* ── Escaneos a medias de otras recepciones (solo informa) ── */
+    .otros-escaneos {
+      background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 3px solid #16a34a;
+      border-radius: 8px; padding: .6rem .9rem; margin-top: .65rem;
+      font-size: .8rem; color: #166534;
+    }
+    .otros-escaneos-tit { font-weight: 600; }
+    .otros-escaneos ul { margin: .3rem 0 .3rem 1.1rem; padding: 0; }
+    .otros-escaneos li { margin: .1rem 0; }
+    .otros-escaneos strong { color: #14532d; }
+    .otros-escaneos-nota { color: #15803d; }
+
     /* ── Banner contexto FileMaker ───────────────────────────── */
     .fm-context-banner {
       display: flex; align-items: center; gap: .4rem;

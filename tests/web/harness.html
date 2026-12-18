@@ -566,6 +566,26 @@ async function abrirAdmin(w) {
   await hasta(() => !$(w, '#adm-panel').hidden && $(w, '#adm-version')?.textContent, 'panel con /stats');
 }
 
+E.otros_escaneos_pendientes_se_listan = async () => {
+  let w = await cargar(qsCliente('R1'));
+  eq($(w, '.otros-escaneos'), null, 'sin sesiones guardadas no hay aviso');
+  await analizar(w);
+  // Otro proveedor en R2, que luego se envía a FM: no debe listarse
+  __cfg.respuestaUpload = () => ({ ...albaran('ALB-R2')(), proveedor: 'Navigator' });
+  w = await cargar(qsCliente('R2'));
+  await analizar(w);
+  await guardarFM(w);
+  w = await cargar(qsCliente('R3'));
+  const t = $(w, '.otros-escaneos')?.textContent || '';
+  ok(t.includes('Holmen'), 'R3 ve que el escaneo de R1 sigue guardado');
+  ok(t.includes(Sesion.fecha(Sesion.fechaGuardado(KEY('R1')))), 'con fecha y hora del último guardado');
+  ok(!t.includes('ALB-1'), 'solo fabricante y fecha, sin nº de albarán');
+  ok(!t.includes('Navigator'), 'la sesión ya enviada a FM no se lista');
+  eq(banner(w), null, 'R3 no ofrece Recuperar la de otra recepción');
+  w = await cargar(qsCliente('R1'));
+  eq($(w, '.otros-escaneos'), null, 'la recepción abierta no se lista (tiene su propio aviso)');
+};
+
 E.admin_oculto_sin_flag = async () => {
   let w = await cargar(qsAdmin(''));
   ok(!$(w, '#adm-btn') && !$(w, '#adm-panel'), 'sin ?admin no hay ⚙ ni panel');

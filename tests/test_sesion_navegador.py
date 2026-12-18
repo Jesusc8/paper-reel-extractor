@@ -52,6 +52,7 @@ ESCENARIOS = [
     "sesion_antigua_sin_contexto_no_se_ofrece",
     "modo_oc_clave_desde_lineas",
     "garda_solo_admite_14_digitos",
+    "otros_escaneos_pendientes_se_listan",
     "admin_oculto_sin_flag",
     "admin_vinculo_explica_ko",
     "admin_json_fm_igual_guardado",

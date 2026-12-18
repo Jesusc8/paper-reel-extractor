@@ -87,6 +87,22 @@
     } catch { return []; }
   }
 
+  // Sesiones guardadas en este dispositivo, la más reciente primero:
+  // [{clave, ts, proveedor, num_albaran, enviado}]. `excluir` = clave que no se lista (la abierta).
+  function listar(excluir) {
+    const ls = _ls();
+    if (!ls) return [];
+    return Object.entries(_leerIndice(ls))
+      .filter(([k]) => k !== excluir)
+      .sort((a, b) => b[1] - a[1])
+      .map(([k, ts]) => {
+        const d = leer(k);
+        return d && { clave: k, ts, proveedor: d.proveedor, num_albaran: d.num_albaran ?? null,
+                      enviado: !!d._enviado_fm };
+      })
+      .filter(Boolean);
+  }
+
   function guardar(key, data) {
     const ls = _ls();
     if (!ls || !data) return false;
@@ -206,7 +222,7 @@
   global.Sesion = {
     PREFIJO, INDICE, MAX,
     clave, ctx, ctxConflicto,
-    leer, guardar, borrar, podar, fechaGuardado,
+    leer, guardar, borrar, podar, fechaGuardado, listar,
     pdfGuardar, pdfCargar, pdfBorrar, pdfLimpiarHuerfanos,
     fecha,
   };

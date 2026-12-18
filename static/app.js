@@ -3657,6 +3657,28 @@ function _avisoDatosURL(data) {
   } catch(e) { console.warn('[restore] Error al restaurar sesión:', e); }
 })();
 
+// ── Escaneos a medias de otros camiones ───────────────────────
+// Si el bobinero deja un camión a medias y empieza otro, aquí ve que el anterior sigue
+// guardado en este dispositivo. Solo informa (fabricante + fecha/hora del último guardado):
+// para seguir con uno hay que abrir su recepción en el ERP, que es quien da la clave.
+// No se listan los ya enviados a FM (están terminados) ni la recepción abierta (tiene su aviso).
+(function avisoOtrosEscaneos() {
+  try {
+    if (fmParams.accion === 'reset') return;
+    const pendientes = Sesion.listar(sessionKey()).filter(s => !s.enviado);
+    if (!pendientes.length) return;
+    const div = document.createElement('div');
+    div.className = 'otros-escaneos';
+    div.innerHTML = `
+      <span class="otros-escaneos-tit">💾 ${pendientes.length === 1
+        ? 'Hay un escaneo sin terminar guardado' : `Hay ${pendientes.length} escaneos sin terminar guardados`}</span>
+      <ul>${pendientes.map(s =>
+        `<li><strong>${esc(s.proveedor)}</strong> · ${esc(Sesion.fecha(s.ts))}</li>`).join('')}</ul>
+      <span class="otros-escaneos-nota">No se ha perdido: para seguir con él, abre su recepción en el ERP.</span>`;
+    uploadSection.appendChild(div);
+  } catch (e) { console.warn('[otros-escaneos]', e); }
+})();
+
 // ── Incidencia modal — listeners permanentes ──────────────────
 (function wireIncidentModal() {
   document.getElementById('inc-close').addEventListener('click',  closeIncidentModal);
