@@ -51,6 +51,7 @@ ESCENARIOS = [
     "navegador_sin_fm_usa_clave_generica",
     "sesion_antigua_sin_contexto_no_se_ofrece",
     "modo_oc_clave_desde_lineas",
+    "garda_solo_admite_14_digitos",
 ]
 
 _NAVEGADORES = [

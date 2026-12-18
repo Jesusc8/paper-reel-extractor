@@ -16,7 +16,7 @@ Un fichero por fabricante con campos extraídos, fórmula de CB y muestra real.
 | Arctic Paper Grycksbo | [arctic_paper_grycksbo.md](arctic_paper_grycksbo.md) | 14 (=num_bobina) | 14 | Validado |
 | Arctic Paper Kostrzyn | [arctic_paper_kostrzyn.md](arctic_paper_kostrzyn.md) | 9 (=num_bobina) | 9 | CB sin validar |
 | Steinbeis Papier | [steinbeis.md](steinbeis.md) | 14 (=num_bobina) | 14 | CB sin validar |
-| Lecta / Cartiere del Garda | [lecta.md](lecta.md) | 14 (=num_bobina) | 14 | CB sin validar |
+| Lecta / Cartiere del Garda ("GARDA CARTIERE") | [lecta.md](lecta.md) | 14 (=num_bobina, columna Bulto) | 14 | CB sin validar en almacén |
 | Papelera del Oria | [oria.md](oria.md) | 20 (fórmula especial) | variable | En desarrollo |
 | Papelera Guipuzcoana Zicuñaga | [zicunaga.md](zicunaga.md) | 8 ("0"+ref 7 díg.) | 7 | Validado |
 

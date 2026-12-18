@@ -181,6 +181,7 @@ class _ExtractorState:
                 "La cabecera principal ya está registrada. "
                 "Continúa directamente con iniciar_orden_compra() para el siguiente grupo de bobinas."
             )
+        proveedor = _normalizar_proveedor(proveedor)
         self.proveedor    = proveedor
         self.num_albaran  = num_albaran
         self.fecha        = fecha
@@ -618,8 +619,22 @@ def _pdf_a_imagenes(pdf_path: Path) -> list[tuple[str, str]]:
     return imagenes
 
 
+def _normalizar_proveedor(proveedor: str) -> str:
+    """Unifica nombres de proveedor que comparten formato de albarán y de cartela.
+
+    Cartiere del Garda fabrica los Creator de Lecta: mismo albarán ("LISTA DE PESOS") y
+    misma cartela (CB = Bulto de 14 díg.). Sus albaranes nuevos ya no dicen "Lecta", y toda
+    la lógica (CB en app.js, longitudes, MCP) busca "LECTA" en el nombre: se le añade aquí.
+    """
+    p = (proveedor or "").upper()
+    if "GARDA" in p and "LECTA" not in p:
+        return "Cartiere del Garda (Lecta)"
+    return proveedor
+
+
 def _aplicar_correcciones(albaran: AlbaranExtraido) -> AlbaranExtraido:
     """Aplica todas las correcciones por proveedor al albarán ya construido."""
+    albaran.proveedor = _normalizar_proveedor(albaran.proveedor)
     _corregir_sappi(albaran)
     _corregir_norske(albaran)
     _corregir_holmen(albaran)

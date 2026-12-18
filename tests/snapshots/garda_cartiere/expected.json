@@ -1,0 +1,167 @@
+{
+  "proveedor": "Cartiere del Garda (Lecta)",
+  "num_albaran": "480908028",
+  "fecha": "2026-12-10",
+  "totales_documento": {
+    "num_bultos": 16,
+    "peso_kg": 22058.0,
+    "longitud_m": null
+  },
+  "ordenes": [
+    {
+      "orden_compra": "20063",
+      "producto": "PASTA QUIMICA BRILLO",
+      "gramaje_gm2": 130,
+      "ancho_mm": 860,
+      "diametro_mm": 1250,
+      "bobinas": [
+        {
+          "num_bobina": "50510500274268",
+          "peso_bruto_kg": 1384.0,
+          "ancho_mm": null,
+          "longitud_m": 12825.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "50510500276521",
+          "peso_bruto_kg": 1360.0,
+          "ancho_mm": null,
+          "longitud_m": 12825.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "50510500276522",
+          "peso_bruto_kg": 1360.0,
+          "ancho_mm": null,
+          "longitud_m": 12825.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "50510500276523",
+          "peso_bruto_kg": 1356.0,
+          "ancho_mm": null,
+          "longitud_m": 12825.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "50510500276525",
+          "peso_bruto_kg": 1366.0,
+          "ancho_mm": null,
+          "longitud_m": 12825.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "50510500276526",
+          "peso_bruto_kg": 1362.0,
+          "ancho_mm": null,
+          "longitud_m": 12825.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "50510500276527",
+          "peso_bruto_kg": 1362.0,
+          "ancho_mm": null,
+          "longitud_m": 12825.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "50510500276529",
+          "peso_bruto_kg": 1366.0,
+          "ancho_mm": null,
+          "longitud_m": 12825.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "50510500276530",
+          "peso_bruto_kg": 1364.0,
+          "ancho_mm": null,
+          "longitud_m": 12825.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "50510500276531",
+          "peso_bruto_kg": 1364.0,
+          "ancho_mm": null,
+          "longitud_m": 12825.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "50510500276533",
+          "peso_bruto_kg": 1406.0,
+          "ancho_mm": null,
+          "longitud_m": 12825.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "50510500276534",
+          "peso_bruto_kg": 1402.0,
+          "ancho_mm": null,
+          "longitud_m": 12825.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "50510500276535",
+          "peso_bruto_kg": 1400.0,
+          "ancho_mm": null,
+          "longitud_m": 12825.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "50510500276537",
+          "peso_bruto_kg": 1404.0,
+          "ancho_mm": null,
+          "longitud_m": 12825.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "50510500276538",
+          "peso_bruto_kg": 1400.0,
+          "ancho_mm": null,
+          "longitud_m": 12825.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        },
+        {
+          "num_bobina": "50510500276539",
+          "peso_bruto_kg": 1402.0,
+          "ancho_mm": null,
+          "longitud_m": 12825.0,
+          "diametro_mm": null,
+          "cb_proveedor": null,
+          "dudoso": false
+        }
+      ],
+      "subtotal_bobinas": 16,
+      "subtotal_peso_kg": 22058.0
+    }
+  ]
+}

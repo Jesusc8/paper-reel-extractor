@@ -2535,11 +2535,7 @@ function openScanModal(oc, fullData, onAccept) {
     document.getElementById('sm-input').addEventListener('keydown', e => {
       if (e.key === 'Enter') { e.preventDefault(); smHandleScan(); }
     });
-    document.getElementById('sm-input').addEventListener('input', () => {
-      const digits = document.getElementById('sm-input').value.replace(/\D/g, '');
-      const expected = smGetExpectedDigits();
-      if (expected && digits.length === expected) smHandleScan();
-    });
+    document.getElementById('sm-input').addEventListener('input', smOnInput);
     document.getElementById('sm-input').addEventListener('focus', () =>
       document.getElementById('sm-zone').classList.add('ready'));
     document.getElementById('sm-input').addEventListener('blur', () =>
@@ -2854,8 +2850,34 @@ function smFindBest(sc) {
   return { bobina: best.b, score: best.s, confident, valid };
 }
 
+// ── Fabricantes que solo admiten el largo exacto ─────────────
+// Lecta / Cartiere del Garda: solo el "Numero de bobina" (14 díg.) coincide con el albarán. Cualquier
+// código más largo (el IFRA de junto al peso, 16 díg., u otro de la cartela) es "Código no válido".
+// Ver docs/proveedores/lecta.md.
+function smSoloLargoExacto() {
+  const prov = (smAlbaran ? smAlbaran.proveedor : '').toUpperCase();
+  return prov.includes('LECTA');
+}
+
+// La pistola envía los dígitos de uno en uno: al llegar a los esperados se valida sin esperar al Enter.
+// En los de largo exacto, desde ese dígito se espera un instante por si siguen llegando más: si no,
+// un código largo se cortaría en dos escaneos (14 + resto) y daría dos errores en vez de uno.
+let _smInputTimer = null;
+function smOnInput() {
+  clearTimeout(_smInputTimer);
+  const digits   = document.getElementById('sm-input').value.replace(/\D/g, '');
+  const expected = smGetExpectedDigits();
+  if (!expected) return;
+  if (smSoloLargoExacto()) {
+    if (digits.length >= expected) _smInputTimer = setTimeout(smHandleScan, 200);
+  } else if (digits.length === expected) {
+    smHandleScan();
+  }
+}
+
 // ── Handlers ──────────────────────────────────────────────────
 function smHandleScan() {
+  clearTimeout(_smInputTimer);
   const inp = document.getElementById('sm-input');
   const raw = inp.value.trim();
   if (!raw) return;
@@ -2865,6 +2887,15 @@ function smHandleScan() {
   if (digits.length < 4) {
     smBeepError();
     smError('✕ Código incompleto', 'Vuelve a escanear la cartela');
+    return;
+  }
+
+  const expected = smGetExpectedDigits();
+  if (smSoloLargoExacto() && expected && digits.length > expected) {
+    smBeepError();
+    smHideMatch();
+    smError('✕ Código no válido',
+      `Tiene ${digits.length} dígitos: escanea el "Numero de bobina" (${expected} dígitos)`);
     return;
   }
 
@@ -3307,11 +3338,7 @@ function openGlobalScanModal(fullData, onAccept) {
     document.getElementById('sm-input').addEventListener('keydown', e => {
       if (e.key === 'Enter') { e.preventDefault(); smHandleScan(); }
     });
-    document.getElementById('sm-input').addEventListener('input', () => {
-      const digits = document.getElementById('sm-input').value.replace(/\D/g, '');
-      const expected = smGetExpectedDigits();
-      if (expected && digits.length === expected) smHandleScan();
-    });
+    document.getElementById('sm-input').addEventListener('input', smOnInput);
     document.getElementById('sm-input').addEventListener('focus', () =>
       document.getElementById('sm-zone').classList.add('ready'));
     document.getElementById('sm-input').addEventListener('blur', () =>
@@ -3473,7 +3500,9 @@ function smGetFormatHint(proveedor) {
 function smGetEtiquetaHint(proveedor) {
   const p = (proveedor || '').toUpperCase();
   if (p.includes('NORSKE'))    return 'Escanea las etiquetas de la <strong>derecha</strong> (una debajo de otra, mismo código)';
-  if (p.includes('LECTA'))     return 'Escanea el código <strong>junto al peso</strong>, con la etiqueta "IFRA" encima';
+  // Lecta / Cartiere del Garda: el IFRA (junto al peso, 16 díg.) NO sale en el albarán;
+  // el "Numero de bobina" (14 díg.) = columna Bulto del albarán.
+  if (p.includes('LECTA'))     return 'Escanea el código <strong>"Numero de bobina"</strong> (centro, 14 dígitos), <strong>no</strong> el IFRA de junto al peso';
   if (p.includes('NAVIGATOR')) return 'Escanea el <strong>código grande de arriba</strong> ("Reel numbers") y compara el peso del aviso verde con el "Peso bruto" de la cartela (es el neto del albarán)';
   if (p.includes('STORA'))     return 'Escanea los códigos de la <strong>derecha</strong>, uno encima de otro';
   if (p.includes('BURGO'))     return 'Escanea uno de los <strong>3 primeros</strong> códigos (arriba), con la etiqueta "CUSTOMER BARCODE"';

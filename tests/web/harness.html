@@ -493,6 +493,66 @@ E.modo_oc_clave_desde_lineas = async () => {
   eq(p.lineas[0].lineas_oc_id, '4962', 'línea de OC vinculada');
 };
 
+// Pistola de códigos: escribe los dígitos de uno en uno (dispara 'input' en cada uno) y, si
+// se pide, termina con Enter, como hace la pistola Bluetooth.
+async function pistola(w, codigo, { enter = true } = {}) {
+  const inp = $(w, '#sm-input');
+  inp.focus();
+  for (const c of codigo) {
+    inp.value += c;
+    inp.dispatchEvent(new w.Event('input', { bubbles: true }));
+    await espera(5);
+  }
+  if (enter) inp.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+}
+
+// Cartela de Lecta / Cartiere del Garda: solo vale el "Numero de bobina" (14 díg.). Un código más
+// largo (el IFRA de 16 junto al peso u otro) es "Código no válido", en un solo aviso (no cortado en 14 + resto).
+E.garda_solo_admite_14_digitos = async () => {
+  __cfg.respuestaUpload = () => ({
+    proveedor: 'Cartiere del Garda (Lecta)', num_albaran: '480908028', fecha: '2026-12-10',
+    num_bobinas: 2, longitud_total_m: 25650, peso_bruto_total_kg: 2724, duracion_s: 1,
+    aviso_proveedor: null, validacion_totales: null,
+    ordenes: [{
+      orden_compra: '20063', producto: 'PASTA QUIMICA BRILLO', gramaje_gm2: 90, ancho_mm: 860,
+      diametro_mm: 1250, num_bobinas: 2, longitud_total_m: 25650, peso_total_kg: 2724,
+      subtotal_bobinas: 2, subtotal_peso_kg: 2724, linea_incompleta: false,
+      bobinas: [
+        { num_bobina: '50510500276526', peso_bruto_kg: 1362, longitud_m: 12825 },
+        { num_bobina: '50510500276527', peso_bruto_kg: 1362, longitud_m: 12825 },
+      ],
+    }],
+  });
+  const w = await cargar(qsCliente('R1'));
+  await analizar(w, { esperarPdf: false });
+  w.openGlobalScanModal(w.eval('lastData'), null);
+  await hasta(() => !$(w, '#scan-modal').hidden, 'modal de escaneo');
+  const hechas = () => w.eval('smBobinas.filter(b => b.done).length');
+  const error  = () => $(w, '#sm-error').textContent;
+  const noValido = async (codigo, enter) => {
+    w.smError('');
+    await pistola(w, codigo, { enter });
+    if (!enter) await espera(300);
+    ok(error().includes('Código no válido') && error().includes(`${codigo.length} dígitos`),
+      `${codigo} (${enter ? 'con' : 'sin'} Enter) → no válido: "${error()}"`);
+    eq($(w, '#sm-input').value, '', 'no quedan dígitos sueltos en la casilla');
+    eq(hechas(), 0, `${codigo} no confirma ninguna bobina`);
+  };
+
+  // IFRA de la cartela Garda_Creator.JPG y un código de 18, con Enter y sin él
+  await noValido('3490068213621000', true);
+  await noValido('3490068213621000', false);
+  await noValido('505105002765261234', true);
+  await noValido('505105002765261234', false);
+
+  // Numero de bobina (14): sin Enter se valida tras la breve espera; con Enter, al momento
+  await pistola(w, '50510500276526', { enter: false });
+  await hasta(() => hechas() === 1, 'Numero de bobina sin Enter confirmado');
+  eq(error(), '', 'sin aviso de error');
+  await pistola(w, '50510500276527');
+  eq(hechas(), 2, 'Numero de bobina con Enter confirmado al momento');
+};
+
 // ── Ejecución ─────────────────────────────────────────────────
 (async () => {
   const res = {};

@@ -157,3 +157,26 @@ class TestCorregirOria:
         # No debe tocar las bobinas de Norske
         assert all(b.longitud_m == 19500 for b in norske_correcto.todas_bobinas)
 
+
+# ── Cartiere del Garda → Lecta ────────────────────────────────────────────────
+
+from extractor import _normalizar_proveedor, _ExtractorState
+
+
+@pytest.mark.parametrize("nombre", ["Garda Cartiere", "CARTIERE DEL GARDA SPA", "Cartiere del Garda S.p.A."])
+def test_garda_se_normaliza_a_lecta(nombre):
+    assert "LECTA" in _normalizar_proveedor(nombre).upper()
+
+
+@pytest.mark.parametrize("nombre", ["Cartiere del Garda S.p.A. (Lecta)", "Lecta", "Holmen", ""])
+def test_normalizar_no_toca_otros(nombre):
+    assert _normalizar_proveedor(nombre) == nombre
+
+
+def test_garda_valida_bulto_14_digitos_en_tiempo_real():
+    """Con el nombre normalizado, el Lote de 10 díg. se rechaza al registrarlo."""
+    st = _ExtractorState()
+    st._cabecera("Garda Cartiere", "480908028", "2026-12-10")
+    st._iniciar_oc("20063", producto="PASTA QUIMICA BRILLO", gramaje_gm2=130, ancho_mm=860)
+    assert "14" in st._bobina(num_bobina="0016913821", peso_bruto_kg=1384)
+    assert st._bobina(num_bobina="50510500274268", peso_bruto_kg=1384).startswith("OK")

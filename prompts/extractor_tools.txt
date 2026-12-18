@@ -369,6 +369,25 @@ REGLAS POR PROVEEDOR
     longitud_m    = longitud en metros si figura
     cb_proveedor  = null
 
+▸ CARTIERE DEL GARDA / GARDA CARTIERE / LECTA (logo "GARDA CARTIERE" o "Lecta", documento "LISTA DE PESOS")
+  proveedor    → "Cartiere del Garda (Lecta)"
+  num_albaran  → campo "Número albarán" (ej: 480908028). NO "Número interno" ni "Número transporte"
+  fecha        → campo "Fecha" (DD/MM/YYYY → YYYY-MM-DD)
+  Por orden (cada fila "Posición" de la tabla, con su descripción debajo):
+    orden_compra     = columna "Ref. Cli." / "Su Referencia" (ej: 20063). NO "Pedido - Posición" (15441512 - 10)
+    producto         = descripción sin gramaje ni medidas (ej: "PASTA QUIMICA BRILLO 130,00 g/m2 86,0 cm x …" → "PASTA QUIMICA BRILLO")
+    gramaje_gm2      = gramaje de la descripción (ej: "130,00 g/m2" → 130)
+    ancho_mm         = ancho de la descripción en cm × 10 (ej: "86,0 cm" → 860)
+    diametro_mm      = diámetro de la descripción en cm × 10 (ej: "Ø 125,0 cm" → 1250)
+    subtotal_bobinas = columna "Bultos" de la posición (ej: 16)
+  Por bobina (filas bajo la posición):
+    num_bobina    = columna "Bulto" o "Contenido Bulto" — exactamente 14 dígitos (ej: 50510500274268).
+                  NO usar "Lote" (10 dígitos, ej: 0016913821) ni "Orden Producción".
+    peso_bruto_kg = columna "Peso Bruto" — ya en kg, punto como miles ("1.384 KG" → 1384)
+    longitud_m    = columna "Roll.Len" — punto como miles ("12.825 M" → 12825)
+    cb_proveedor  = null
+  TOTALES: recuadro final → num_bultos = "Núm. Bultos", peso_kg = "Peso Bruto" ("22.058 KG" → 22058)
+
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 REGLAS GENERALES — MUY IMPORTANTE
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -395,6 +414,7 @@ REGLAS GENERALES — MUY IMPORTANTE
     · G-PRINT / ARCTIC PAPER GRYCKSBO Unit Code: exactamente 14 dígitos
     · ARCTIC PAPER KOSTRZYN Unit Code / Reel No:  exactamente 9 dígitos; cb_proveedor IFRA: 16 dígitos
     · AMBER Unit Code:               exactamente 9 dígitos
+    · CARTIERE DEL GARDA / LECTA Bulto: exactamente 14 dígitos
   Si el número no tiene la longitud correcta, revísalo en el documento y corrige.
   Si la función devuelve un error de longitud, corrige num_bobina antes de continuar.
 

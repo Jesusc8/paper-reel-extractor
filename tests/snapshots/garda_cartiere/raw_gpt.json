@@ -1,0 +1,197 @@
+[
+  {
+    "fn": "registrar_cabecera",
+    "args": {
+      "proveedor": "Cartiere del Garda (Lecta)",
+      "num_albaran": "480908028",
+      "fecha": "2026-12-10"
+    },
+    "result": "OK — Cartiere del Garda (Lecta) · 480908028 · 2026-12-10"
+  },
+  {
+    "fn": "iniciar_orden_compra",
+    "args": {
+      "orden_compra": "20063",
+      "producto": "PASTA QUIMICA BRILLO",
+      "gramaje_gm2": 130,
+      "ancho_mm": 860,
+      "diametro_mm": 1250,
+      "subtotal_bobinas": 16,
+      "subtotal_peso_kg": 22058
+    },
+    "result": "OK — orden '20063' iniciada"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "50510500274268",
+      "peso_bruto_kg": 1384,
+      "longitud_m": 12825,
+      "dudoso": false
+    },
+    "result": "OK #1: 50510500274268 / 1384 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "50510500276521",
+      "peso_bruto_kg": 1360,
+      "longitud_m": 12825,
+      "dudoso": false
+    },
+    "result": "OK #2: 50510500276521 / 1360 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "50510500276522",
+      "peso_bruto_kg": 1360,
+      "longitud_m": 12825,
+      "dudoso": false
+    },
+    "result": "OK #3: 50510500276522 / 1360 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "50510500276523",
+      "peso_bruto_kg": 1356,
+      "longitud_m": 12825,
+      "dudoso": false
+    },
+    "result": "OK #4: 50510500276523 / 1356 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "50510500276525",
+      "peso_bruto_kg": 1366,
+      "longitud_m": 12825,
+      "dudoso": false
+    },
+    "result": "OK #5: 50510500276525 / 1366 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "50510500276526",
+      "peso_bruto_kg": 1362,
+      "longitud_m": 12825,
+      "dudoso": false
+    },
+    "result": "OK #6: 50510500276526 / 1362 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "50510500276527",
+      "peso_bruto_kg": 1362,
+      "longitud_m": 12825,
+      "dudoso": false
+    },
+    "result": "OK #7: 50510500276527 / 1362 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "50510500276529",
+      "peso_bruto_kg": 1366,
+      "longitud_m": 12825,
+      "dudoso": false
+    },
+    "result": "OK #8: 50510500276529 / 1366 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "50510500276530",
+      "peso_bruto_kg": 1364,
+      "longitud_m": 12825,
+      "dudoso": false
+    },
+    "result": "OK #9: 50510500276530 / 1364 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "50510500276531",
+      "peso_bruto_kg": 1364,
+      "longitud_m": 12825,
+      "dudoso": false
+    },
+    "result": "OK #10: 50510500276531 / 1364 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "50510500276533",
+      "peso_bruto_kg": 1406,
+      "longitud_m": 12825,
+      "dudoso": false
+    },
+    "result": "OK #11: 50510500276533 / 1406 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "50510500276534",
+      "peso_bruto_kg": 1402,
+      "longitud_m": 12825,
+      "dudoso": false
+    },
+    "result": "OK #12: 50510500276534 / 1402 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "50510500276535",
+      "peso_bruto_kg": 1400,
+      "longitud_m": 12825,
+      "dudoso": false
+    },
+    "result": "OK #13: 50510500276535 / 1400 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "50510500276537",
+      "peso_bruto_kg": 1404,
+      "longitud_m": 12825,
+      "dudoso": false
+    },
+    "result": "OK #14: 50510500276537 / 1404 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "50510500276538",
+      "peso_bruto_kg": 1400,
+      "longitud_m": 12825,
+      "dudoso": false
+    },
+    "result": "OK #15: 50510500276538 / 1400 kg"
+  },
+  {
+    "fn": "registrar_bobina",
+    "args": {
+      "num_bobina": "50510500276539",
+      "peso_bruto_kg": 1402,
+      "longitud_m": 12825,
+      "dudoso": false
+    },
+    "result": "OK #16: 50510500276539 / 1402 kg"
+  },
+  {
+    "fn": "registrar_totales",
+    "args": {
+      "num_bultos": 16,
+      "peso_kg": 22058
+    },
+    "result": "OK — totales: {'num_bultos': 16, 'peso_kg': 22058}"
+  },
+  {
+    "fn": "finalizar",
+    "args": {},
+    "result": "OK — extraccion finalizada (16 bobinas registradas)"
+  }
+]
