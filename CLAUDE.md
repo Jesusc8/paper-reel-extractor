@@ -455,8 +455,7 @@ El servidor local usa certificado autofirmado → `verify=False` (urllib3 warnin
 4. **Neto o bruto por proveedor** — decidido solo para Navigator (neto, 2026-10-30). Para el resto "ya veremos": revisar con cada cartela cuál de los dos pesos lleva y cuál se factura. Burgo ya guarda el neto (`P.Net` / `Net Kg`). Decidir también si se renombra `peso_bruto_kg` (hoy engaña en Burgo y Navigator).
 5. **Nuevos proveedores** — LEIPA (sección del prompt deducida de la cartela) y Steinbeis (PDF de prueba con una hoja menos) cuando lleguen albaranes reales completos.
 6. **ORIA** — la cartela tiene 18 dígitos (`352780126/230204002`) y la doc decía 20; hacen falta más cartelas con su albarán antes de escribir la fórmula (`PROVEEDORES_PENDIENTES` en validators.py).
-7. **Commit** — todo lo anterior sigue sin commitear.
-8. **`ubicacion` en backend** — hoy solo existe en el frontend; si FM la necesita validada o tipada, añadirla a `Bobina` (modelos.py).
+7. **`ubicacion` en backend** — hoy solo existe en el frontend; si FM la necesita validada o tipada, añadirla a `Bobina` (modelos.py).
 
 ### Descartado
 
