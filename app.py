@@ -91,16 +91,41 @@ def _imagen_para_guardar(data: bytes) -> bytes:
     return buf.getvalue()
 
 
+def _static_v() -> str:
+    """mtime de los estáticos: va en ?v= para que el navegador/Web Viewer no use una copia vieja."""
+    _static = Path(__file__).parent / "static"
+    return str(int(max(
+        (_static / f).stat().st_mtime for f in ("app.js", "app.css", "sesion.js", "admin.js")
+    )))
+
+
+def _modo_pruebas() -> bool:
+    # Botones de prueba (⚡ y "Verificar todas"): ocultos salvo MODO_PRUEBAS=1
+    return os.getenv("MODO_PRUEBAS", "0").strip() == "1"
+
+
+def _version() -> str:
+    """Build desplegado: version.txt lo escribe build.ps1 (hash de git + fecha). En desarrollo no existe."""
+    base = Path(sys._MEIPASS) if getattr(sys, "frozen", False) else Path(__file__).parent
+    try:
+        return (base / "version.txt").read_text(encoding="utf-8-sig").strip()   # utf-8-sig: PS 5.1 escribe BOM
+    except OSError:
+        return f"dev ({_static_v()})"
+
+
+def _layouts() -> dict:
+    """Nombres de los layouts FM en uso (mismos valores por defecto que las rutas /fm/*).
+    Solo nombres: nunca servidor, usuario ni contraseña."""
+    return {
+        "oc":        os.environ.get("FM_LAYOUT_OC", "Lineas_Orden_Compra DEV"),
+        "zonas":     os.environ.get("FM_LAYOUT_ZONAS", "Movimientos_Stock_Zonas_DEV"),
+        "recepcion": os.environ.get("FM_LAYOUT_RECEPCION", "Respuesta_IA_json"),
+    }
+
+
 @app.route("/")
 def index():
-    from pathlib import Path as _P
-    _static = _P(__file__).parent / "static"
-    _v = str(int(max(
-        (_static / f).stat().st_mtime for f in ("app.js", "app.css", "sesion.js")
-    )))
-    # Botones de prueba (⚡ y "Verificar todas"): ocultos salvo MODO_PRUEBAS=1
-    modo_pruebas = os.getenv("MODO_PRUEBAS", "0").strip() == "1"
-    return render_template("index.html", static_v=_v, modo_pruebas=modo_pruebas)
+    return render_template("index.html", static_v=_static_v(), modo_pruebas=_modo_pruebas())
 
 
 
@@ -286,6 +311,10 @@ def stats():
     return jsonify({
         **_stats,
         "duracion_media_s": round(_stats["duracion_total_s"] / total, 2) if total else None,
+        # Para el panel de administrador (static/admin.js)
+        "version":      _version(),
+        "layouts":      _layouts(),
+        "modo_pruebas": _modo_pruebas(),
     })
 
 

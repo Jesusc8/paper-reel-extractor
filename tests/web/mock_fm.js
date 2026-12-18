@@ -32,6 +32,10 @@
       return json(c.respuestaUpload());
     }
     if (u.startsWith('/fm/zones')) return json({ zones: [] });
+    if (u.startsWith('/stats'))    return json(cfg().stats || {
+      total: 0, ok: 0, advertencias: 0, errores: 0, por_proveedor: {}, duracion_media_s: null,
+      version: 'test', layouts: { oc: 'L_OC', zonas: 'L_ZONAS', recepcion: 'L_REC' }, modo_pruebas: false,
+    });
     if (u.startsWith('/fm/'))      return json({ error: 'FM no disponible en pruebas' });
     return original(url, opts);
   };

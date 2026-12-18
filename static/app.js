@@ -424,6 +424,31 @@ function renderFMContextBanner() {
 }
 renderFMContextBanner();
 
+// Puntuación orden ↔ línea FM por especificación del papel: gramaje, ancho (dimensión)
+// y calidad/marca. El nº de OC NO se usa: la referencia del albarán no tiene por qué
+// coincidir con la OC de FM. score -1 = incompatible; si no, nº de discriminantes coincidentes.
+// gr/an/marca = 'ok' | 'ko' | 'n/a' (falta en algún lado): el panel de administrador
+// (admin.js) lo muestra para explicar un vínculo. No modifica la orden.
+function _puntuarLineaFM(oc, spec) {
+  const norm = v => String(v ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const r = { gr: 'n/a', an: 'n/a', marca: 'n/a' };
+  if (spec.Gr != null && oc.gramaje_gm2 != null)
+    r.gr = Number(spec.Gr) === Number(oc.gramaje_gm2) ? 'ok' : 'ko';
+  if (spec.An != null && oc.ancho_mm != null) {
+    const an = Number(spec.An), ex = Number(oc.ancho_mm);
+    r.an = (an === ex || an * 10 === ex) ? 'ok' : 'ko';   // FM puede tener el ancho en cm
+  }
+  if (spec.Marca && oc.producto) {
+    // Calidad del papel: obligatoria si ambos lados la tienen. Se compara sin
+    // espacios ni signos ("Galerie Brite Silk" = "GALERIE-BRITE SILK").
+    const m = norm(spec.Marca), p = norm(oc.producto);
+    r.marca = (p.includes(m) || m.includes(p)) ? 'ok' : 'ko';
+  }
+  const v = [r.gr, r.an, r.marca];
+  r.score = v.includes('ko') ? -1 : v.filter(x => x === 'ok').length;
+  return r;
+}
+
 /**
  * Clasifica las bobinas extraídas en las líneas de pedido seleccionadas en FM.
  * Las líneas FM mandan: cada orden extraída se asigna a la línea FM cuyas
@@ -456,36 +481,9 @@ function matchFMLineas(ordenes) {
     return;
   }
 
-  const norm = v => String(v ?? '').toUpperCase().replace(/\s+/g, ' ').trim();
-
-  // Puntuación orden ↔ línea FM por especificación del papel: gramaje, ancho (dimensión)
-  // y calidad/marca. El nº de OC NO se usa: la referencia del albarán no tiene por qué
-  // coincidir con la OC de FM. -1 = incompatible; si no, nº de discriminantes coincidentes.
-  function puntuar(oc, spec) {
-    let score = 0;
-    if (spec.Gr != null && oc.gramaje_gm2 != null) {
-      if (Number(spec.Gr) !== Number(oc.gramaje_gm2)) return -1;
-      score++;
-    }
-    if (spec.An != null && oc.ancho_mm != null) {
-      const an = Number(spec.An), ex = Number(oc.ancho_mm);
-      if (an !== ex && an * 10 !== ex) return -1;   // FM puede tener el ancho en cm
-      score++;
-    }
-    if (spec.Marca && oc.producto) {
-      // Calidad del papel: obligatoria si ambos lados la tienen. Se compara sin
-      // espacios ni signos ("Galerie Brite Silk" = "GALERIE-BRITE SILK").
-      const m = norm(spec.Marca).replace(/[^A-Z0-9]/g, '');
-      const p = norm(oc.producto).replace(/[^A-Z0-9]/g, '');
-      if (!(p.includes(m) || m.includes(p))) return -1;
-      score++;
-    }
-    return score;
-  }
-
   for (const oc of auto) {
     const cands = entries
-      .map(([id, spec]) => ({ id, s: puntuar(oc, spec) }))
+      .map(([id, spec]) => ({ id, s: _puntuarLineaFM(oc, spec).score }))
       .filter(c => c.s > 0)
       .sort((a, z) => z.s - a.s);
     if (!cands.length) continue;
@@ -1809,11 +1807,17 @@ function updateGlobalFMBtn() {
   btn.style.opacity = allScanned ? '1' : '0.75';
 }
 
-function openGlobalFMModal(d) {
-  // Si fmLineas tiene Linea → modo actualización (Guardar Recepción); en modo cliente, el artículo
-  const lineasFM = !fmLineas ? []
+// Líneas FM a las que se puede guardar: en modo cliente, el artículo; en modo OC, las que
+// traen Linea. Vacío → modo inserción clásico (sin contexto FM).
+function _lineasFMGuardables() {
+  return !fmLineas ? []
     : fmArticuloId ? Object.entries(fmLineas)
     : Object.entries(fmLineas).filter(([, l]) => l.Linea != null);
+}
+
+function openGlobalFMModal(d) {
+  // Si fmLineas tiene Linea → modo actualización (Guardar Recepción); en modo cliente, el artículo
+  const lineasFM = _lineasFMGuardables();
   if (lineasFM.length > 0) {
     _openGuardarRecepcionModal(d, lineasFM);
     return;
@@ -1967,16 +1971,9 @@ function _buildArticuloJson(d, id, l) {
   return { id_articulo: String(id), articulo: l.Desc || null, ...resto };
 }
 
-async function _doGuardarRecepcion() {
-  if (!_fmGuardarData) return;
-  const { d, lineasFM } = _fmGuardarData;
-  const btn = document.getElementById('fm-insert-btn');
-  btn.disabled = true;   // evita un doble guardado mientras se monta el JSON
-  btn.textContent = 'Guardando…';
-
-  // Las zonas dan el id de cada ubicación (id_zona): si aún no cargaron, esperarlas antes de montar el JSON
-  if (!_smZonesData) await smFetchZones();
-
+// Script FM y parámetro que recibe al guardar. Sin efectos: lo usa también el panel de
+// administrador (admin.js) para enseñar el JSON que llegaría a FM sin enviarlo.
+function _montarParamGuardado(d, lineasFM) {
   // Solo guardar líneas FM que tengan una orden vinculada en el albarán
   // (Gr/An/Marca deben coincidir — las que no coinciden se omiten sin error)
   const vinculadas = lineasFM.filter(([id]) => d.ordenes.some(oc => String(oc._lineaFM_id) === String(id)));
@@ -1990,6 +1987,20 @@ async function _doGuardarRecepcion() {
         linea_oc:     l.Linea ?? null,
         json:         _buildLineaJson(d, id, l),
       })) };
+  return { script, param, vinculadas, id_recepcion };
+}
+
+async function _doGuardarRecepcion() {
+  if (!_fmGuardarData) return;
+  const { d, lineasFM } = _fmGuardarData;
+  const btn = document.getElementById('fm-insert-btn');
+  btn.disabled = true;   // evita un doble guardado mientras se monta el JSON
+  btn.textContent = 'Guardando…';
+
+  // Las zonas dan el id de cada ubicación (id_zona): si aún no cargaron, esperarlas antes de montar el JSON
+  if (!_smZonesData) await smFetchZones();
+
+  const { script, param, vinculadas, id_recepcion } = _montarParamGuardado(d, lineasFM);
   console.log('[FM] ' + script + ':', param);
 
   const nBobinas = (param.json ? [param.json] : param.lineas.map(x => x.json))

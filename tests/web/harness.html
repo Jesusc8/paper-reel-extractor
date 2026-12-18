@@ -553,6 +553,80 @@ E.garda_solo_admite_14_digitos = async () => {
   eq(hechas(), 2, 'Numero de bobina con Enter confirmado al momento');
 };
 
+// ── Panel de administrador (static/admin.js) ──────────────────
+const LINEAS_ADM = { '53214': {
+  '4962': { An: 860, Gr: 90, Marca: 'PAPEL', OC: 3063, Linea: 1 },
+  '4963': { An: 940, Gr: 70, Marca: 'PAPEL', OC: 3064, Linea: 2 },
+} };
+const qsAdmin = (admin = '1') =>
+  'lineas=' + encodeURIComponent(JSON.stringify(LINEAS_ADM)) + (admin ? '&admin=' + admin : '');
+
+async function abrirAdmin(w) {
+  $(w, '#adm-btn').click();
+  await hasta(() => !$(w, '#adm-panel').hidden && $(w, '#adm-version')?.textContent, 'panel con /stats');
+}
+
+E.admin_oculto_sin_flag = async () => {
+  let w = await cargar(qsAdmin(''));
+  ok(!$(w, '#adm-btn') && !$(w, '#adm-panel'), 'sin ?admin no hay ⚙ ni panel');
+  w = await cargar(qsAdmin('0'));
+  ok(!$(w, '#adm-btn'), 'con ?admin=0 tampoco');
+  w = await cargar(qsAdmin('1'));
+  ok($(w, '#adm-btn'), 'con ?admin=1 aparece el ⚙');
+  await abrirAdmin(w);
+  ok($(w, '#adm-ctx').textContent.includes('53214'), 'muestra el id_recepcion que llegó de FM');
+};
+
+E.admin_vinculo_explica_ko = async () => {
+  const w = await cargar(qsAdmin());
+  await analizar(w);
+  await abrirAdmin(w);
+  const tabla = $(w, '#adm-vinculo');
+  ok(tabla, 'tabla de vínculo');
+  const celdas = [...tabla.querySelectorAll('tbody td')];
+  ok(celdas[0].classList.contains('adm-elegida'), 'la línea 4962 (90 g / 860) es la elegida');
+  eq(celdas[0].querySelector('.adm-score').textContent, '3', 'coinciden gramaje, ancho y marca');
+  eq(celdas[1].querySelector('.adm-score').textContent, '✕', '4963 (70 g / 940) incompatible');
+  ok(celdas[1].textContent.includes('Gr ✕') && celdas[1].textContent.includes('An ✕'), 'explica qué no cuadra');
+  ok(celdas[2].textContent.includes('4962'), 'columna Vínculo');
+};
+
+E.admin_json_fm_igual_guardado = async () => {
+  const w = await cargar(qsAdmin());
+  await analizar(w);
+  await abrirAdmin(w);
+  const antes = w.__fm.length;
+  const p = await w.__admin.paramFM();
+  eq(w.__fm.length, antes, 'el panel no llama a FileMaker');
+  const env = await guardarFM(w);
+  eq(env[1].nombre, p.script, 'mismo script');
+  eq(env[1].param, JSON.stringify(p.param), 'mismo parámetro que el guardado real');
+};
+
+E.admin_no_modifica_lastData = async () => {
+  const w = await cargar(qsAdmin());
+  await analizar(w);
+  const antes = JSON.stringify(w.eval('lastData'));
+  await abrirAdmin(w);
+  $(w, '#adm-json-fm').click();
+  await hasta(() => !$(w, '#json-modal').hidden, 'modal JSON');
+  w.closeModal();
+  $(w, '#adm-refresh').click();
+  eq(JSON.stringify(w.eval('lastData')), antes, 'lastData igual tras usar el panel');
+};
+
+E.admin_alerta_layout_dev = async () => {
+  __cfg.stats = { total: 0, ok: 0, advertencias: 0, errores: 0, por_proveedor: {}, version: 'x',
+    layouts: { oc: 'Lineas_Orden_Compra DEV', zonas: 'Z', recepcion: 'R' }, modo_pruebas: false };
+  let w = await cargar(qsAdmin());
+  await abrirAdmin(w);
+  ok($(w, '#adm-alerta-dev')?.textContent.includes('Lineas_Orden_Compra DEV'), 'alerta de layout DEV');
+  __cfg.stats.modo_pruebas = true;
+  w = await cargar(qsAdmin());
+  await abrirAdmin(w);
+  ok(!$(w, '#adm-alerta-dev'), 'con MODO_PRUEBAS no se alerta');
+};
+
 // ── Ejecución ─────────────────────────────────────────────────
 (async () => {
   const res = {};

@@ -20,6 +20,9 @@ build/
 # Salidas generadas en tiempo de ejecución
 resultados/
 
+# Lo escribe build.ps1 en cada build
+version.txt
+
 # IDEs
 .vscode/
 .idea/

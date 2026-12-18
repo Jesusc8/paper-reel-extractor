@@ -475,6 +475,8 @@
 <script>window.MODO_PRUEBAS = {{ 'true' if modo_pruebas else 'false' }};</script>
 <script src="{{ url_for('static', filename='sesion.js') }}?v={{ static_v }}"></script>
 <script src="{{ url_for('static', filename='app.js') }}?v={{ static_v }}"></script>
+<!-- Panel de administrador: no hace nada si no es modoAdmin (?admin=1 o MODO_PRUEBAS) -->
+<script src="{{ url_for('static', filename='admin.js') }}?v={{ static_v }}"></script>
 
 </body>
 </html>

@@ -45,7 +45,8 @@ paper-reel-extractor/
 ├── static/
 │   ├── app.css          # Estilos de la interfaz web
 │   ├── sesion.js        # Sesión por recepción: localStorage (datos) + IndexedDB (PDF). Se carga antes que app.js
-│   └── app.js           # Lógica frontend: upload, escaneo, incidencias, ubicación, FM modal (~3100 líneas)
+│   ├── app.js           # Lógica frontend: upload, escaneo, incidencias, ubicación, FM modal (~3100 líneas)
+│   └── admin.js         # Panel de administrador (⚙ abajo a la derecha, solo modoAdmin). Se carga después de app.js
 ├── albaranes_prueba/    # PDFs de prueba (no incluidos en el build)
 └── resultados/          # Salida de main.py
 ```
@@ -57,6 +58,7 @@ build.ps1              # Genera dist/AlbaranesJomagar/ en el PC de desarrollo (u
 instalar-servicio.ps1  # Instala y arranca como servicio Windows con NSSM (en el servidor)
 ```
 
+- `build.ps1` escribe `version.txt` (hash corto de git, `-mod` si hay cambios sin commitear, y fecha; ignorado en git) y el `.spec` lo mete en `_internal`: el panel de administrador lo muestra para comprobar que el redespliegue ha entrado. Sin build, `/stats` da `dev (<static_v>)`
 - `app.py`, `extractor.py` y `prompts/` van **dentro del .exe / `_internal`**: cualquier cambio de backend o de prompt exige `build.ps1` + redespliegue (copiar solo `static/` no basta).
 - `templates/` también va dentro: `index.html` carga `sesion.js` antes que `app.js`. Si se copia solo `static/` sin reconstruir, `app.js` falla (`Sesion is not defined`) y el visor no funciona.
 - Redespliegue: `nssm stop AlbaranesJomagar` → copiar `dist\AlbaranesJomagar\` encima de `C:\JomagarApp\paper-reel-extractor\dist\AlbaranesJomagar\` **sin borrar** `.env` ni `nssm.exe` (no salen del build) → `nssm start AlbaranesJomagar`.
@@ -99,7 +101,7 @@ python main.py
 | `GET` | `/fm/fields` | Devuelve lista de campos del layout `FM_LAYOUT_OC` |
 | `POST` | `/fm/insert` | Inserta registros nuevos en FileMaker (uno por bobina) |
 | `POST` | `/fm/update` | **Sin uso desde 2026-11-04** (la web guarda con el script FM `recepcion_oc_completada`; se conserva como marcha atrás). Actualiza `json_Recepcion` en registros existentes de `Respuesta_IA_json` |
-| `GET` | `/stats` | Métricas de extracciones (contadores en memoria, por proveedor) |
+| `GET` | `/stats` | Métricas de extracciones (contadores en memoria, por proveedor) + `version`, `layouts` {oc, zonas, recepcion} (solo nombres) y `modo_pruebas`, para el panel de administrador |
 
 ### POST /fm/update — cuerpo esperado
 ```json
@@ -178,6 +180,7 @@ Solo modo inserción (sin contexto FM): `create_record` en `FM_LAYOUT_OC` (`Line
 - **Ordenar y filtrar** (lista del escaneo y tabla principal): clic en cabecera → ▲ asc → ▼ desc → orden del albarán (`sortBy`, `nextSort`; vacíos siempre al final). Selector "Ubicación: todas / Sin ubicación / …" (`fillUbicFilter`); en la tabla principal va junto a "Sólo con avisos" en un bloque `.oc-filtros`. Se ordena **dentro de cada grupo** (línea u OC), sin mezclar. En la tabla principal el estado va en `oc._sort` / `oc._ubicFiltro`
 - **Guardado continuo**: `smBobinas` son copias (`smCopia`) con la bobina real en `_src` (no enumerable); `smPersist()` vuelca CB, ubicación, incidencia y `_scan_done` en el albarán y llama a `saveSession()` tras cada confirmación, incidencia o cambio de ubicación. ✕ y "Aceptar" hacen lo mismo (`smClose`); reabrir continúa donde se dejó. El botón global muestra "▶ Continuar escaneo (X/Y)" (`updateGlobalScanBtn`)
 - Botón ⚡ (`smConfirmAll`, **solo administradores o `MODO_PRUEBAS=1`**): confirma todas las pendientes con el CB que espera `getExpectedCB()` (internos simulados con `0000`), validado con `smValidation` + duplicados, y asigna `smDefaultZona`. Avisa en `#sm-error` de rechazadas, sin fórmula o sin zona. Igual que "✓ Verificar todas" de la tabla principal: ambos dependen de `modoAdmin` (app.js) = `window.MODO_PRUEBAS` o `?admin=1` en la URL. FM añade `&admin=1|0` a `$$g_url` en los dos scripts que la calculan (OC y `escanear_albaran_cliente`). Solo oculta botones, no es seguridad: la URL se puede editar a mano
+- **Panel de administrador** (`static/admin.js`, 2026-12-18; solo con `modoAdmin`): botón ⚙ abajo a la derecha (en todas las pantallas) → panel lateral **de solo lectura** (no toca `lastData` ni llama a FM, porque `?admin=1` se escribe a mano). Secciones: Servidor (`/stats`; banner rojo si algún layout contiene `DEV` sin `MODO_PRUEBAS`), Contexto FM (ids, modo, `FileMaker`, clave de sesión, `fmLineas`), Vínculo tarjetas ↔ líneas FM (matriz con nota y ✓/✕ de gramaje/ancho/marca por celda, vía `_puntuarLineaFM`), CB esperado por bobina (`getExpectedCB`; avisa de las que no tienen fórmula) y JSON (albarán completo y "Lo que recibiría FM" = `_montarParamGuardado`, el mismo montaje que `_doGuardarRecepcion`). ⚡ y "✓ Verificar todas" siguen en su sitio. Pruebas: escenarios `admin_*` de `harness.html` y `tests/test_stats.py`
 - Modales: escaneo por OC (`openScanModal`), escaneo global (`openGlobalScanModal`, también disparable desde FM con `accion:'scan'`), editar fila (`openEditRowModal`), añadir bobina manual (`openAddBobinaModal`), incidencia
 - Al aceptar, los `codigo_cb` y `ubicacion` escaneados se guardan en el estado local (JS) y se incluyen en el JSON que va a FM
 

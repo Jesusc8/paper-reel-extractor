@@ -13,6 +13,7 @@ a = Analysis(
         ('templates', 'templates'),
         ('static',   'static'),
         ('prompts',  'prompts'),
+        ('version.txt', '.'),   # lo escribe build.ps1; lo lee app.py (_version)
     ] + datas_fitz + datas_mupdf + datas_waitress,
     hiddenimports=[
         'waitress',

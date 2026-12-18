@@ -32,6 +32,19 @@ if (Test-Path ".\dist\AlbaranesJomagar") {
     Remove-Item ".\dist\AlbaranesJomagar" -Recurse -Force
 }
 
+# Version del build: la muestra el panel de administrador (/stats) para comprobar
+# que el redespliegue ha entrado. Hash de git (+ "-mod" si hay cambios sin commitear) y fecha
+# (try/catch: con ErrorActionPreference=Stop, un aviso de git en stderr no debe abortar el build)
+try {
+    $hash = (git rev-parse --short HEAD 2>$null)
+    if (-not $hash) { $hash = "sin-git" }
+    $cambios = git status --porcelain 2>$null
+    if ($cambios) { $hash = "$hash-mod" }
+} catch { $hash = "sin-git" }
+$version = "$hash $(Get-Date -Format 'yyyy-MM-dd HH:mm')"
+Set-Content -Path ".\version.txt" -Value $version -Encoding utf8
+Write-Host "  Version: $version"
+
 # Construir
 Write-Host "  Construyendo ejecutable (puede tardar 2-3 minutos)..."
 & $PYTHON -m PyInstaller AlbaranesJomagar.spec --clean --noconfirm
